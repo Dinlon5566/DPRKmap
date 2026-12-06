@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>DPRKmap</title>
+  <defs><clipPath id="c"><rect width="64" height="64" rx="13"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect y="0.00" width="64" height="13.24" fill="#024fa2"/>
+    <rect y="13.24" width="64" height="2.21" fill="#ffffff"/>
+    <rect y="15.45" width="64" height="33.10" fill="#ed1c27"/>
+    <rect y="48.55" width="64" height="2.21" fill="#ffffff"/>
+    <rect y="50.76" width="64" height="13.24" fill="#024fa2"/>
+  </g>
+</svg>

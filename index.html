@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北韓網路行動組織圖 | DPRK Cyber Operations Org Chart</title>
+  <meta name="description" content="互動式組織圖，整理北韓從事網路攻擊、加密貨幣竊盜與海外 IT 工作者計畫的軍方、政府與勞動黨單位，呈現 2009 年以前到 2025 年四個時代的隸屬變化；每個單位與關係都附公開來源與信心等級，並簡介北韓概況，中英雙語。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="北韓網路行動組織圖 | DPRK Cyber Operations Org Chart">
+  <meta property="og:description" content="互動式組織圖，整理北韓從事網路攻擊、加密貨幣竊盜與海外 IT 工作者計畫的軍方、政府與勞動黨單位，呈現 2009 年以前到 2025 年四個時代的隸屬變化；每個單位與關係都附公開來源與信心等級，並簡介北韓概況，中英雙語。">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <!--
+    TODO when the site's public address is known: add og:url, og:image and <link rel="canonical">,
+    all with ABSOLUTE URLs (https://…). Do not use relative or placeholder addresses.
+  -->
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <noscript>
+    <style>
+      /* JavaScript is off: show the introduction as an ordinary page (the interactive chart needs JavaScript). */
+      body { display: block; height: auto; overflow: auto; }
+      #chart, #eraTabs, #topbar .controls, .panel-toggle, #banner, .intro-start { display: none !important; }
+      #panel { position: static !important; transform: none !important; height: auto !important; max-width: 760px; margin: 0 auto;
+               border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+      .panel-body { overflow: visible; padding: 18px 20px 48px; }
+      #intro > [lang] { display: block !important; }
+      #intro > [lang="en"] { margin-top: 28px; padding-top: 18px; border-top: 2px solid #d9dee3; }
+    </style>
+  </noscript>
+  <!-- Structured data (JSON-LD). Not a script the app runs; scripts/validate.js only checks <script src="data/…">. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "北韓網路行動組織圖",
+    "alternateName": "DPRK Cyber Operations Org Chart",
+    "description": "互動式組織圖，整理北韓從事網路攻擊、加密貨幣竊盜與海外 IT 工作者計畫的軍方、政府與勞動黨單位，呈現 2009 年以前到 2025 年四個時代的隸屬變化；每個單位與關係都附公開來源與信心等級。An interactive, bilingual chart of the North Korean military, state and party bodies behind cyber operations, cryptocurrency theft and overseas IT-worker schemes across four eras, with sources and confidence levels.",
+    "inLanguage": ["zh-Hant", "en"],
+    "about": {
+      "@type": "Country",
+      "name": "North Korea",
+      "alternateName": ["Democratic People's Republic of Korea", "DPRK", "北韓", "朝鮮民主主義人民共和國"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a id="skipLink" class="skip" href="#panel">跳到詳細資料 / Skip to details</a>
+  <header id="topbar">
+    <div class="brand">
+      <h1><a id="appTitle" class="home-link" href="#" title="回到首頁（簡介）">北韓網路行動組織圖</a></h1>
+    </div>
+    <nav id="eraTabs" class="era-tabs" role="tablist" aria-label="選擇時代"></nav>
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="search" type="search" autocomplete="off" spellcheck="false" role="combobox"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults" placeholder="搜尋單位、別名…（按 / ）">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <button id="langBtn" type="button" class="btn">English</button>
+      <button id="aboutBtn" type="button" class="btn ghost">關於本圖</button>
+    </div>
+  </header>
+  <noscript>
+    <p class="noscript-note"><span lang="zh-Hant">互動式組織圖需要啟用 JavaScript；下方的簡介不需要 JavaScript 也能閱讀。</span>
+      <span lang="en">The interactive chart needs JavaScript; the introduction below is available without it.</span></p>
+  </noscript>
+
+  <main id="chart" aria-describedby="chartHint">
+    <div id="chartCanvas" class="chart-canvas"></div>
+    <div class="zoom-controls" role="group">
+      <button id="zoomIn" type="button" class="btn icon" aria-label="放大">+</button>
+      <span id="zoomLevel" class="zoom-level" aria-hidden="true">100%</span>
+      <button id="zoomOut" type="button" class="btn icon" aria-label="縮小">−</button>
+      <button id="fitBtn" type="button" class="btn" aria-label="縮放至全圖">全圖</button>
+    </div>
+    <p id="chartHint" class="chart-hint">滾輪縮放 · 拖曳平移 · 點擊單位看詳情</p>
+    <details id="legend" class="legend" open>
+      <summary id="legendTitle">圖例</summary>
+      <div id="legendBody"></div>
+    </details>
+  </main>
+
+  <aside id="panel" tabindex="-1" aria-label="詳細資料面板">
+    <button id="panelToggle" type="button" class="panel-toggle" aria-expanded="false" aria-controls="panelBody">
+      <span id="panelToggleLabel">詳細資料</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div id="panelBody" class="panel-body">
+      <!--
+        Home page / introduction. Static on purpose: readable without JavaScript and by crawlers.
+        js/panel.js moves this same node into the panel in the home view (bare URL or title click);
+        CSS shows only the block that matches <html lang>. Keep both language blocks in step.
+        The "start here" links use the app's hash routes (#era=…&sel=…); selfTest checks they resolve.
+      -->
+      <article id="intro" class="intro">
+        <div lang="zh-Hant">
+          <h2 class="intro-kicker">簡介</h2>
+          <p class="intro-lead">這是一張互動式組織圖，整理北韓有哪些機關從事網路行動與海外 IT 工作者計畫、彼此如何隸屬，以及架構在四個時代（2009 年以前、2009–2015、2016–2023、2025 年）之間如何變化。每個單位與每條關係都附有出處與信心等級，方便讀者自行查證。</p>
+          <section>
+            <h2>北韓概況</h2>
+            <dl class="intro-facts">
+              <dt>正式國名</dt><dd>朝鮮民主主義人民共和國（Democratic People's Republic of Korea，簡稱 DPRK）</dd>
+              <dt>建國</dt><dd>1948 年 9 月 9 日</dd>
+              <dt>首都</dt><dd>平壤</dd>
+              <dt>人口</dt><dd>約 2,600 萬人</dd>
+              <dt>政治體制</dt><dd>朝鮮勞動黨一黨執政</dd>
+              <dt>領導人</dt><dd>金日成（1948–1994）、金正日（1994–2011）、金正恩（2011 年起）</dd>
+              <dt>國際制裁</dt><dd>2006 年首次核試後，聯合國安理會通過第 1718 號決議。此後北韓因核武與飛彈計畫持續受到聯合國制裁。</dd>
+            </dl>
+          </section>
+          <section>
+            <h2>背景</h2>
+            <div class="intro-background">
+              <p>對北韓來說，發動網路行動花費不多，別國也很難追究責任，而北韓自己幾乎不連網。Trend Micro 2017 年的研究指出，北韓全國只有 1,024 個公開網路位址，也只有少數民眾獲准使用國內的光明網內聯網。網路行動替北韓帶來的收入卻很可觀。南韓央行（韓國銀行）估計，北韓 2024 年的商品出口只有約 3.6 億美元，北韓同年竊取的加密貨幣卻至少有 11.9 億美元，是合法出口的三倍多。<span class="ext-links"><a class="ext" href="https://www.trendmicro.com/en/research/17/j/a-closer-look-at-north-koreas-internet.html" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：Trend Micro 2017 年的北韓網路研究"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.bok.or.kr/eng/bbs/E0000634/view.do?nttId=10093293&amp;menuNo=400069" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：韓國銀行 2024 年北韓經濟估計"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：2025 年的多邊制裁監督報告"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+              <p>北韓網路攻擊的目標一路在變。2013 年，南韓政府認定偵察總局刪除了南韓電視台與銀行伺服器上的資料。2014 年，北韓駭客攻擊 Sony 影業。2015 到 2019 年間，他們企圖從各國銀行竊取的金額合計超過 12 億美元。2017 年起，北韓駭客轉向竊取加密貨幣，2022 年起又把目標擴及 Ronin 等跨鏈橋。近年還有北韓 IT 工作者用 AI 換臉與變聲軟體偽造身分。各案細節可在相關單位的面板中查看。<span class="ext-links"><a class="ext" href="https://www.koreaherald.com/article/8250" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：Korea Herald 2013 年報導"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.secretservice.gov/newsroom/releases/2021/02/3-north-korean-military-hackers-indicted-wide-ranging-scheme-commit" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：美國 2021 年起訴三名北韓軍方駭客"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.techradar.com/uk/news/fbi-says-north-korean-lazarus-group-was-behind-huge-crypto-theft" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：FBI 認定 Ronin 竊案為北韓所為的報導"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.microsoft.com/en-us/security/blog/2025/06/30/jasper-sleet-north-korean-remote-it-workers-evolving-tactics-to-infiltrate-organizations/" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：Microsoft 2025 年關於北韓遠端 IT 工作者的研究"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+              <p>北韓很早就開始挑選網路人才。美國政府 2022 年的指引指出，北韓從金星學院等中學就開始選拔學生，頂尖大學約有 3 萬人攻讀資通訊科系。美國財政部 2023 年也說，平壤自動化大學培訓的人員許多後來進入網路部隊。北韓派出 IT 工作者的機關也不只一個，包括軍需工業部 313 總局、原子能工業省，以及國防省與人民軍所屬單位。這些工作者主要在中國與俄羅斯，有些人一年能賺超過 30 萬美元。<span class="ext-links"><a class="ext" href="https://ofac.treasury.gov/media/923126/download" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：美國 2022 年北韓 IT 工作者指引"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://home.treasury.gov/news/press-releases/jy1498" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：美國財政部 2023 年制裁公告"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://ofac.treasury.gov/media/923126/download" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：美國 2022 年北韓 IT 工作者指引"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+              <p>對北韓制裁的國際監督則出現了缺口。2024 年 3 月，俄羅斯否決延長聯合國北韓制裁專家小組的任期，小組在 4 月解散。同年 10 月，南韓、美國、日本等 11 國另組「多邊制裁監督小組」，本頁引用的 2025 年報告就是這個小組發表的。11 月，俄羅斯與北韓完成互助防衛條約的批准。<span class="ext-links"><a class="ext" href="https://www.gov.uk/government/news/joint-statement-following-russias-veto-of-the-mandate-renewal-of-the-un-security-councils-1718-committee-panel-of-experts" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：2024 年 3 月俄羅斯否決後的聯合聲明"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.gov.uk/government/news/joint-statement-on-establishing-multilateral-sanctions-monitoring-team-msmt" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：2024 年 10 月成立多邊制裁監督小組的聯合聲明"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.euronews.com/2024/11/12/north-korea-finalises-landmark-defence-pact-with-russia" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：Euronews 2024 年 11 月報導"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+            </div>
+          </section>
+          <section>
+            <h2>為什麼發展網路行動</h2>
+            <p>制裁切斷了北韓大部分的合法貿易。網路竊盜（尤其是加密貨幣）與冒用假身分在海外受僱的 IT 工作者，替北韓賺進外匯。聯合國與多個會員國指出，這些收入有助於資助武器計畫。北韓的網路單位也對南韓、美國等國進行間諜活動，並曾發動破壞性攻擊。</p>
+            <ul class="intro-figures">
+              <li>2025 年的多邊制裁監督報告估計，北韓 2024 年至少竊取價值 11.9 億美元的加密貨幣，2025 年 1 至 9 月至少 16.5 億美元。<a class="ext" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：2025 年的多邊制裁監督報告"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li>同一份報告估計，北韓 IT 工作者 2024 年的收入約 3.5 億至 8 億美元。<a class="ext" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：2025 年的多邊制裁監督報告"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li>美國聯邦調查局（FBI）認定，2025 年 2 月加密貨幣交易所 Bybit 約 15 億美元的竊案是北韓 TraderTraitor 所為。<a class="ext" href="https://www.ic3.gov/PSA/2025/PSA250226" target="_blank" rel="noopener noreferrer" title="開啟原始文件（新分頁）" aria-label="開啟原始文件（新分頁）：FBI 公共服務公告"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>組織怎麼分工</h2>
+            <p>最高領導人之下，相關機關分屬三大體系：</p>
+            <h3>軍方</h3>
+            <p>總參謀部轄下的偵察總局，是多數駭客單位的所在，例如外界常以「Lazarus」統稱之活動背後的 110 研究所、63 研究所（Kimsuky）與 970 所（Andariel）。</p>
+            <h3>國家機關</h3>
+            <p>國務委員會轄下的政府部門，例如國家保衛省（APT37）與國防省。其中部分機關也經營 IT 工作者的掩護公司。</p>
+            <h3>勞動黨</h3>
+            <p>朝鮮勞動黨的部門，包括軍需工業部及其轄下、派出最多 IT 工作者的 313 總局，以及替最高領導階層籌措外匯的 39 號室。</p>
+            <p>組織樹下方的獨立方框，收錄掛不上組織樹的單位：經手資金的銀行、洗錢與變現服務、境外協力者與掩護公司、合作的犯罪集團，以及上級不明的單位。</p>
+          </section>
+          <section>
+            <h2>怎麼看這張圖</h2>
+            <h3>顏色</h3>
+            <ul class="intro-key">
+              <li><span class="swatch sw-apt" aria-hidden="true"></span>紅色：惡意網路行動單位</li>
+              <li><span class="swatch sw-it" aria-hidden="true"></span>藍色：IT 工作實體或掩護公司</li>
+              <li><span class="swatch sw-mixed" aria-hidden="true"></span>紅藍斜線：兩者兼具</li>
+              <li><span class="swatch sw-front" aria-hidden="true"></span>灰色斜線：掩護公司</li>
+              <li><span class="swatch sw-university" aria-hidden="true"></span>綠色：大學</li>
+              <li><span class="swatch sw-finance" aria-hidden="true"></span>金色：金融機構</li>
+              <li><span class="swatch sw-foreign" aria-hidden="true"></span>紫色：非北韓組織</li>
+              <li><span class="swatch sw-organ" aria-hidden="true"></span>灰色：政府、黨或軍方機關</li>
+            </ul>
+            <h3>線條與標記</h3>
+            <ul class="intro-key">
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><path class="edge k-confirmed" d="M1 6 H33"/></svg>實線：已確認的隸屬關係</li>
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><path class="edge k-inferred" d="M1 6 H33"/></svg>虛線：推測的隸屬關係</li>
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><path class="edge k-control" d="M1 6 H33"/></svg>紅線：直接控制關係</li>
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><circle class="badge-disputed" cx="17" cy="6" r="4.2"/></svg>橘點：該單位在此時代的位置有爭議</li>
+            </ul>
+            <h3>操作</h3>
+            <p>點擊單位，面板會顯示它的隸屬、制裁、起訴書與來源。上方分頁切換時代（或按 ←／→），搜尋框可用中英文名稱或別名找單位，「<span lang="en">English</span>」按鈕切換語言。滾輪或雙指縮放、拖曳平移，點標題可回到這一頁。</p>
+            <h3>信心等級</h3>
+            <ul class="intro-key intro-conf">
+              <li><span class="chip conf-none">未標示</span>有聯合國、美國司法部等官方文件確認</li>
+              <li><span class="chip conf-reported">有報導</span>可信的資安廠商、媒體或南韓國情院</li>
+              <li><span class="chip conf-disputed">有爭議</span>來源互相矛盾，見備註</li>
+              <li><span class="chip conf-inferred">推測</span>未經證實的推論</li>
+            </ul>
+          </section>
+          <section class="intro-start">
+            <h2>從這裡開始</h2>
+            <h3>選一個時代</h3>
+            <p class="intro-eras">
+              <a class="btn" href="#era=pre2009">2009 年以前</a>
+              <a class="btn" href="#era=2009-2015">2009–2015</a>
+              <a class="btn" href="#era=2016-2023">2016–2023</a>
+              <a class="btn" href="#era=2025">2025 年</a>
+            </p>
+            <h3>常見單位</h3>
+            <p class="intro-units">
+              <a class="elink" href="#era=2025&amp;sel=rgb"><span class="swatch sw-organ" aria-hidden="true"></span>偵察總局</a>
+              <a class="elink" href="#era=2025&amp;sel=tradertraitor"><span class="swatch sw-apt" aria-hidden="true"></span>TraderTraitor</a>
+              <a class="elink" href="#era=2025&amp;sel=kimsuky"><span class="swatch sw-apt" aria-hidden="true"></span>Kimsuky</a>
+              <a class="elink" href="#era=2025&amp;sel=andariel"><span class="swatch sw-apt" aria-hidden="true"></span>Andariel</a>
+              <a class="elink" href="#era=2025&amp;sel=apt37"><span class="swatch sw-apt" aria-hidden="true"></span>APT37</a>
+              <a class="elink" href="#era=2025&amp;sel=it-worker-unit-mid"><span class="swatch sw-mixed" aria-hidden="true"></span>北韓 IT 工作者單位</a>
+            </p>
+          </section>
+          <section>
+            <h2>資料來源與聲明</h2>
+            <p>本圖只使用公開資料：聯合國安理會決議、制裁名單與專家小組報告，美國司法部起訴書，美國財政部制裁公告，CISA 與 FBI 的警示，資安廠商研究，以及主要媒體報導。北韓組織的公開資訊有限，來源也常互相矛盾。這類項目會標為「有爭議」，並在備註說明各方說法。</p>
+            <p>本站是獨立的研究輔助工具，與任何政府或機構無關。內容更新至 2026 年 12 月。</p>
+            <h3>主要來源</h3>
+            <ul class="refs intro-sources">
+              <li><a class="ref-link" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">2025 年的多邊制裁監督報告（網路與 IT 工作者活動） <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · 多邊制裁監督小組 · 2025-10-22</span></li>
+              <li><a class="ref-link" href="https://www.ic3.gov/PSA/2025/PSA250226" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">FBI 公共服務公告：北韓須為 15 億美元 Bybit 竊案負責 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · FBI IC3 · 2025-02-26</span></li>
+              <li><a class="ref-link" href="https://documents.un.org/doc/undoc/gen/n24/032/68/pdf/n2403268.pdf" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">聯合國專家小組最終報告（S/2024/215） <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · 聯合國 · 2024-03-07</span></li>
+              <li><a class="ref-link" href="https://scsanctions.un.org/r/en/dprk" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">聯合國安理會制裁名單（北韓） <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · 聯合國安理會</span></li>
+              <li><a class="ref-link" href="https://home.treasury.gov/news/press-releases/sm774" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">美國財政部制裁 Lazarus Group、Bluenoroff 與 Andariel 的公告 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · 美國財政部 · 2019-09-13</span></li>
+              <li><a class="ref-link" href="https://ofac.treasury.gov/media/923126/download" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">北韓 IT 工作者指引 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · 美國國務院、財政部與 FBI · 2022-05-16</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <div lang="en">
+          <h2 class="intro-kicker">Introduction</h2>
+          <p class="intro-lead">This is an interactive chart of the North Korean organisations that carry out cyber operations and overseas IT-worker schemes: which bodies they are, how they relate to one another, and how that structure changed across four eras (before 2009, 2009–2015, 2016–2023 and 2025). Every unit and every link carries its sources and a confidence level, so readers can check them for themselves.</p>
+          <section>
+            <h2>North Korea at a glance</h2>
+            <dl class="intro-facts">
+              <dt>Official name</dt><dd>Democratic People's Republic of Korea (DPRK)</dd>
+              <dt>Founded</dt><dd>9 September 1948</dd>
+              <dt>Capital</dt><dd>Pyongyang</dd>
+              <dt>Population</dt><dd>about 26 million</dd>
+              <dt>Political system</dt><dd>one-party rule by the Workers' Party of Korea</dd>
+              <dt>Leaders</dt><dd>Kim Il Sung (1948–1994), Kim Jong Il (1994–2011), Kim Jong Un (since 2011)</dd>
+              <dt>Sanctions</dt><dd>after its first nuclear test in 2006, the UN Security Council adopted Resolution 1718. The country has been under UN sanctions over its nuclear and missile programmes ever since.</dd>
+            </dl>
+          </section>
+          <section>
+            <h2>Background</h2>
+            <div class="intro-background">
+              <p>For North Korea, cyber operations cost little and are hard for other countries to punish, while North Korea itself is barely online. Trend Micro found in 2017 that the whole country had only 1,024 public internet addresses, and only a minority of citizens may use Kwangmyong, a domestic intranet. Yet these operations bring North Korea a great deal of money. The Bank of Korea, South Korea's central bank, puts North Korea's goods exports in 2024 at only about US$360 million, while North Korea stole at least US$1.19 billion in cryptocurrency that same year, more than three times as much.<span class="ext-links"><a class="ext" href="https://www.trendmicro.com/en/research/17/j/a-closer-look-at-north-koreas-internet.html" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): Trend Micro's 2017 study of North Korea's internet"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.bok.or.kr/eng/bbs/E0000634/view.do?nttId=10093293&amp;menuNo=400069" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): Bank of Korea estimates for North Korea in 2024"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): the 2025 multilateral sanctions-monitoring report"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+              <p>The targets of North Korea's cyber attacks have kept changing. In 2013 the South Korean government concluded that the Reconnaissance General Bureau had wiped data on South Korean broadcasters' and banks' servers. In 2014 North Korean hackers attacked Sony Pictures, and between 2015 and 2019 they tried to steal more than US$1.2 billion from banks around the world. From 2017 they turned to stealing cryptocurrency, and from 2022 they also went after cross-chain bridges such as Ronin. More recently, North Korean IT workers have used AI face-swapping and voice-changing tools to fake their identities. Each case is covered in the panel of the unit involved.<span class="ext-links"><a class="ext" href="https://www.koreaherald.com/article/8250" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): Korea Herald, 2013"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.secretservice.gov/newsroom/releases/2021/02/3-north-korean-military-hackers-indicted-wide-ranging-scheme-commit" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): 2021 US indictment of three North Korean military hackers"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.techradar.com/uk/news/fbi-says-north-korean-lazarus-group-was-behind-huge-crypto-theft" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): report on the FBI's attribution of the Ronin theft"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.microsoft.com/en-us/security/blog/2025/06/30/jasper-sleet-north-korean-remote-it-workers-evolving-tactics-to-infiltrate-organizations/" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): Microsoft's 2025 research on North Korean remote IT workers"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+              <p>North Korea picks its cyber talent young. 2022 US government guidance says pupils are selected from schools such as Kumsong Academy, and about 30,000 students study ICT subjects at the top universities. The US Treasury said in 2023 that many people trained at Pyongyang University of Automation go on to work in cyber units. More than one North Korean body sends out IT workers, including the Munitions Industry Department's 313 General Bureau, the Ministry of Atomic Energy Industry, and units under the Ministry of National Defence and the Korean People's Army. The workers are mainly in China and Russia, and some earn more than US$300,000 a year.<span class="ext-links"><a class="ext" href="https://ofac.treasury.gov/media/923126/download" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): 2022 US guidance on DPRK IT workers"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://home.treasury.gov/news/press-releases/jy1498" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): US Treasury sanctions notice, 2023"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://ofac.treasury.gov/media/923126/download" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): 2022 US guidance on DPRK IT workers"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+              <p>International monitoring of the sanctions on North Korea has also weakened. In March 2024 Russia vetoed the renewal of the UN Panel of Experts on North Korea sanctions, and the panel was disbanded in April. In October, 11 countries including South Korea, the United States and Japan set up the Multilateral Sanctions Monitoring Team, which produced the 2025 report cited on this page. In November, Russia and North Korea completed ratification of a mutual-defence treaty.<span class="ext-links"><a class="ext" href="https://www.gov.uk/government/news/joint-statement-following-russias-veto-of-the-mandate-renewal-of-the-un-security-councils-1718-committee-panel-of-experts" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): joint statement after Russia's veto, March 2024"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.gov.uk/government/news/joint-statement-on-establishing-multilateral-sanctions-monitoring-team-msmt" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): joint statement establishing the Multilateral Sanctions Monitoring Team, October 2024"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.euronews.com/2024/11/12/north-korea-finalises-landmark-defence-pact-with-russia" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): Euronews, November 2024"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
+            </div>
+          </section>
+          <section>
+            <h2>Why it runs cyber operations</h2>
+            <p>Sanctions have cut North Korea off from most legal trade. Cyber theft (especially of cryptocurrency) and IT workers who take jobs abroad under false identities bring in foreign currency that, according to the UN and member states, helps to fund weapons programmes. North Korea's cyber units also spy on South Korea, the United States and other countries, and have carried out destructive attacks.</p>
+            <ul class="intro-figures">
+              <li>The 2025 multilateral sanctions-monitoring report estimates that North Korea stole at least US$1.19 billion in cryptocurrency in 2024 and at least US$1.65 billion from January to September 2025.<a class="ext" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): the 2025 multilateral sanctions-monitoring report"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li>The same report estimates that North Korean IT workers earned roughly US$350–800 million in 2024.<a class="ext" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): the 2025 multilateral sanctions-monitoring report"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li>The FBI attributed the theft of about US$1.5 billion from the cryptocurrency exchange Bybit in February 2025 to North Korea's TraderTraitor.<a class="ext" href="https://www.ic3.gov/PSA/2025/PSA250226" target="_blank" rel="noopener noreferrer" title="Open the source document (new tab)" aria-label="Open the source document (new tab): FBI public service announcement"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>How it is organised</h2>
+            <p>Below the supreme leader, the bodies involved fall into three pillars:</p>
+            <h3>The military</h3>
+            <p>The Reconnaissance General Bureau, under the General Staff, is home to most hacking units. Examples are the 110 Research Center, behind much of the activity labelled “Lazarus”, the 63 Research Center (Kimsuky) and Office 970 (Andariel).</p>
+            <h3>State bodies</h3>
+            <p>Government ministries under the State Affairs Commission, such as the Ministry of State Security (APT37) and the Ministry of National Defence. Some of them also run IT-worker front companies.</p>
+            <h3>The party</h3>
+            <p>Departments of the Workers' Party of Korea, including the Munitions Industry Department and its 313 General Bureau, the largest sender of IT workers, as well as Office 39, which raises hard currency for the top leadership.</p>
+            <p>Separate framed blocks below the tree hold units that do not fit into it: banks that handle the money, laundering and cash-out services, overseas facilitators and front companies, criminal partners, and units with no known parent.</p>
+          </section>
+          <section>
+            <h2>How to read the chart</h2>
+            <h3>Colours</h3>
+            <ul class="intro-key">
+              <li><span class="swatch sw-apt" aria-hidden="true"></span>Red: malicious cyber unit</li>
+              <li><span class="swatch sw-it" aria-hidden="true"></span>Blue: IT-worker entity or front company</li>
+              <li><span class="swatch sw-mixed" aria-hidden="true"></span>Red and blue hatching: both</li>
+              <li><span class="swatch sw-front" aria-hidden="true"></span>Grey hatching: front company</li>
+              <li><span class="swatch sw-university" aria-hidden="true"></span>Green: university</li>
+              <li><span class="swatch sw-finance" aria-hidden="true"></span>Gold: financial institution</li>
+              <li><span class="swatch sw-foreign" aria-hidden="true"></span>Violet: non-DPRK organisation</li>
+              <li><span class="swatch sw-organ" aria-hidden="true"></span>Grey: government, party or military body</li>
+            </ul>
+            <h3>Lines and markers</h3>
+            <ul class="intro-key">
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><path class="edge k-confirmed" d="M1 6 H33"/></svg>Solid line: confirmed subordination</li>
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><path class="edge k-inferred" d="M1 6 H33"/></svg>Dashed line: suspected subordination</li>
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><path class="edge k-control" d="M1 6 H33"/></svg>Red line: direct control</li>
+              <li><svg class="intro-line" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true" focusable="false"><circle class="badge-disputed" cx="17" cy="6" r="4.2"/></svg>Orange dot: the unit's placement in this era is disputed</li>
+            </ul>
+            <h3>Using the chart</h3>
+            <p>Click a unit and the panel shows its parent bodies, sanctions, indictments and sources. The tabs at the top switch era (or press ← / →), the search box finds units by Chinese or English name or alias, and the “<span lang="zh-Hant">中文</span>” button switches language. Scroll or pinch to zoom and drag to pan; click the title to come back to this page.</p>
+            <h3>Confidence levels</h3>
+            <ul class="intro-key intro-conf">
+              <li><span class="chip conf-none">No label</span>confirmed by official documents, e.g. from the UN or the US Department of Justice</li>
+              <li><span class="chip conf-reported">Reported</span>credible security vendors, media or South Korea's National Intelligence Service</li>
+              <li><span class="chip conf-disputed">Disputed</span>sources conflict (see the note)</li>
+              <li><span class="chip conf-inferred">Inferred</span>unverified inference</li>
+            </ul>
+          </section>
+          <section class="intro-start">
+            <h2>Start here</h2>
+            <h3>Pick an era</h3>
+            <p class="intro-eras">
+              <a class="btn" href="#era=pre2009">Before 2009</a>
+              <a class="btn" href="#era=2009-2015">2009–2015</a>
+              <a class="btn" href="#era=2016-2023">2016–2023</a>
+              <a class="btn" href="#era=2025">2025</a>
+            </p>
+            <h3>Well-known units</h3>
+            <p class="intro-units">
+              <a class="elink" href="#era=2025&amp;sel=rgb"><span class="swatch sw-organ" aria-hidden="true"></span>Reconnaissance General Bureau</a>
+              <a class="elink" href="#era=2025&amp;sel=tradertraitor"><span class="swatch sw-apt" aria-hidden="true"></span>TraderTraitor</a>
+              <a class="elink" href="#era=2025&amp;sel=kimsuky"><span class="swatch sw-apt" aria-hidden="true"></span>Kimsuky</a>
+              <a class="elink" href="#era=2025&amp;sel=andariel"><span class="swatch sw-apt" aria-hidden="true"></span>Andariel</a>
+              <a class="elink" href="#era=2025&amp;sel=apt37"><span class="swatch sw-apt" aria-hidden="true"></span>APT37</a>
+              <a class="elink" href="#era=2025&amp;sel=it-worker-unit-mid"><span class="swatch sw-mixed" aria-hidden="true"></span>DPRK IT worker unit</a>
+            </p>
+          </section>
+          <section>
+            <h2>Sources and disclaimer</h2>
+            <p>The chart uses public documents only: UN Security Council resolutions, sanctions lists and Panel of Experts reports, US Department of Justice indictments, US Treasury sanctions notices, CISA and FBI advisories, security-vendor research and major media. Public information on North Korean organisations is limited and sources often conflict. Such items are marked as disputed, with a note on who says what.</p>
+            <p>This site is an independent research aid and is not affiliated with any government or organisation. Content is current to December 2026.</p>
+            <h3>Key sources</h3>
+            <ul class="refs intro-sources">
+              <li><a class="ref-link" href="https://msmt.info/reports" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">The 2025 multilateral sanctions-monitoring report (cyber and IT-worker activities) <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · Multilateral Sanctions Monitoring Team · 2025-10-22</span></li>
+              <li><a class="ref-link" href="https://www.ic3.gov/PSA/2025/PSA250226" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">FBI public service announcement: North Korea Responsible for $1.5 Billion Bybit Hack <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · FBI IC3 · 2025-02-26</span></li>
+              <li><a class="ref-link" href="https://documents.un.org/doc/undoc/gen/n24/032/68/pdf/n2403268.pdf" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Final report of the UN Panel of Experts (S/2024/215) <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · United Nations · 2024-03-07</span></li>
+              <li><a class="ref-link" href="https://scsanctions.un.org/r/en/dprk" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">UN Security Council sanctions list (DPRK) <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · UN Security Council</span></li>
+              <li><a class="ref-link" href="https://home.treasury.gov/news/press-releases/sm774" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">US Treasury sanctions on Lazarus Group, Bluenoroff and Andariel <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · US Department of the Treasury · 2019-09-13</span></li>
+              <li><a class="ref-link" href="https://ofac.treasury.gov/media/923126/download" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Guidance on DPRK information technology workers <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-7.5a.75.75 0 0 1 .75-.75H6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ref-meta"> · US Department of State, Department of the Treasury and FBI · 2022-05-16</span></li>
+            </ul>
+          </section>
+        </div>
+      </article>
+    </div>
+  </aside>
+  <div id="selStatus" class="sr-only" role="status"></div>
+
+  <div id="banner" role="region" aria-label="通知" hidden></div>
+
+  <dialog id="aboutDlg" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">關於這張圖</h2>
+    <div id="aboutBody"></div>
+    <form method="dialog"><button id="aboutClose" type="submit" class="btn">關閉</button></form>
+  </dialog>
+
+  <!--
+    Script order is a CONTRACT (see data/_schema.md). Plain <script> only:
+    no type="module", no fetch, relative paths only (must work from file://).
+    scripts/validate.js checks that the data/ portion below equals its DATA_FILES list.
+  -->
+  <script src="lib/dagre.min.js"></script>
+  <script src="js/registry.js"></script>
+  <script src="data/sources-msmt.js"></script>
+  <script src="data/sources-historical.js"></script>
+  <script src="data/sources-era3.js"></script>
+  <script src="data/entities-core.js"></script>
+  <script src="data/entities-historical.js"></script>
+  <script src="data/entities-era3.js"></script>
+  <script src="data/entities-additions.js"></script>
+  <script src="data/entities-groups.js"></script>
+  <script src="data/entities-clusters.js"></script>
+  <script src="data/sources-intel.js"></script>
+  <script src="data/sources-corroboration.js"></script>
+  <script src="data/sources-ops.js"></script>
+  <script src="data/sources-additions.js"></script>
+  <script src="data/sources-groups.js"></script>
+  <script src="data/sources-enrich.js"></script>
+  <script src="data/sources-clusters.js"></script>
+  <script src="data/sources-history-apt.js"></script>
+  <script src="data/intel-apt.js"></script>
+  <script src="data/corroboration.js"></script>
+  <script src="data/ops.js"></script>
+  <script src="data/enrich.js"></script>
+  <script src="data/history-apt.js"></script>
+  <script src="data/names-ko.js"></script>
+  <script src="data/era-1-pre2009.js"></script>
+  <script src="data/era-2-2009-2015.js"></script>
+  <script src="data/era-3-2016-2023.js"></script>
+  <script src="data/era-4-2025.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

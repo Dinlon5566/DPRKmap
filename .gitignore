@@ -1,0 +1,25 @@
+# Research write-ups made while reviewing the site (not part of the site itself)
+research_notes/
+reports/
+
+# Local tool settings
+.claude/
+
+# Secrets and local environment
+.env
+.env.*
+
+# Tooling and caches
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,364 @@
+/*
+ * data/era-4-2025.js — 時代 ④：2025 年（MSMT/2025/2 Figure 1 快照）。
+ * 擁有者：agent C。
+ *
+ * 骨幹＝Figure 1（learning/MSMT2025_DPRK_notes/_assets/fig-1-zh.svg）：
+ *   55 個 <g id> 節點；65 條 <path class="edge"> 之中，56 條是有箭頭的隸屬邊，
+ *   6 條是無箭頭的匯流排／幹線（53 局、軍需工業部、313 總局、第 3 局、110 研究所、63 研究所），
+ *   3 條是圖例範例線（紅／實／虛）。本檔把 56 條隸屬邊逐一編碼（見每條的 svg 註記）。
+ * extra: true ＝ Figure 1 沒畫、來自正文或外部情資的節點／邊。
+ */
+(function () {
+  var MSMT = 'msmt-2025-2';
+  function M(loc) { return { id: MSMT, loc: loc }; }
+  var F1 = M('p. 13 Figure 1');
+  var C = 'confirmed', R = 'reported', I = 'inferred', D = 'disputed';
+
+  function n(id, extra) {
+    var o = { id: id, sources: [F1], confidence: C };
+    if (extra) for (var k in extra) o[k] = extra[k];
+    return o;
+  }
+  function e(from, to, kind, extra) {
+    var o = { from: from, to: to, kind: kind || C, sources: [F1], confidence: kind === 'inferred' ? I : C };
+    if (extra) for (var k in extra) o[k] = extra[k];
+    return o;
+  }
+
+  DPRK.addEra({
+    id: '2025',
+    order: 4,
+    label: { zh: '2025 年', en: '2025' },
+    dateRange: { from: '2024-01', to: '2025-11' },
+    summary: {
+      zh: '金正恩之下分為三支。人民軍一支由總參謀部經偵察總局到第 3 局。國務委員會轄國家保衛省、國防省、原子能工業省與人民保安省。勞動黨中央則有 39 號室、軍需工業部與科學教育部。駭客能力集中在偵察總局第 3 局，包括 110 研究所、63 研究所與 970 所，至少有 7 個 APT。IT 工作者分散在各部會，經由掩護公司派往中國、俄羅斯、寮國、坦尚尼亞等地。幾乎每個單位都隸屬聯合國受制裁的實體。',
+      en: 'Under Kim Jong Un there are three branches. The KPA branch runs from the General Staff through the RGB to its Third Bureau. The State Affairs Commission oversees the MSS, MND, MAEI and MPS. The party Central Committee holds Office 39, the MID and the Science and Education Department. Hacking expertise is concentrated in the RGB Third Bureau: the 110 and 63 Research Centers and Office 970, with at least seven APTs. IT workers are spread across ministries and sent through front companies to China, Russia, Laos, Tanzania and elsewhere. Almost every unit sits under a UN-designated entity.'
+    },
+    root: 'leader',
+    branches: ['kpa-supreme-command', 'sac', 'kwp-cc'],
+
+    groups: [
+      { id: 'finance', label: { zh: '金融管道', en: 'Financial channels' },
+        note: { zh: '替北韓收款、匯兌、轉移資金的銀行。美國 2025 年的制裁把這些銀行和洗白網路犯罪所得、IT 工作者收入連在一起，但沒有說隸屬哪個單位。', en: 'Banks that receive, exchange and move money for North Korea. US sanctions in 2025 tie them to laundering cybercrime proceeds and IT-worker pay, but do not say which unit they belong to.' } },
+      { id: 'unplaced', label: { zh: '上級不明的單位', en: 'Units with no known parent' },
+        note: { zh: '官方制裁點名、和 IT 工作者或加密貨幣有關的北韓單位，以及資安廠商另行追蹤的北韓駭客群集。公開來源沒有說這些單位的上級是誰。', en: 'North Korean bodies named in official sanctions in connection with IT workers or cryptocurrency, and North Korean hacking clusters that security vendors track separately. Public sources do not state their parent.' } },
+      { id: 'laundering', label: { zh: '洗錢與變現服務', en: 'Laundering and cash-out services' },
+        note: { zh: '北韓以外的混幣器、交易平台、金融集團與場外交易商。各國政府指稱北韓駭客利用這些管道洗白或兌現竊得的加密貨幣。這些都不是北韓機關。', en: 'Mixers, exchanges, financial groups and over-the-counter traders outside North Korea. Governments say North Korean hackers used them to launder or cash out stolen crypto. They are not DPRK bodies.' } },
+      { id: 'foreign', label: { zh: '境外協力者與掩護', en: 'Overseas facilitators and fronts' },
+        note: { zh: '被美國制裁或起訴、僱用北韓 IT 工作者、替他們換匯、代管筆電或開設空殼公司的境外個人與公司，均非北韓機關。', en: 'Non-North Korean people and companies sanctioned or charged by the US for employing North Korean IT workers, exchanging their money, hosting laptops or setting up shell companies. They are not DPRK bodies.' } },
+      { id: 'partners', label: { zh: '合作的犯罪集團', en: 'Criminal partners' },
+        note: { zh: '資安廠商觀察到與北韓駭客合作的勒索軟體集團。每一例都只有單一廠商的說法，沒有官方確認。', en: 'Ransomware groups that security vendors have seen working with North Korean hackers. Each rests on a single vendor\'s account, without official confirmation.' } }
+    ],
+
+    nodes: [
+      n('leader', { label: { zh: '金正恩', en: 'Kim Jong Un', ko: '김정은' } }),
+
+      /* 左：人民軍 → 偵察總局 */
+      n('kpa-supreme-command'),
+      n('gsd'),
+      n('rgb'),
+      n('moranbong'),
+      n('third-bureau'),
+      n('rc-110', { label: { zh: '110 研究所', en: '110 Research Center' },
+        note: { zh: '110 研究所轄下的 APT 常被合稱為「Lazarus Group」，這個詞有時也泛指整個北韓網路計畫。部分來源寫作 110 Research Institute。', en: 'The 110 Research Center\'s APTs are often collectively called the "Lazarus Group", a term sometimes also used for the whole DPRK cyber programme. Some sources call it the 110 Research Institute.' } }),
+      n('temp-hermit'),
+      n('citrine-sleet'),
+      n('tradertraitor'),
+      n('cryptocore'),
+      n('moonstone-sleet', { confidence: I,
+        note: { zh: '與 110 研究所的隸屬是推測，2025 年多邊制裁監督報告的正文列為「隸屬未確認」。', en: 'Its place under the 110 Research Center is only suspected. The text of the 2025 multilateral sanctions-monitoring report lists its affiliation as unconfirmed.' } }),
+      n('chosun-expo', { category: 'front', label: { zh: '朝鮮博覽會合資公司', en: 'Chosun Expo Joint Venture Corporation' } }),
+      n('liaison-722'),
+      n('rc-63', { confidence: D, label: { zh: '63 研究所', en: '63 Research Center' },
+        note: { zh: '2025 年多邊制裁監督報告其中一處把 63 研究所放在第 3 局之下。同一份報告另一處卻指出，63 研究所原屬 414 聯絡所，2015 年改為偵察總局直屬。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report says it belonged to the 414 Liaison Office until 2015 and has since reported directly to the RGB.' } }),
+      n('kimsuky'),
+      n('ta408', { label: { zh: 'TA408', en: 'TA408' },
+        note: { zh: '部分資料把這個單位印成 TA406，但 TA406 是 Konni 的別名。2025 年多邊制裁監督報告的正文寫的是 TA408，又稱 Cerium。', en: 'Some material prints this unit as TA406, but TA406 is an alias of Konni. The text of the 2025 multilateral sanctions-monitoring report names TA408, also known as Cerium.' } }),
+      n('konni'),
+      n('office-970'),
+      n('andariel'),
+      n('liaison-414'),
+
+      /* 中：國務委員會 */
+      n('sac'),
+      n('mss'),
+      n('apt37'),
+      n('mnd'),
+      n('bureau-53'),
+      n('osong-shipping'),
+      n('chonsurim'),
+      n('junggongchon'),
+      n('liaoning-cti'),
+      n('bureau-61'),
+      n('chinyong'),
+      n('alias-llc'),
+      n('shenyang-geumpungri'),
+      n('pioneer-bencont'),
+      n('maei'),
+      n('office-607'),
+      n('kmctc'),
+      n('mps', { label: { zh: '社會安全省（原人民保安省）', en: 'Ministry of Social Security (formerly People\'s Security)', ko: '사회안전성' },
+        note: { zh: '2020 年改名社會安全省，但報告仍用改名前的名稱「人民保安省」（Ministry of Public Security）。', en: 'Renamed the Ministry of Social Security in 2020, but the report still uses the pre-2020 name, Ministry of Public Security (人民保安省).' } }),
+      n('amnokgang'),
+
+      /* 右：勞動黨中央 */
+      n('kwp-cc'),
+      n('office-39'),
+      n('kyonghung-it'),
+      n('mid'),
+      n('gb-313'),
+      n('yanbian-silverstar'),
+      n('volasys-silverstar'),
+      n('sinhung-it'),
+      n('gb-75'),
+      n('ryugyong'),
+      n('sans-fab'),
+      n('sangsin', { note: { zh: '2025 年多邊制裁監督報告的組織圖列出 Sangsin，但逐一介紹各單位的正文未提。報告另一處關於 IT 工作者的個案研究則談到 Sangsin。', en: 'The organisation chart in the 2025 multilateral sanctions-monitoring report lists Sangsin, but the report\'s unit-by-unit overview does not. A case study on IT workers elsewhere in the report covers it.' } }),
+      n('it-worker-unit-mid', { category: 'mixed', confidence: I,
+        note: { zh: '與軍需工業部的隸屬是推測，報告正文沒有對應段落。', en: 'Its place under the MID is only suspected. The report text has no matching passage.' } }),
+      n('sed'),
+      n('pitb'),
+
+      /* extra：正文才有 */
+      { id: 'rc-227', extra: true, sources: [M('p. 18'), 'dailynk-2025-03-lab227'], confidence: R,
+        note: { zh: '南韓媒體報導 227 研究所於 2025 年 3 月成立，報告正文也有提及。', en: 'Reported established in March 2025 by South Korean media. It is also mentioned in the report text.' } },
+      { id: 'bureau-325', extra: true, sources: [M('p. 12')], confidence: R,
+        note: { zh: '報告只說獨立研究與媒體指認了 325 局，未說明上級。325 局隸屬偵察總局只是推測。', en: 'The report only says independent researchers and media have identified a 325 Bureau and gives no parent. Its place under the RGB is only an inference.' } },
+      { id: 'green-pine', extra: true, sources: [M('p. 14')], confidence: C },
+      { id: 'kyonghung-trading-bureau', extra: true, sources: [M('pp. 57–59')], confidence: C,
+        note: { zh: '報告正文指出，Kyonghung IT 是本局的子公司。', en: 'The report text says Kyonghung IT is this bureau\'s subsidiary.' } },
+      { id: 'kktc', extra: true, sources: [M('p. 64')], confidence: R,
+        note: { zh: '報告稱 KKTC 是 53 局「可能的」掩護公司。', en: 'The report calls it a "possible" Bureau 53 front.' } },
+      { id: 'umnal', extra: true, sources: [M('p. 64')], confidence: C },
+      { id: 'state-it-bureau', extra: true, sources: [M('pp. 20–21'), M('p. 56')], confidence: I,
+        note: { zh: '報告沒有說明國家資訊技術局的上級，隸屬國務委員會只是推測。', en: 'The report does not say whom the State Information Technology Bureau reports to. Its place under the SAC is only an inference.' } },
+      { id: 'sans', extra: true, sources: [M('p. 21')], confidence: C,
+        note: { zh: '報告正文提到第二自然科學院，並把其外事局直接列在軍需工業部之下。', en: 'Mentioned in the report text, which lists its Foreign Affairs Bureau directly under the MID.' } },
+      { id: 'contagious-interview', extra: true, sources: [M('p. 23')], confidence: I,
+        note: { zh: '報告正文列為「隸屬未確認」，隸屬 110 研究所只是推測。', en: 'Listed as "unconfirmed affiliation". Its place under the 110 Research Center is only an inference.' } },
+      { id: 'wagemole', extra: true, sources: [M('p. 23'), M('p. 64')], confidence: I,
+        note: { zh: '報告說可能由相關北韓 IT 工作者進行，隸屬未確認。一名 Umnal 成員可能與此有關。', en: 'The report says it is probably run by associated IT workers, with affiliation unconfirmed. One Umnal member may be linked.' } },
+
+      /* extra：外部情資（MSMT 報告沒有） */
+      { id: 'korea-sobaeksu', extra: true, sources: ['ofac-2025-07-24'], confidence: C,
+        note: { zh: '資料來自美國財政部 2025 年 7 月 24 日的制裁公告。', en: 'Based on the US Treasury designation of 24 July 2025.' } },
+      { id: 'korea-sinjin', extra: true, sources: ['ofac-2025-08-27'], confidence: R,
+        note: { zh: '資料來自美國財政部 2025 年 8 月 27 日的制裁公告。公告稱其隸屬「人民武力省總政治局」，並指揮 Chinyong 的 IT 工作者。', en: 'Based on the US Treasury designation of 27 August 2025, which says it sits under the "Ministry of People\'s Armed Forces General Political Bureau" and directs Chinyong\'s IT workers.' } },
+
+      /* extra：南韓制裁、美國指引與廠商報告補上的單位（missing-units agent） */
+      { id: 'kpa-gpb', extra: true, sources: ['ofac-2025-08-27'], confidence: R,
+        note: { zh: '美國財政部說 Korea Sinjin 隸屬「人民武力省總政治局」。這是公開文件中少數把軍隊政治機關和 IT 工作者收入連起來的說法。', en: 'US Treasury says Korea Sinjin is subordinate to the "Ministry of People\'s Armed Forces General Political Bureau". This is one of the few public statements tying the army\'s political apparatus to IT-worker revenue.' } },
+      { id: 'myongan-company', extra: true, sources: ['other-rok-mofa-2024-05-24'], confidence: C,
+        note: { zh: '南韓 2024 年 5 月 24 日制裁這家公司在海參崴的 5 名 IT 人員，並說公司屬軍需工業部。', en: 'South Korea sanctioned five of its IT workers in Vladivostok on 24 May 2024, saying the company belongs to the Munitions Industry Department.' } },
+      { id: 'korea-kumjong', extra: true, sources: ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313'], confidence: C,
+        note: { zh: '南韓 2024 年 12 月 26 日制裁。公告沒寫上級，推測隸屬 313 總局，唯一依據是同一次行動制裁的其他人都屬 313 總局。', en: 'Sanctioned by South Korea on 26 December 2024. The announcement gives no parent. It is presumed to belong to the 313 General Bureau only because everyone else in the same action belongs to that bureau.' } },
+      { id: 'mirim-college', extra: true, label: { zh: '平壤自動化大學（美林大學）', en: 'Pyongyang University of Automation (Mirim College)' }, category: 'university',
+        sources: ['ofac-2023-05-23', 'other-rok-2023-02-10-cyber-sanctions', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
+        note: { zh: '美國與南韓 2023 年的制裁仍有效。美國財政部說這所大學的畢業生多進入偵察總局的網路單位。2024–2025 年沒有新的官方文件提到這所大學。', en: 'The 2023 US and South Korean designations still stand. US Treasury says many of its graduates join RGB cyber units. No new official document mentions it in 2024–25.' } },
+      { id: 'kim-il-sung-univ', extra: true, sources: ['other-sekoia-2026-beyond-lazarus', 'other-2022-05-16-it-advisory'], confidence: R },
+      { id: 'kim-chaek-univ', extra: true, sources: ['other-sekoia-2026-beyond-lazarus', 'other-2022-05-16-it-advisory'], confidence: R },
+      { id: 'kumsong-academy', extra: true, sources: ['other-rok-mofa-2023-05-23-it', 'other-2022-05-16-it-advisory', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
+        note: { zh: '培養資訊與網路資優生的平壤中學，南韓 2023 年將其列入制裁。', en: 'A Pyongyang secondary school for pupils gifted in IT and cyber, sanctioned by South Korea in 2023.' } },
+
+      /* extra：廠商另行追蹤的群集（threat clusters agent；見 data/entities-clusters.js） */
+      { id: 'unc2970', extra: true, sources: ['mandiant-2024-09-18-unc2970', 'other-gtig-2026-02-13-ai-tracker'], confidence: R,
+        note: { zh: 'UNC2970 在 2024 年以植入木馬的 PDF 閱讀器鎖定能源與航太業的資深員工。Google 2026 年說這個群集持續鎖定國防目標，並冒充企業招募人員。', en: 'In 2024 it used a trojanised PDF reader against senior staff in energy and aerospace. In 2026 Google said it keeps targeting defence and impersonating corporate recruiters.' } },
+
+      /* 獨立區塊（_schema.md §12）：不掛在組織樹上，與樹之間不畫邊，以實體的 related 互連 */
+      { id: 'foreign-trade-bank', group: 'finance', sources: ['ofac-2025-11-04', 'unsc-1718-list'], confidence: C,
+        note: { zh: '美國 2025 年 11 月制裁其駐海參崴首席代表等 2 人。', en: 'The US sanctioned two of its representatives, including its Vladivostok chief, in November 2025.' } },
+      { id: 'first-credit-bank', group: 'finance', sources: ['ofac-2025-11-04', 'ofac-2025-11-04-recent-actions'], confidence: C,
+        note: { zh: '美國指稱兩名銀行員替這家銀行管理含 530 萬美元加密貨幣的資金，部分與北韓勒索軟體行為者有關。', en: 'The US alleges two bankers managed funds for it including US$5.3 million in crypto, partly linked to a DPRK ransomware actor.' } },
+      { id: 'ryujong-credit-bank', group: 'finance', sources: ['ofac-2025-11-04', 'ofac-2025-11-04-recent-actions'], confidence: C },
+      { id: 'korea-daesong-bank', group: 'finance', sources: ['ofac-2025-11-04', 'unsc-1718-list'], confidence: C,
+        note: { zh: '聯合國名單說這家銀行屬 39 號室。', en: 'The UN list says it belongs to Office 39.' } },
+      { id: 'korea-songkwang', group: 'unplaced', sources: ['ofac-2025-07-08'], confidence: C },
+      { id: 'korea-saenal', group: 'unplaced', sources: ['ofac-2025-07-08'], confidence: C },
+      { id: 'fftdc', group: 'unplaced', sources: ['ofac-2026-10-28'], confidence: C,
+        note: { zh: '2026 年 10 月才被制裁，所述活動始於 2025 年。', en: 'Sanctioned only in October 2026, but the activity described began in 2025.' } },
+      { id: 'komid', group: 'unplaced', sources: ['other-protos-2025-10-23-msmt', 'ofac-2025-09-25-sb0264'], confidence: R,
+        note: { zh: '以 USDT 支付採購交易的說法來自 2025 年的多邊制裁監督報告，經媒體轉述。美國財政部確認 KOMID 又名 221 總局。', en: 'The claim of USDT payments in procurement deals comes from the 2025 multilateral sanctions-monitoring report as relayed by the media. The US Treasury confirms KOMID is also known as the 221 General Bureau.' } },
+      { id: 'unc3782', group: 'unplaced', extra: true, sources: ['mandiant-2025-04-m-trends'], confidence: R,
+        note: { zh: 'Mandiant 追蹤的加密貨幣釣魚群集，2024 年把 Solana 使用者導向錢包清空器網頁。', en: 'A crypto-phishing cluster tracked by Mandiant. In 2024 it steered Solana users to wallet-drainer pages.' } },
+      { id: 'coral-sleet', group: 'unplaced', extra: true, sources: ['other-microsoft-2025-jasper-sleet', 'other-microsoft-2026-10-29-dprk-ai', 'other-microsoft-naming'], confidence: R,
+        note: { zh: 'Microsoft 2025 年仍稱 Storm-1877，列為與 IT 工作者活動不同、從事詐騙求職的北韓群集。Microsoft 之後把它正式命名為 Coral Sleet。', en: 'Still called Storm-1877 by Microsoft in 2025 and listed as a North Korean cluster pursuing fraudulent employment, separate from the IT-worker activity. Microsoft later gave it the full name Coral Sleet.' } },
+      { id: 'huione-group', group: 'laundering', sources: ['other-fincen-2025-05-01-huione', 'other-fincen-2025-10-14-huione', 'other-koreaherald-2025-10-22-msmt'], confidence: C },
+      { id: 'otc-traders-china', group: 'laundering', sources: ['other-koreaherald-2025-10-22-msmt', MSMT], confidence: C,
+        note: { zh: '本時代沒有新點名的交易商。2025 年的多邊制裁監督報告說北韓仍透過中國等地的海外仲介兌現。', en: 'No new traders were named in this era. The 2025 multilateral sanctions-monitoring report says the DPRK still cashes out through overseas brokers in China and elsewhere.' } },
+      { id: 'tornado-cash', group: 'laundering', sources: ['other-elliptic-2024-03-14-tornado', 'ofac-2025-03-21-tornado-delisting'], confidence: R,
+        note: { zh: '北韓 2024 年再度使用 Tornado Cash 是 Elliptic 的觀察。美國在 2025 年 3 月 21 日撤銷了制裁。', en: 'Renewed North Korean use in 2024 is Elliptic\'s observation. The US lifted its sanctions on 21 March 2025.' } },
+      { id: 'garantex', group: 'laundering', sources: ['other-techcrunch-2025-03-07-garantex', 'doj-2025-03-07-garantex'], confidence: R,
+        note: { zh: '2025 年 3 月遭多國查扣，經營者被起訴。與 Lazarus 的關聯只見於起訴書的指控。', en: 'Seized in an international operation and its operators charged in March 2025. The Lazarus link rests only on an allegation in the indictment.' } },
+      { id: 'asatryan-llc', group: 'foreign', sources: ['ofac-2025-07-08'], confidence: C },
+      { id: 'fortuna-llc', group: 'foreign', sources: ['ofac-2025-07-08'], confidence: C },
+      { id: 'quangvietdnbg', group: 'foreign', sources: ['ofac-2026-03-12'], confidence: C },
+      { id: 'us-laptop-farms', group: 'foreign', sources: ['doj-2025-07-24-chapman', 'doj-2025-01-23'], confidence: C },
+      { id: 'wang-shell-companies', group: 'foreign', sources: ['doj-2025-06-30'], confidence: C,
+        note: { zh: '起訴書的指控。', en: 'Allegations in the charging documents.' } },
+      { id: 'taggcar', group: 'foreign', sources: ['other-bleepingcomputer-2026-05-laptop-farms', 'doj-2025-01-23'], confidence: C },
+      { id: 'play-ransomware', group: 'partners', sources: ['other-unit42-2024-10-30-play'], confidence: R,
+        note: { zh: 'Unit 42 以中等信心判斷與 Andariel 合作。', en: 'Unit 42 assesses with moderate confidence that it worked with Andariel.' } },
+      { id: 'qilin-ransomware', group: 'partners', sources: ['other-bleepingcomputer-2025-03-qilin'], confidence: R,
+        note: { zh: 'Microsoft 說 Moonstone Sleet 部署 Qilin 的勒索軟體。', en: 'Microsoft says Moonstone Sleet deploys its ransomware.' } },
+    ],
+
+    edges: [
+      /* 指揮層 */
+      e('leader', 'kpa-supreme-command'),                                   // M675 57 V78 H184 V101
+      e('leader', 'sac'),                                                   // M675 78 V99
+      e('leader', 'kwp-cc'),                                                // M675 78 H1244 V99
+      e('leader', 'rgb', 'control', { sources: [F1, M('p. 14')],
+        label: { zh: '可直接指揮', en: 'direct line' },
+        note: { zh: '某參與國評估，重大網路行動等特殊情況下，金正恩可能與偵察總局保有直接指揮線。', en: 'A Participating State assesses that for special cases such as major cyber operations, Kim may keep a direct line of control to the RGB.' } }), // M547 39 H429 V260 H311 red
+
+      /* 左支 */
+      e('kpa-supreme-command', 'gsd'),                                      // M184 155 V178
+      e('gsd', 'rgb'),                                                      // M184 211 V231
+      e('moranbong', 'rgb', C, { layoutReverse: true,
+        note: { zh: '牡丹峰大學輸送畢業生進入偵察總局的網路單位。', en: 'Moranbong supplies graduates to the RGB\'s cyber units.' } }), // M92 340 V285
+      e('rgb', 'third-bureau'),                                             // M184 285 V474
+      e('third-bureau', 'rc-110'),                                          // M183 528 V647 H124 V673
+      e('third-bureau', 'liaison-722'),                                     // bus 647 → V673 @582
+      e('third-bureau', 'rc-63', C, { confidence: D, sources: [F1, M('p. 14'), M('p. 16')],
+        note: { zh: '2025 年多邊制裁監督報告其中一處把 63 研究所放在第 3 局下。同一份報告另一處則指出 63 研究所 2015 年起直屬偵察總局。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report instead says the 63 Research Center has reported directly to the RGB since 2015.' } }), // bus @810
+      e('third-bureau', 'office-970'),                                      // bus @1041
+      e('third-bureau', 'liaison-414'),                                     // bus @1257
+      e('rc-110', 'chosun-expo'),                                           // M227 690 H282
+      e('liaison-722', 'chosun-expo'),                                      // M486 690 H456
+      e('rc-110', 'moonstone-sleet', 'inferred', { sources: [F1, M('p. 23')],
+        note: { zh: '疑似隸屬，報告正文列為隸屬未確認。', en: 'Suspected subordination. The text says affiliation is unconfirmed.' } }), // M227 684 H262 V610 dashed
+      e('rc-110', 'temp-hermit'),                                           // spine M44 707 V893 → H87
+      e('rc-110', 'citrine-sleet'),
+      e('rc-110', 'tradertraitor'),
+      e('rc-110', 'cryptocore'),
+      e('rc-63', 'kimsuky'),                                                // spine M706 707 V836 → H729
+      e('rc-63', 'ta408'),
+      e('rc-63', 'konni'),
+      e('office-970', 'andariel'),                                          // M953 708 V739 H973
+
+      /* 中支 */
+      e('sac', 'mss'),                                                      // M675 133 V150 H550 V165
+      e('sac', 'mnd'),                                                      // M675 150 H863 V165
+      e('sac', 'maei'),                                                     // M675 150 V279 H348 V300
+      e('sac', 'mps'),                                                      // M579 279 V300
+      e('mss', 'apt37'),                                                    // M461 200 V229 H499
+      e('maei', 'office-607'),                                              // M348 355 V369
+      e('office-607', 'kmctc'),                                             // M260 404 V440 H282
+      e('mps', 'amnokgang'),                                                // M482 336 V375 H500
+      e('mnd', 'bureau-53'),                                                // M740 200 V233 H781
+      e('mnd', 'bureau-61'),                                                // M740 233 V443
+      e('bureau-53', 'osong-shipping'),                                     // spine M790 251 V394 → H808
+      e('bureau-53', 'chonsurim'),
+      e('bureau-53', 'junggongchon'),
+      e('bureau-53', 'liaoning-cti'),
+      e('bureau-61', 'chinyong'),                                           // M605 478 V507 H623
+      e('chinyong', 'alias-llc'),                                           // M792 524 V549 H471 V575
+      e('chinyong', 'shenyang-geumpungri'),                                 // M792 549 H700 V575
+      e('chinyong', 'pioneer-bencont'),                                     // M792 549 H927 V575
+
+      /* 右支 */
+      e('kwp-cc', 'office-39'),                                             // M1199 188 H1148
+      e('kwp-cc', 'mid'),                                                   // M1199 188 H1228
+      e('kwp-cc', 'sed'),                                                   // M1199 153 V460 H1165
+      e('office-39', 'kyonghung-it'),                                       // M1056 206 V240 H1073
+      e('sed', 'pitb'),                                                     // M1007 478 V516 H1033
+      e('mid', 'gb-313'),                                                   // spine M1251 206 V518 → H1295
+      e('mid', 'gb-75'),
+      e('mid', 'sans-fab'),
+      e('mid', 'it-worker-unit-mid', 'inferred', {
+        note: { zh: '疑似隸屬，報告正文沒有說明。', en: 'Suspected subordination, not explained in the text.' } }), // M1251 518 V609 H1294 dashed
+      e('gb-313', 'yanbian-silverstar'),                                    // spine M1320 257 V376 → H1337
+      e('gb-313', 'volasys-silverstar'),
+      e('gb-313', 'sinhung-it'),
+      e('gb-75', 'ryugyong'),                                               // M1318 439 V468 H1337
+      e('sans-fab', 'sangsin'),                                             // M1319 533 V563 H1337
+
+      /* extra：正文才有（每條都附來源與信心） */
+      { from: 'rgb', to: 'rc-227', kind: C, sources: [M('p. 18'), 'dailynk-2025-03-lab227'], confidence: R },
+      { from: 'rgb', to: 'bureau-325', kind: 'inferred', sources: [M('p. 12')], confidence: I,
+        note: { zh: '報告未說明 325 局的上級。', en: 'The report does not state the 325 Bureau\'s parent.' } },
+      { from: 'rgb', to: 'green-pine', kind: C, sources: [M('p. 14')], confidence: C },
+      { from: 'office-39', to: 'kyonghung-trading-bureau', kind: C, sources: [M('pp. 57–59')], confidence: C },
+      { from: 'bureau-53', to: 'kktc', kind: 'inferred', sources: [M('p. 64')], confidence: R,
+        note: { zh: '報告稱 KKTC 是 53 局可能的掩護公司。', en: 'The report calls KKTC a possible Bureau 53 front.' } },
+      { from: 'chinyong', to: 'umnal', kind: C, sources: [M('p. 64')], confidence: C },
+      { from: 'sac', to: 'state-it-bureau', kind: 'inferred', sources: [M('pp. 20–21'), M('p. 56')], confidence: I,
+        note: { zh: '報告未說明國家資訊技術局的上級，隸屬國務委員會只是推測。', en: 'The report does not state the State Information Technology Bureau\'s parent. Its place under the SAC is only an inference.' } },
+      { from: 'mid', to: 'sans', kind: 'inferred', sources: [M('p. 21')], confidence: I,
+        note: { zh: '報告把外事局列在軍需工業部之下，但沒有直接說第二自然科學院本體隸屬軍需工業部。', en: 'The report lists the Foreign Affairs Bureau under the MID but does not state outright that the Academy itself sits under the MID.' } },
+      { from: 'rc-110', to: 'contagious-interview', kind: 'inferred', sources: [M('p. 23')], confidence: I,
+        note: { zh: '隸屬未確認。', en: 'Affiliation unconfirmed.' } },
+      { from: 'rc-110', to: 'wagemole', kind: 'inferred', sources: [M('p. 23')], confidence: I,
+        note: { zh: '隸屬未確認，也可能與 Chinyong 旗下的 Umnal 有關。', en: 'Affiliation unconfirmed. It may also be linked to Chinyong\'s Umnal delegation.' } },
+
+      /* extra：外部情資 */
+      { from: 'mid', to: 'korea-sobaeksu', kind: C, sources: ['ofac-2025-07-24'], confidence: C,
+        note: { zh: '美國財政部：軍需工業部的掩護公司。', en: 'US Treasury: a front company for the MID.' } },
+      { from: 'mnd', to: 'korea-sinjin', kind: 'inferred', sources: ['ofac-2025-08-27'], confidence: R,
+        note: { zh: '財政部寫的上級是「人民武力省總政治局」。人民武力省是國防省的舊名，所以與國防省的關係只是近似。', en: 'Treasury names the parent as the "Ministry of People\'s Armed Forces General Political Bureau". The MPAF is the MND\'s former name, so the link to the MND is only approximate.' } },
+
+      /* extra：補充單位（missing-units agent） */
+      { from: 'mnd', to: 'kpa-gpb', kind: 'inferred', sources: ['ofac-2025-08-27'], confidence: R,
+        note: { zh: '財政部的寫法是「人民武力省總政治局」，人民武力省即今日的國防省。總政治局一般被視為人民軍的機關，與國防省的確切關係未見官方說明。', en: 'Treasury\'s wording is "Ministry of People\'s Armed Forces General Political Bureau", and the MPAF is today\'s MND. The bureau is generally treated as a KPA body, and its exact relationship to the ministry is not set out in official sources.' } },
+      { from: 'kpa-gpb', to: 'korea-sinjin', kind: C, sources: ['ofac-2025-08-27'], confidence: C,
+        note: { zh: '美國財政部：Korea Sinjin 隸屬總政治局。', en: 'US Treasury: Korea Sinjin is subordinate to the General Political Bureau.' } },
+      { from: 'mid', to: 'myongan-company', kind: C, sources: ['other-rok-mofa-2024-05-24'], confidence: C,
+        note: { zh: '南韓外交部：屬軍需工業部。', en: 'South Korea\'s foreign ministry: it belongs to the Munitions Industry Department.' } },
+      { from: 'gb-313', to: 'korea-kumjong', kind: 'inferred', sources: ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313'], confidence: I,
+        note: { zh: '推測：與 14 名 313 總局人員在同一次行動中被制裁，但公告沒寫 Kumjong 的上級。', en: 'Inference: sanctioned in the same action as 14 operatives of the 313 General Bureau, but the announcement does not name its parent.' } },
+      { from: 'mirim-college', to: 'rgb', kind: C, layoutReverse: true, sources: ['ofac-2023-05-23'], confidence: R,
+        label: { zh: '輸送畢業生', en: 'feeds graduates to' },
+        note: { zh: '美國財政部 2023 年指出，畢業生多進入偵察總局的網路單位。', en: 'US Treasury said in 2023 that many graduates join RGB cyber units.' } },
+      { from: 'kim-il-sung-univ', to: 'rgb', kind: 'inferred', layoutReverse: true, sources: ['other-sekoia-2026-beyond-lazarus'], confidence: R,
+        label: { zh: '輸送畢業生', en: 'feeds graduates to' },
+        note: { zh: 'Sekoia 與 Kudelski 2026 年的報告指出，頂尖學生會被分派到偵察總局，或軍需工業部、國防省的 IT 單位。', en: 'Sekoia and Kudelski reported in 2026 that top students are commissioned into the RGB or placed in IT units of the Munitions Industry Department or the defence ministry.' } },
+      { from: 'kim-chaek-univ', to: 'rgb', kind: 'inferred', layoutReverse: true, sources: ['other-sekoia-2026-beyond-lazarus'], confidence: R,
+        label: { zh: '輸送畢業生', en: 'feeds graduates to' },
+        note: { zh: '同金日成綜合大學。', en: 'As for Kim Il Sung University.' } },
+      { from: 'kumsong-academy', to: 'kim-il-sung-univ', kind: 'inferred', layoutReverse: true, sources: ['other-2022-05-16-it-advisory', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
+        label: { zh: '升學', en: 'students move on to' } },
+      { from: 'kumsong-academy', to: 'kim-chaek-univ', kind: 'inferred', layoutReverse: true, sources: ['other-2022-05-16-it-advisory', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
+        label: { zh: '升學', en: 'students move on to' } },
+
+      /* extra：廠商另行追蹤的群集（threat clusters agent） */
+      { from: 'temp-hermit', to: 'unc2970', kind: 'inferred', sources: ['mandiant-2024-09-18-unc2970', 'mandiant-2023-03-09-unc2970-part1'], confidence: R,
+        note: { zh: 'Mandiant 說 UNC2970 的活動與 TEMP.Hermit 重疊，2023 年更以高度信心懷疑兩者相同。不過 Mandiant 一直用獨立代號追蹤 UNC2970，所以這層關係仍是推測。', en: 'Mandiant says UNC2970\'s activity overlaps with TEMP.Hermit, and in 2023 it suspected with high confidence they are the same. But it has always tracked UNC2970 under its own name, so the link remains unconfirmed.' } },
+    ],
+
+    changesFromPrevious: [
+      { zh: '據報 227 研究所於 2025 年 3 月成立，專攻 AI 驅動的進階駭客技術。', en: 'Research Center 227 is reported established in March 2025, focused on advanced AI-driven hacking.',
+        entities: ['rc-227', 'rgb'], sources: [M('p. 18'), 'dailynk-2025-03-lab227'], confidence: R },
+      { zh: '新群組 Moonstone Sleet 出現，由 Microsoft 於 2024 年 5 月命名，疑似隸屬 110 研究所。', en: 'A new group, Moonstone Sleet, appears. Microsoft named it in May 2024, and it is suspected of belonging to the 110 Research Center.',
+        entities: ['moonstone-sleet', 'rc-110'], sources: [M('p. 23'), 'other-microsoft-2024-moonstone'], confidence: C },
+      { zh: '國防省 61 局與 Chinyong 的海外派遣團名義被點名：Alias LLC（海參崴）、Pioneer Bencont Star（永珍）、Shenyang GeumpungRi（瀋陽）。', en: 'MND Bureau 61 and the names of Chinyong\'s overseas delegations are published: Alias LLC (Vladivostok), Pioneer Bencont Star (Vientiane) and Shenyang GeumpungRi (Shenyang).',
+        entities: ['bureau-61', 'chinyong', 'alias-llc', 'pioneer-bencont', 'shenyang-geumpungri'], sources: [M('p. 22')], confidence: C },
+      { zh: '平壤資訊技術局駐寮國人員於 2023 年移轉到國家保衛省，獲明確證實。', en: 'Former PITB staff in Laos are confirmed explicitly as transferred to the Ministry of State Security in 2023.',
+        entities: ['pitb', 'mss'], sources: [M('p. 18')], confidence: C },
+      { zh: '313 總局的掩護公司除 Yanbian Silverstar、Volasys Silver Star 外，首次公開 Sinhung 等多家。', en: 'Besides Yanbian Silverstar and Volasys Silver Star, the 313 General Bureau\'s fronts now include Sinhung and others published for the first time.',
+        entities: ['gb-313', 'sinhung-it'], sources: [M('p. 21')], confidence: C },
+      { zh: '970 所被明確列為 Andariel 的上級。', en: 'Office 970 is named explicitly as Andariel\'s parent.',
+        entities: ['office-970', 'andariel'], sources: [M('p. 16')], confidence: C },
+      { zh: 'TA408（Cerium）被明確列為 63 研究所轄下的 APT。', en: 'TA408 (Cerium) is listed explicitly as an APT under the 63 Research Center.',
+        entities: ['ta408', 'rc-63'], sources: [M('p. 16')], confidence: C },
+      { zh: '國防省 53 局的 Chonsurim、Junggongchon 等 IT 掩護公司，以及 39 號室的 Kyonghung IT，首次被公開點名並標出上級單位。', en: 'MND Bureau 53\'s IT fronts, including Chonsurim and Junggongchon, and Office 39\'s Kyonghung IT are publicly named with their parent units for the first time.',
+        entities: ['bureau-53', 'chonsurim', 'junggongchon', 'kyonghung-it', 'office-39'], sources: [M('p. 21'), M('p. 22')], confidence: C },
+      { zh: '美國 2025 年的單邊行動補上更多細節。OFAC 先後制裁 53 局與 Chonsurim（01-16）、Andariel 相關的 Song Kum Hyok（07-08）、軍需工業部掩護公司 Korea Sobaeksu（07-24）、Shenyang Geumpungri 與 Korea Sinjin（08-27），以及 KMCTC（11-04）。司法部則有 DPRK RevGen 起訴與筆電農場搜索（01-23、06-30）。', en: 'US unilateral actions in 2025 add further detail. OFAC designated Bureau 53 and Chonsurim (16 Jan), Andariel-linked Song Kum Hyok (8 Jul), MID front Korea Sobaeksu (24 Jul), Shenyang Geumpungri and Korea Sinjin (27 Aug) and KMCTC (4 Nov). DOJ brought "DPRK RevGen" indictments and searched laptop farms (23 Jan, 30 Jun).',
+        entities: ['bureau-53', 'chonsurim', 'andariel', 'korea-sobaeksu', 'shenyang-geumpungri', 'korea-sinjin', 'kmctc'],
+        sources: ['ofac-2025-01-16', 'ofac-2025-07-08', 'ofac-2025-07-24', 'ofac-2025-08-27', 'ofac-2025-11-04', 'doj-2025-01-23', 'doj-2025-06-30'], confidence: C },
+      { zh: '南韓 2024 年的制裁點出軍需工業部更多派遣管道。5 月 24 日點名海參崴的 Myongan 公司人員。12 月 26 日點名 313 總局在瀋陽、丹東、延吉、長春、大連與赤道幾內亞的 IT 代表團，以及 Kumjong 公司。美國同月起訴延邊銀星與 Volasys Silverstar 的 14 名人員。',
+        en: 'South Korean designations in 2024 expose more Munitions Industry Department channels. On 24 May South Korea named Myongan Company staff in Vladivostok. On 26 December it named the 313 General Bureau\'s IT delegations in Shenyang, Dandong, Yanji, Changchun, Dalian and Equatorial Guinea, plus the Kumjong company. The same month the US charged 14 Yanbian Silverstar and Volasys Silverstar personnel.',
+        entities: ['mid', 'myongan-company', 'gb-313', 'korea-kumjong', 'yanbian-silverstar', 'volasys-silverstar'],
+        sources: ['other-rok-mofa-2024-05-24', 'other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313', 'doj-2024-12-11-silverstar'], confidence: C },
+      { zh: '廠商另行追蹤的北韓群集持續活動。2024 年，UNC2970 改以植入木馬的 PDF 閱讀器鎖定能源與航太業資深員工，UNC3782 則轉向 Solana 使用者。Microsoft 2025 年把 Storm-1877 列為與 IT 工作者活動不同的詐騙求職群集，之後正式命名為 Coral Sleet。',
+        en: 'Clusters that vendors track separately stay active. In 2024 UNC2970 used a trojanised PDF reader against senior staff in energy and aerospace, and UNC3782 turned to Solana users. In 2025 Microsoft listed Storm-1877 as a fraudulent-employment cluster separate from the IT-worker activity, and later gave it the full name Coral Sleet.',
+        entities: ['unc2970', 'unc3782', 'coral-sleet'],
+        sources: ['mandiant-2024-09-18-unc2970', 'mandiant-2025-04-m-trends', 'other-microsoft-2025-jasper-sleet', 'other-microsoft-naming'], confidence: R }
+    ],
+
+    caveats: [
+      { zh: '63 研究所的位置互相矛盾：2025 年的多邊制裁監督報告一處寫 2015 年起直屬偵察總局，另一處則放在第 3 局下。本時代採用後者，並標為有爭議。', en: 'The 63 Research Center\'s placement is contradictory: the 2025 multilateral sanctions-monitoring report says in one place that it has reported directly to the RGB since 2015, and in another places it under the Third Bureau. This era follows the latter and flags it as disputed.' },
+      { zh: '報告只在指 110 研究所的四個 APT 時使用「Lazarus Group」，即 Temp.Hermit、Citrine Sleet、TraderTraitor 與 CryptoCore，不泛指整個北韓網路計畫。', en: 'The report uses "Lazarus Group" only for the 110 Research Center\'s four APTs, Temp.Hermit, Citrine Sleet, TraderTraitor and CryptoCore, not for the DPRK cyber programme as a whole.' },
+      { zh: '報告大量論斷的來源只寫「參與國資訊」，外界無法獨立查核。', en: 'Many of the report\'s claims are sourced only to "Participating State information" and cannot be independently verified.' }
+    ]
+  });
+})();
