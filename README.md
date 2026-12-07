@@ -146,7 +146,7 @@ node scripts/build-pages.js --check   # 不寫檔；有產生檔缺漏、過期�
 
 - 2009 年以前的結構幾乎沒有同時期的官方文件，多數來自 2014–2015 年的回溯分析與脫北者說法。
 - 自動排版的結果與原始組織圖相近但不完全相同；節點尺寸依瀏覽器字型即時計算。
-- 網站不使用 cookie，不會追蹤使用者，也不連外（除非 `lib/dagre.min.js` 載入失敗，才會改從 jsDelivr 載入同一版本）。
+- 網站使用 Google Analytics 統計造訪量（評估 ID 在 `site.json` 的 `analyticsId`，拿掉就不會載入）。除此之外只有在 `lib/dagre.min.js` 載入失敗時，才會改從 jsDelivr 載入同一版本。
 
 ## 授權
 

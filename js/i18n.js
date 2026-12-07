@@ -193,16 +193,16 @@
       zh: [
         '這張圖整理北韓從事網路行動、派遣 IT 工作者的機關，以及這些機關之間的隸屬關係，並比較 2009 年以前、2009–2015、2016–2023 與 2025 年四個時代的變化。內容全部來自公開資料，包括聯合國安理會的決議、制裁名單與專家小組報告，2025 年的多邊制裁監督報告，美國司法部的起訴書、財政部的制裁公告、CISA 與 FBI 的警示，以及資安公司的研究和主要媒體的報導。',
         '每個單位和每條關係都註明出處，並依證據強弱分級。有聯合國或美國司法部等官方文件確認的，不另外標示。只見於資安公司、媒體或南韓國家情報院的，標為「有報導」。來源彼此矛盾的標為「有爭議」，備註會寫出各方的說法。沒有直接證據、只是推論的，則標為「推測」。',
-        '北韓組織的公開資訊很少，各家說法常常對不上，連單位名稱的翻譯都不統一。這張圖是研究時的參考工具，不代表任何政府或機構的立場。內容和原始文件有出入時，請以原始文件為準。',
-        '這個網站只有靜態網頁，不使用 cookie，也不蒐集或追蹤訪客的任何資料。版面排列用的是開放原始碼程式庫 dagre（MIT 授權），隨網站一起提供。只有在這份程式庫載入失敗時，網頁才會改從 jsDelivr 下載同一個版本。'
+        '北韓組織的公開資訊很少，各家說法常常對不上，連單位名稱的翻譯都不統一。這張圖是研究時的參考工具，不代表任何政府或機構的立場。內容和原始文件有出入時，請以原始文件為準。'
       ],
       en: [
         'This chart shows which North Korean bodies run cyber operations and send IT workers abroad, how they relate to one another, and how that changed across four eras: before 2009, 2009–2015, 2016–2023 and 2025. Everything comes from public sources: UN Security Council resolutions, sanctions lists and Panel of Experts reports, the 2025 multilateral sanctions-monitoring report, US Department of Justice indictments, Treasury sanctions notices, CISA and FBI advisories, security-company research and major media.',
         'Every unit and every link cites its sources and is graded by the strength of the evidence. Anything confirmed by official documents, such as those of the UN or the US Department of Justice, carries no label. Items that rest on security companies, media or South Korea\'s National Intelligence Service are marked “Reported”. Where sources contradict each other, the item is marked “Disputed” and a note sets out who says what. Inferences without direct evidence are marked “Inferred”.',
-        'Public information on North Korean organisations is thin, accounts often disagree, and even the names are translated in different ways. This chart is a research aid and does not represent the position of any government or organisation. Where it differs from an original document, trust the document.',
-        'The site is a set of static pages. It sets no cookies and does not collect or track anything about its visitors. The layout uses dagre, an open-source library (MIT licence) that ships with the site. Only if that copy fails to load does the page fetch the same version from jsDelivr.'
+        'Public information on North Korean organisations is thin, accounts often disagree, and even the names are translated in different ways. This chart is a research aid and does not represent the position of any government or organisation. Where it differs from an original document, trust the document.'
       ]
     },
+    aboutContact: { zh: '聯絡：', en: 'Contact: ' },
+    aboutRepo: { zh: '原始碼：', en: 'Source code: ' },
     keyboardHelp: { zh: '鍵盤操作：按 ← 或 → 切換時代，按 / 搜尋，按 Esc 取消選取。也可以用 Tab 移到單位上，再按 Enter 選取。', en: 'Keyboard: press ← or → to change era, / to search and Esc to clear the selection. You can also Tab to a unit and press Enter to select it.' }
   };
 

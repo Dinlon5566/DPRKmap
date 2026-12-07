@@ -146,7 +146,7 @@ Run `--check` next to the validator. Running the script twice gives no diff, and
 
 - Hardly any contemporary official documents exist for the structure before 2009; most of it comes from retrospective analyses from 2014–2015 and defector accounts.
 - The automatic layout is close to the original org charts but not identical; node sizes are computed on the fly from the browser's fonts.
-- The site sets no cookies, does not track users and makes no outside connections (unless `lib/dagre.min.js` fails to load, in which case it loads the same version from jsDelivr).
+- The site uses Google Analytics to count visits (the measurement id is `analyticsId` in `site.json`; remove it and the tag is not loaded). Apart from that, it only reaches outside if `lib/dagre.min.js` fails to load, in which case it loads the same version from jsDelivr.
 
 ## Licence
 

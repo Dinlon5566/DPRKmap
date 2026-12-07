@@ -272,6 +272,7 @@ svg.hl-out .node, svg.hl-out .block-frame, svg.hl-out .edge, svg.hl-out .elabel 
 .p-fold[open] { padding-bottom: 6px; }
 .p-sec p { margin: 0 0 8px; }
 .muted { color: var(--muted); }
+.about-link { margin: 4px 0; overflow-wrap: anywhere; }
 .small { font-size: 12px; }
 .notice { background: #fff7e6; border: 1px solid #f3d9a4; padding: 6px 8px; border-radius: 4px; font-size: 12.5px; }
 

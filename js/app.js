@@ -12,7 +12,8 @@
   var DPRK = window.DPRK;
   var I = DPRK.i18n, t = I.t;
   // CDN fallback only used when lib/dagre.min.js is missing; pinned version + SRI (same bytes as the vendored file)
-  var DAGRE_CDN = 'https://cdn.jsdelivr.net/npm/@dagrejs/dagre@1.1.8/dist/dagre.min.js';
+  var CONTACT_EMAIL = 'admin@dinlon5566.com', REPO_URL = 'https://github.com/Dinlon5566/DPRKmap';
+  var DAGRE_CDN ='https://cdn.jsdelivr.net/npm/@dagrejs/dagre@1.1.8/dist/dagre.min.js';
   var DAGRE_SRI = 'sha384-APx0Be9S9z04dTSdhLIIDbTZcU5XrIh2mdU3KlrwJ6+r/5wn/XSXNb6BBAGWZ++D';
 
   /* ---------- console error counter (for selfTest; installed only with #selftest=1 at load) ---------- */
@@ -597,6 +598,14 @@
     var body = $('aboutBody');
     while (body.firstChild) body.removeChild(body.firstChild);
     t('aboutBody').forEach(function (p) { var e = document.createElement('p'); e.textContent = p; body.appendChild(e); });
+    [['aboutContact', 'mailto:' + CONTACT_EMAIL, CONTACT_EMAIL], ['aboutRepo', REPO_URL, REPO_URL.replace('https://', '')]].forEach(function (row) {
+      var e = document.createElement('p'), a = document.createElement('a');
+      e.className = 'about-link';
+      e.appendChild(document.createTextNode(t(row[0])));
+      a.href = row[1]; a.textContent = row[2];
+      if (row[1].indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      e.appendChild(a); body.appendChild(e);
+    });
     var k = document.createElement('p'); k.className = 'muted'; k.textContent = t('keyboardHelp'); body.appendChild(k);
     $('aboutClose').textContent = t('close');
   }
