@@ -60,8 +60,8 @@
       aliases: ['KKBC', 'KPe.025'],
       category: 'finance',
       descriptions: {
-        zh: '對外貿易銀行旗下的北韓銀行。聯合國 2016 年將其列入制裁，理由是替軍火融資的端川商業銀行與 Korea Hyoksin 貿易公司提供金融服務。\n\n美國財政部 2023-04-24 制裁光鮮銀行副代表 Sim Hyon Sop。美方指他從 2021-09 起收到數千萬美元的虛擬貨幣，其中一部分是北韓 IT 工作者騙取美國公司工作所賺的錢。美國同時起訴他和兩名替 Lazarus 換匯的場外交易商，南韓也制裁了他。',
-        en: 'A North Korean bank under the Foreign Trade Bank, listed by the UN in 2016 for providing financial services to Tanchon Commercial Bank, which finances arms sales, and to Korea Hyoksin Trading Corporation.\n\nOn 24 April 2023 the US Treasury sanctioned its deputy representative Sim Hyon Sop. Treasury alleges that since September 2021 he had received tens of millions of dollars in virtual currency, partly earned by North Korean IT workers who tricked US companies into hiring them. The US indicted him together with two over-the-counter traders who cashed out crypto for Lazarus, and South Korea sanctioned him too.'
+        zh: '對外貿易銀行旗下的北韓銀行。聯合國 2016 年將其列入制裁，理由是替軍火融資的端川商業銀行與 Korea Hyoksin 貿易公司提供金融服務。\n\n美國財政部 2023-04-24 制裁光鮮銀行副代表 Sim Hyon Sop。美方指他從 2021-09 起收到數千萬美元的虛擬貨幣，其中一部分是北韓 IT 工作者騙取美國公司工作所賺的錢。美國同時起訴他和兩名場外交易商。財政部說其中的 Wu Huihui 替北韓網路行為者把竊得的加密貨幣換成法幣，Cheng Hung Man 則協助 Wu。南韓也制裁了 Sim。',
+        en: 'A North Korean bank under the Foreign Trade Bank, listed by the UN in 2016 for providing financial services to Tanchon Commercial Bank, which finances arms sales, and to Korea Hyoksin Trading Corporation.\n\nOn 24 April 2023 the US Treasury sanctioned its deputy representative Sim Hyon Sop. Treasury alleges that since September 2021 he had received tens of millions of dollars in virtual currency, partly earned by North Korean IT workers who tricked US companies into hiring them. The US indicted him together with two over-the-counter traders. Treasury says one of them, Wu Huihui, converted crypto stolen by North Korean cyber actors into regular currency, and that the other, Cheng Hung Man, assisted Wu. South Korea sanctioned Sim too.'
       },
       sanctions: [{ list: 'UN', ref: 'KPe.025', date: '2016-03-02', basis: 'UNSCR 2270' }],
       legal: [
@@ -228,8 +228,8 @@
       names: { zh: 'Tornado Cash', en: 'Tornado Cash' },
       category: 'foreign',
       descriptions: {
-        zh: '以太坊上的加密貨幣混幣器，把多人的資金混在一起以切斷來源追蹤。美國財政部 2022-08-08 宣布制裁，說北韓的 Lazarus 從某次竊案偷走的逾 4.55 億美元經這個混幣器洗白。2022-06 Harmony 跨鏈橋竊案也有逾 9,600 萬美元經此流出。\n\n2025-03-21 美國財政部在法院判決後撤銷對 Tornado Cash 的制裁，但聲明仍「深切關注」北韓的駭客與洗錢活動。資安公司 Elliptic 2024 年報告說，北韓駭客在制裁期間又回頭使用 Tornado Cash。',
-        en: 'A cryptocurrency mixer on Ethereum that pools many users\' funds to break the trail back to their source. The US Treasury sanctioned it on 8 August 2022, saying more than US$455 million stolen by North Korea\'s Lazarus Group in a single heist was laundered through it, as was over US$96 million from the June 2022 Harmony Bridge theft.\n\nOn 21 March 2025, after a court ruling, the US Treasury lifted its sanctions on Tornado Cash, while stating it remains "deeply concerned" about North Korean hacking and money laundering. The security firm Elliptic reported in 2024 that North Korean hackers had returned to it while it was still sanctioned.'
+        zh: '以太坊上的加密貨幣混幣器，把多人的資金混在一起以切斷來源追蹤。美國財政部 2022-08-08 宣布制裁，說北韓的 Lazarus 從某次竊案偷走的逾 4.55 億美元經這個混幣器洗白。2022-06 Harmony 跨鏈橋竊案也有逾 9,600 萬美元經此流出。\n\n2025-03-21 美國財政部在法院判決後撤銷對 Tornado Cash 的制裁，但聲明仍「深切關注」北韓的駭客與洗錢活動。資安公司 Elliptic 2024 年報告說，北韓駭客看來在制裁期間又回頭使用 Tornado Cash。',
+        en: 'A cryptocurrency mixer on Ethereum that pools many users\' funds to break the trail back to their source. The US Treasury sanctioned it on 8 August 2022, saying more than US$455 million stolen by North Korea\'s Lazarus Group in a single heist was laundered through it, as was over US$96 million from the June 2022 Harmony Bridge theft.\n\nOn 21 March 2025, after a court ruling, the US Treasury lifted its sanctions on Tornado Cash, while stating it remains "deeply concerned" about North Korean hacking and money laundering. The security firm Elliptic reported in 2024 that North Korean hackers appeared to have returned to it while it was still sanctioned.'
       },
       sanctions: [{ list: 'OFAC', ref: 'E.O. 13694 (removed 2025-03-21)', date: '2022-08-08', basis: 'E.O. 13694, as amended; delisted 2025-03-21' }],
       legal: [
@@ -239,7 +239,7 @@
           summary: P('美國財政部撤銷制裁，但表示會持續監控可能讓北韓獲益的交易。', 'The US Treasury lifted the sanctions but said it would keep monitoring transactions that may benefit the DPRK.') }
       ],
       intel: [
-        intel('2024-03-14', ['other-elliptic-2024-03-14-tornado'], 'Elliptic：北韓駭客 2024 年又開始用 Tornado Cash 洗錢，其中一筆竊案逾 1 億美元經它流出。', 'Elliptic: North Korean hackers returned to Tornado Cash in 2024, moving more than US$100 million from one theft through it.')
+        intel('2024-03-14', ['other-elliptic-2024-03-14-tornado'], 'Elliptic：2023 年 HTX 交易所竊案的贓款自 2024-03 起有逾 1 億美元經 Tornado Cash 流出。Elliptic 與其他業者把這起竊案歸因於 Lazarus。', 'Elliptic: from March 2024 more than US$100 million from the 2023 theft at the HTX exchange moved through Tornado Cash. Elliptic and others attribute that theft to Lazarus.')
       ],
       sources: ['ofac-2022-08-08-tornado', 'ofac-2025-03-21-tornado-delisting', 'other-elliptic-2024-03-14-tornado'],
       related: ['lazarus']
@@ -262,8 +262,8 @@
       names: { zh: 'Sinbad.io', en: 'Sinbad.io' },
       category: 'foreign',
       descriptions: {
-        zh: '比特幣混幣器。美國財政部 2023-11-29 宣布制裁，稱 Sinbad 是 Lazarus 的「主要洗錢工具」。2022-03 的 Axie Infinity、2022-06 的 Horizon 跨鏈橋與 2023-06 約 1 億美元的 Atomic Wallet 等竊案，都有大量贓款經 Sinbad 處理。\n\n財政部提到部分業界專家相信 Sinbad 是 Blender.io 的後繼者，但沒有自行確認。',
-        en: 'A Bitcoin mixer. The US Treasury sanctioned it on 29 November 2023, calling it a "key money-laundering tool" of the Lazarus Group. Large parts of the proceeds of the Axie Infinity theft of March 2022, the Horizon Bridge theft of June 2022 and the roughly US$100 million Atomic Wallet theft of June 2023 went through it.\n\nTreasury noted that some industry experts believe it is the successor to Blender.io, without confirming this itself.'
+        zh: '比特幣混幣器。美國財政部 2023-11-29 宣布制裁，稱 Sinbad 是 Lazarus 的「主要洗錢工具」。財政部說 Sinbad 處理了 Lazarus 竊案的數百萬美元贓款，包括 2022-03 的 Axie Infinity 竊案與 2022-06 的 Horizon 跨鏈橋竊案。財政部也說，2023-06 從 Atomic Wallet 用戶偷走的約 1 億美元中，有相當大一部分經 Sinbad 洗白。\n\n財政部提到部分業界專家相信 Sinbad 是 Blender.io 的後繼者，但沒有自行確認。',
+        en: 'A Bitcoin mixer. The US Treasury sanctioned it on 29 November 2023, calling it a "key money-laundering tool" of the Lazarus Group. Treasury says it processed millions of dollars from Lazarus heists, including the Axie Infinity theft of March 2022 and the Horizon Bridge theft of June 2022. Treasury also says a significant portion of the roughly US$100 million stolen from Atomic Wallet customers in June 2023 was laundered through it.\n\nTreasury noted that some industry experts believe it is the successor to Blender.io, without confirming this itself.'
       },
       sanctions: [{ list: 'OFAC', ref: 'OFAC SDN (jy1933)', date: '2023-11-29' }],
       legal: [{ kind: 'sanction', title: 'OFAC designation of Sinbad.io as a key Lazarus Group laundering tool', date: '2023-11-29', jurisdiction: 'US', sources: ['ofac-2023-11-29-sinbad'] }],
@@ -402,7 +402,7 @@
       legal: [
         { kind: 'court', title: 'United States v. Christina Chapman (D.D.C.), sentenced to 102 months', date: '2025-07-24', jurisdiction: 'US (D.D.C.)', sources: ['doj-2025-07-24-chapman'] },
         { kind: 'indictment', title: 'Indictment of Jin Sung-Il, Pak Jin-Song and facilitators including Emanuel Ashtor', date: '2025-01-23', jurisdiction: 'US', sources: ['doj-2025-01-23'] },
-        { kind: 'court', title: 'United States v. Matthew Isaac Knoot (M.D. Tenn.), sentenced to 18 months', date: '2026-05', jurisdiction: 'US (M.D. Tenn.)', sources: ['other-bleepingcomputer-2026-05-laptop-farms'] }
+        { kind: 'court', title: 'United States v. Matthew Isaac Knoot (M.D. Tenn.), sentenced to 18 months', date: '2026-05', jurisdiction: 'US (M.D. Tenn.)', sources: ['doj-2026-05-06-knoot-prince', 'other-bleepingcomputer-2026-05-laptop-farms'] }
       ],
       locations: [
         loc('美國亞利桑那州', 'Arizona, US', ['doj-2025-07-24-chapman']),
@@ -414,7 +414,7 @@
         person('Matthew Isaac Knoot', '在納什維爾住處經營筆電農場；2024 年被起訴，判刑 18 個月', 'Ran a laptop farm from his Nashville homes; charged in 2024, sentenced to 18 months', 'indicted', ['other-bleepingcomputer-2026-05-laptop-farms']),
         person('Emanuel Ashtor', '美國人，被控在北卡羅來納州住處經營筆電農場；2025 年起訴', 'US national accused of running a laptop farm at his North Carolina home; charged in 2025', 'indicted', ['doj-2025-01-23'])
       ],
-      sources: ['doj-2025-07-24-chapman', 'doj-2025-01-23', 'other-bleepingcomputer-2026-05-laptop-farms'],
+      sources: ['doj-2025-07-24-chapman', 'doj-2025-01-23', 'doj-2026-05-06-knoot-prince', 'other-bleepingcomputer-2026-05-laptop-farms'],
       related: ['taggcar', 'wang-shell-companies']
     },
 
@@ -424,16 +424,19 @@
       aliases: ['Hopana Tech LLC', 'Tony WKJ LLC', 'Independent Lab LLC'],
       category: 'foreign',
       descriptions: {
-        zh: '美國司法部 2025-06-30 公布一起案件，新澤西州的 Zhenxing Wang 與 Kejia Wang 被控設立 Hopana Tech、Tony WKJ、Independent Lab 三家空殼公司。這些公司配有網站和銀行帳戶，讓海外 IT 工作者看起來像在替正當的美國企業工作。受害公司付的錢經這些帳戶轉給海外共犯。\n\n司法部說這個計畫替北韓 IT 工作者取得美國公司的遠端工作，收入逾 500 萬美元。兩人也在自家代管公司筆電。這些都是起訴書的指控。',
-        en: 'In a case announced by the US Justice Department on 30 June 2025, Zhenxing Wang and Kejia Wang of New Jersey are accused of setting up three shell companies: Hopana Tech, Tony WKJ and Independent Lab. The companies had websites and bank accounts to make overseas IT workers look as if they worked for legitimate US businesses. Payments from victim companies passed through these accounts to co-conspirators abroad.\n\nThe DOJ says the scheme won North Korean IT workers remote jobs at US companies, bringing in more than US$5 million. The two also hosted company laptops at home. These are allegations in the charging documents.'
+        zh: '美國司法部 2025-06-30 公布一起案件，司法部說新澤西州的 Zhenxing Wang 與 Kejia Wang 設立了 Hopana Tech、Tony WKJ、Independent Lab 三家空殼公司。這些公司配有網站和銀行帳戶，讓海外 IT 工作者看起來像在替正當的美國企業工作。受害公司付的錢經這些帳戶轉給海外共犯。\n\n司法部說這個計畫替北韓 IT 工作者取得美國公司的遠端工作，收入逾 500 萬美元。兩人也在自家代管公司筆電。Kejia Wang 被起訴時已同意認罪，兩人都在 2026 年 4 月被判入獄。同案另有六名中國籍與兩名台灣籍被告遭起訴，對他們的指控尚未經法院審理。',
+        en: 'In a case announced by the US Justice Department on 30 June 2025, the DOJ says Zhenxing Wang and Kejia Wang of New Jersey set up three shell companies: Hopana Tech, Tony WKJ and Independent Lab. The companies had websites and bank accounts to make overseas IT workers look as if they worked for legitimate US businesses. Payments from victim companies passed through these accounts to co-conspirators abroad.\n\nThe DOJ says the scheme won North Korean IT workers remote jobs at US companies, bringing in more than US$5 million. The two also hosted company laptops at home. Kejia Wang agreed to plead guilty when he was charged, and both men were sentenced to prison in April 2026. Six Chinese and two Taiwanese nationals were also charged in the case, and the charges against them have not been tried.'
       },
-      legal: [{ kind: 'indictment', title: 'DPRK RevGen: charges against Zhenxing Wang and Kejia Wang (D. Mass.)', date: '2025-06-30', jurisdiction: 'US (D. Mass.)', sources: ['doj-2025-06-30'] }],
+      legal: [
+        { kind: 'indictment', title: 'DPRK RevGen: charges against Zhenxing Wang and Kejia Wang (D. Mass.)', date: '2025-06-30', jurisdiction: 'US (D. Mass.)', sources: ['doj-2025-06-30'] },
+        { kind: 'court', title: 'Kejia Wang and Zhenxing Wang sentenced to prison (D. Mass.)', date: '2026-04-15', jurisdiction: 'US (D. Mass.)', sources: ['doj-2026-04-15-wang', 'other-bleepingcomputer-2026-05-laptop-farms'] }
+      ],
       locations: [loc('美國新澤西州', 'New Jersey, US', ['doj-2025-06-30'])],
       people: [
-        person('Zhenxing Wang', '新澤西州；2025 年被捕並起訴', 'New Jersey; arrested and indicted in 2025', 'indicted', ['doj-2025-06-30']),
-        person('Kejia Wang', '新澤西州；2025 年被起訴並同意認罪', 'New Jersey; charged in 2025 and agreed to plead guilty', 'indicted', ['doj-2025-06-30'])
+        person('Zhenxing Wang', '新澤西州；2025 年被捕並起訴，2026 年判刑入獄', 'New Jersey; arrested and indicted in 2025, sentenced to prison in 2026', 'indicted', ['doj-2025-06-30', 'other-bleepingcomputer-2026-05-laptop-farms']),
+        person('Kejia Wang', '新澤西州；2025 年被起訴並同意認罪，2026 年判刑入獄', 'New Jersey; charged in 2025 and agreed to plead guilty, sentenced to prison in 2026', 'indicted', ['doj-2025-06-30', 'other-bleepingcomputer-2026-05-laptop-farms'])
       ],
-      sources: ['doj-2025-06-30'],
+      sources: ['doj-2025-06-30', 'doj-2026-04-15-wang', 'other-bleepingcomputer-2026-05-laptop-farms'],
       related: ['us-laptop-farms']
     },
 
@@ -447,10 +450,10 @@
       },
       legal: [
         { kind: 'indictment', title: 'Indictment of Jin Sung-Il, Pak Jin-Song and facilitators including Erick Ntekereze Prince', date: '2025-01-23', jurisdiction: 'US', sources: ['doj-2025-01-23'] },
-        { kind: 'court', title: 'Erick Ntekereze Prince sentenced to 18 months (S.D. Fla.)', date: '2026-05', jurisdiction: 'US (S.D. Fla.)', sources: ['other-bleepingcomputer-2026-05-laptop-farms'] }
+        { kind: 'court', title: 'Erick Ntekereze Prince sentenced to 18 months (S.D. Fla.)', date: '2026-05', jurisdiction: 'US (S.D. Fla.)', sources: ['doj-2026-05-06-knoot-prince', 'other-bleepingcomputer-2026-05-laptop-farms'] }
       ],
       people: [person('Erick Ntekereze Prince', 'Taggcar 經營者，美國人；2025 年起訴，認罪並判刑 18 個月', 'Operator of Taggcar, a US national; charged in 2025, pleaded guilty and sentenced to 18 months', 'indicted', ['doj-2025-01-23', 'other-bleepingcomputer-2026-05-laptop-farms'])],
-      sources: ['other-bleepingcomputer-2026-05-laptop-farms', 'doj-2025-01-23'],
+      sources: ['doj-2026-05-06-knoot-prince', 'other-bleepingcomputer-2026-05-laptop-farms', 'doj-2025-01-23'],
       related: ['us-laptop-farms']
     },
 
@@ -462,8 +465,8 @@
       aliases: ['Play', 'PlayCrypt'],
       category: 'foreign',
       descriptions: {
-        zh: '以 Play 勒索軟體犯案的犯罪集團。資安公司 Palo Alto Networks Unit 42 在 2024-10-30 報告說，北韓的 Jumpy Pisces（即 Andariel）在 2024 年 5 月入侵一個組織，同一個被盜帳號後來被用來部署 Play 勒索軟體。Unit 42 以「中等信心」判斷雙方在合作。\n\nUnit 42 也說，不清楚 Andariel 是 Play 的正式加盟者，還是只當初始存取仲介、販賣入侵管道。這是單一廠商的評估，沒有官方確認。',
-        en: 'A criminal group that uses Play ransomware. On 30 October 2024 Palo Alto Networks Unit 42 reported that after North Korea\'s Jumpy Pisces (Andariel) broke into an organisation in May 2024, the same stolen account was later used to deploy Play ransomware. Unit 42 assesses with "moderate confidence" that the two were collaborating.\n\nUnit 42 adds that it is unclear whether Andariel became a formal Play affiliate or only sold access as an initial-access broker. This is one vendor\'s assessment, not officially confirmed.'
+        zh: '以 Play 勒索軟體犯案的犯罪集團。資安公司 Palo Alto Networks Unit 42 在 2024-10-30 報告說，北韓的 Jumpy Pisces（即 Andariel）在 2024 年 5 月入侵一個組織，同一個被盜帳號後來被用來部署 Play 勒索軟體。Unit 42 以「中等信心」判斷雙方在合作。\n\nUnit 42 也說，不清楚 Andariel 是 Play 的正式加盟者，還是只當初始存取仲介、販賣入侵管道。Play 的外洩網站則自稱不經營加盟模式。這是單一廠商的評估，沒有官方確認。',
+        en: 'A criminal group that uses Play ransomware. On 30 October 2024 Palo Alto Networks Unit 42 reported that after North Korea\'s Jumpy Pisces (Andariel) broke into an organisation in May 2024, the same stolen account was later used to deploy Play ransomware. Unit 42 assesses with "moderate confidence" that the two were collaborating.\n\nUnit 42 adds that it is unclear whether Andariel became a formal Play affiliate or only sold access as an initial-access broker. Play\'s own leak site says it does not run an affiliate programme. This is one vendor\'s assessment, not officially confirmed.'
       },
       intel: [
         intel('2024-10-30', ['other-unit42-2024-10-30-play'], 'Unit 42：以中等信心判斷 Jumpy Pisces（Andariel）或其一部分與 Play 勒索軟體集團合作。', 'Unit 42: moderate confidence that Jumpy Pisces (Andariel), or a faction of it, is collaborating with the Play ransomware group.')

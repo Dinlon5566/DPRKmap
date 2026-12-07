@@ -5,7 +5,9 @@
  *   MOFA-230602 = 외교부 보도자료 2023-06-02 (김수키 독자제재) https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=373737
  *   MOFA-230901 = 외교부 보도자료 2023-09-01 「우리 정부의 대북 독자제재 지정」 https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=374048
  *   MOFA-251022 = 외교부 보도자료 2025-10-22 「다국적제재모니터링팀(MSMT), 북한 불법 사이버 활동 관련 보고서 발간」 https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=376548
- *   KINU-2018 = 통일연구원 KINU 연구총서 18-22 『김정은 시대 북한의 국가기구와 국가성』 (2018); page refs are PDF page numbers. https://repo.kinu.or.kr/bitstream/2015.oak/9928/1/%ec%97%b0%ea%b5%ac%ec%b4%9d%ec%84%9c%2018-22%20%ea%b9%80%ec%a0%95%ec%9d%80%20%ec%8b%9c%eb%8c%80%20%eb%b6%81%ed%95%9c%ec%9d%98%20%ea%b5%ad%ea%b0%80%ea%b8%b0%ea%b5%ac%ec%99%80%20%ea%b5%ad%ea%b0%80%ec%84%b1_%280201%20%ec%b5%9c%ec%a2%85%29.pdf
+ *   MOFA-LIST = 외교부 「대북 독자제재」 지정 현황 (accessed 2026-12-07) https://www.mofa.go.kr/www/wpge/m_25834/contents.do
+ *   MOFA-230424 = 외교부 보도자료 2023-04-24 「한·미, 북한 불법 사이버 활동 차단 노력에 박차를 가하다」, via 대한민국 정책브리핑 https://m.korea.kr/briefing/pressReleaseView.do?newsId=156564335
+ *   KINU-2018 =통일연구원 KINU 연구총서 18-22 『김정은 시대 북한의 국가기구와 국가성』 (2018); page refs are PDF page numbers. https://repo.kinu.or.kr/bitstream/2015.oak/9928/1/%ec%97%b0%ea%b5%ac%ec%b4%9d%ec%84%9c%2018-22%20%ea%b9%80%ec%a0%95%ec%9d%80%20%ec%8b%9c%eb%8c%80%20%eb%b6%81%ed%95%9c%ec%9d%98%20%ea%b5%ad%ea%b0%80%ea%b8%b0%ea%b5%ac%ec%99%80%20%ea%b5%ad%ea%b0%80%ec%84%b1_%280201%20%ec%b5%9c%ec%a2%85%29.pdf
  *   KINU-2023 = 이승열, 「북한 사이버 공격 전략의 진화」, 『통일정책연구』 32권 1호 (통일연구원, 2023), pp. 330–332 https://repo.kinu.or.kr/bitstream/2015.oak/14447/13/12.%28%EC%9D%B4%EC%8A%B9%EC%97%B4%29%EB%B6%81%ED%95%9C%20%EC%82%AC%EC%9D%B4%EB%B2%84%20%EA%B3%B5%EA%B2%A9%20%EC%A0%84%EB%9E%B5%EC%9D%98%20%EC%A7%84%ED%99%94.pdf
  */
 DPRK.setKo({
@@ -45,5 +47,12 @@ DPRK.setKo({
   'green-pine': '청송연합',                           // 한국일보 2010-06-22 https://www.hankookilbo.com/news/article/201006221721923581
   'kimsuky': '김수키',                                // MOFA-230602
   'lazarus': '라자루스',                              // 경찰청 발표 2024-04-23, via 전자신문 https://m.etnews.com/20240423000390
-  'andariel': '안다리엘'                              // 경찰청 발표 2024-04-23, via 전자신문 (same URL as above)
+  'andariel': '안다리엘',                             // 경찰청 발표 2024-04-23, via 전자신문 (same URL as above)
+  'kpa-gpb': '총정치국',                              // KINU-2018 p. 71 ("총정치국과 총참모부가 독립하였다"); MOFA-LIST (황병서·김수길·정경택 "총정치국장")
+  'foreign-trade-bank': '조선무역은행',               // MOFA-LIST (entity row "무역은행(Foreign Trade Bank of DPRK)"; persons rows "조선무역은행 대표"); KINU-2018 p. 140
+  'kkbc': '조선광선은행',                             // MOFA-230424 ("조선광선은행은 2016.3.2. 유엔 안보리 제재대상으로 지정", matching KPe.025)
+  'korea-daesong-bank': '조선대성은행',               // MOFA-LIST ("조선대성은행(Korea Daesong Bank)")
+  'first-credit-bank': '제일신용은행',                // MOFA-LIST ("제일신용은행(CHEIL CREDIT BANK, a.k.a. FIRST CREDIT BANK; f.k.a. \"KYONGYONG CREDIT BANK\")")
+  'komid': '조선광업개발무역회사',                     // MOFA-LIST ("강명철(Kang Myong Chol)(조선광업개발무역회사 총사장)"; 2024 row "주시리아 조선광업개발부역회사(KOMD) 대표" ties the name to KOMID)
+  'kyonghung-it': '경흥정보기술교류사'                 // 국가정보원 발표 2024-02-14, via 경향신문 https://www.khan.co.kr/article/202402141141001
 });

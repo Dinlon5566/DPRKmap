@@ -1,6 +1,6 @@
 /*
  * data/entities-core.js — 核心實體目錄：MSMT/2025/2 Figure 1 的 55 個實體＋正文才出現的 10 個實體。
- * 擁有者：agent C。資料只取自本機筆記 (learning/MSMT2025_DPRK_notes)；頁碼為 MSMT 報告頁碼。
+ * 擁有者：agent C。資料取自公開的 MSMT/2025/2 報告；頁碼為 MSMT 報告頁碼（notesRef 欄位中的 s1、s4-1 等為編者內部的章節代號，不對外顯示）。
  * 其他時代的 agent 若要替這些實體加事件，請用 DPRK.addTimeline(id, [...])，不要改本檔。
  */
 (function () {
@@ -476,8 +476,8 @@
       aliases: ['Liaoning China Trade Industry Co.'],
       category: 'it',
       descriptions: {
-        zh: '53 局已公開的掩護公司之一。',
-        en: 'One of Bureau 53\'s publicly identified front companies.'
+        zh: '設在中國的公司。美國財政部說它向 53 局運送電腦與網路設備，並在 2025 年 1 月將它列入制裁。',
+        en: 'A China-based company. US Treasury says it shipped computers and network equipment to Bureau 53, and sanctioned it in January 2025.'
       },
       sources: [M('p. 22')],
       related: ['bureau-53'],

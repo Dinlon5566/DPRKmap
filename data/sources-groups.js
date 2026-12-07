@@ -100,6 +100,20 @@
       url: 'https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue',
       type: 'doj'
     },
+    'doj-2026-04-15-wang': {
+      title: 'Two U.S. Nationals Sentenced for Facilitating Fraudulent Remote Information Technology Worker Scheme that Generated $5M in Revenue for the Democratic People\'s Republic of Korea',
+      publisher: 'U.S. Department of Justice',
+      date: '2026-04-15',
+      url: 'https://www.justice.gov/opa/pr/two-us-nationals-sentenced-facilitating-fraudulent-remote-information-technology-worker',
+      type: 'doj'
+    },
+    'doj-2026-05-06-knoot-prince': {
+      title: 'Two U.S. Nationals Sentenced for Facilitating Fraudulent Remote Information Technology Worker Schemes to Generate Revenue for the Democratic People\'s Republic of Korea',
+      publisher: 'U.S. Department of Justice',
+      date: '2026-05-06',
+      url: 'https://www.justice.gov/opa/pr/two-us-nationals-sentenced-facilitating-fraudulent-remote-information-technology-worker-0',
+      type: 'doj'
+    },
     'other-bleepingcomputer-2026-05-laptop-farms': {
       title: 'Americans sentenced for running "laptop farms" for North Korea',
       publisher: 'BleepingComputer',
@@ -107,8 +121,8 @@
       url: 'https://www.bleepingcomputer.com/news/security/americans-sentenced-for-running-laptop-farms-for-north-korea/',
       type: 'media',
       note: {
-        zh: '轉述美國司法部對 Matthew Knoot 與 Erick Ntekereze Prince 的判刑公告（司法部原頁無法自動讀取）。',
-        en: 'Relays the US Justice Department\'s sentencing announcement for Matthew Knoot and Erick Ntekereze Prince (the DOJ page could not be fetched automatically).'
+        zh: '轉述美國司法部對 Matthew Knoot 與 Erick Ntekereze Prince 的判刑公告。',
+        en: 'Relays the US Justice Department\'s sentencing announcement for Matthew Knoot and Erick Ntekereze Prince.'
       }
     },
     'other-unit42-2024-10-30-play': {

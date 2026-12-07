@@ -387,5 +387,12 @@ DPRK.addSources({
     date: '2025-03-07',
     url: 'https://www.bleepingcomputer.com/news/security/microsoft-north-korean-hackers-now-deploying-qilin-ransomware/',
     type: 'media'
+  },
+  'other-gtig-2025-02-cybercrime': {
+    title: 'Cybercrime: A Multifaceted National Security Threat',
+    publisher: 'Google Threat Intelligence Group',
+    date: '2025-02-12',
+    url: 'https://cloud.google.com/blog/topics/threat-intelligence/cybercrime-multifaceted-national-security-threat',
+    type: 'vendor'
   }
 });

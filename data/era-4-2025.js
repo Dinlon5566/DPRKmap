@@ -2,7 +2,7 @@
  * data/era-4-2025.js — 時代 ④：2025 年（MSMT/2025/2 Figure 1 快照）。
  * 擁有者：agent C。
  *
- * 骨幹＝Figure 1（learning/MSMT2025_DPRK_notes/_assets/fig-1-zh.svg）：
+ * 骨幹＝MSMT/2025/2 報告的 Figure 1（編者據原圖重繪的 SVG 版本）：
  *   55 個 <g id> 節點；65 條 <path class="edge"> 之中，56 條是有箭頭的隸屬邊，
  *   6 條是無箭頭的匯流排／幹線（53 局、軍需工業部、313 總局、第 3 局、110 研究所、63 研究所），
  *   3 條是圖例範例線（紅／實／虛）。本檔把 56 條隸屬邊逐一編碼（見每條的 svg 註記）。
@@ -98,7 +98,7 @@
       n('office-607'),
       n('kmctc'),
       n('mps', { label: { zh: '社會安全省（原人民保安省）', en: 'Ministry of Social Security (formerly People\'s Security)', ko: '사회안전성' },
-        note: { zh: '2020 年改名社會安全省，但報告仍用改名前的名稱「人民保安省」（Ministry of Public Security）。', en: 'Renamed the Ministry of Social Security in 2020, but the report still uses the pre-2020 name, Ministry of Public Security (人民保安省).' } }),
+        note: { zh: '2020 年改名社會安全省，但報告仍用改名前的名稱「人民保安省」（Ministry of Public Security）。', en: 'Renamed the Ministry of Social Security in 2020, but the report still uses the pre-2020 name, Ministry of Public Security.' } }),
       n('amnokgang'),
 
       /* 右：勞動黨中央 */
@@ -193,8 +193,8 @@
       { id: 'fortuna-llc', group: 'foreign', sources: ['ofac-2025-07-08'], confidence: C },
       { id: 'quangvietdnbg', group: 'foreign', sources: ['ofac-2026-03-12'], confidence: C },
       { id: 'us-laptop-farms', group: 'foreign', sources: ['doj-2025-07-24-chapman', 'doj-2025-01-23'], confidence: C },
-      { id: 'wang-shell-companies', group: 'foreign', sources: ['doj-2025-06-30'], confidence: C,
-        note: { zh: '起訴書的指控。', en: 'Allegations in the charging documents.' } },
+      { id: 'wang-shell-companies', group: 'foreign', sources: ['doj-2025-06-30', 'doj-2026-04-15-wang'], confidence: C,
+        note: { zh: '美國司法部說，兩名主要被告已認罪，並在 2026 年 4 月被判刑。', en: 'The US Justice Department says the two main defendants pleaded guilty and were sentenced in April 2026.' } },
       { id: 'taggcar', group: 'foreign', sources: ['other-bleepingcomputer-2026-05-laptop-farms', 'doj-2025-01-23'], confidence: C },
       { id: 'play-ransomware', group: 'partners', sources: ['other-unit42-2024-10-30-play'], confidence: R,
         note: { zh: 'Unit 42 以中等信心判斷與 Andariel 合作。', en: 'Unit 42 assesses with moderate confidence that it worked with Andariel.' } },

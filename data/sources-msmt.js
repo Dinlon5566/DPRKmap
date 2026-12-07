@@ -1,7 +1,7 @@
 /*
  * data/sources-msmt.js — 2025 時代（MSMT 快照）使用的來源。
- * 擁有者：agent C。只收錄筆記 (learning/MSMT2025_DPRK_notes) 本身引用的來源；
- * 網址只放筆記中出現過或可確定的，其餘省略 url。
+ * 擁有者：agent C。只收錄 MSMT/2025/2 報告本身引用的來源；
+ * 網址只放報告中出現過或可確定的，其餘省略 url。
  */
 DPRK.addSources({
   'msmt-2025-2': {
@@ -9,7 +9,7 @@ DPRK.addSources({
     publisher: 'Multilateral Sanctions Monitoring Team (MSMT)',
     date: '2025-10-22',
     type: 'gov',
-    url: 'https://msmt.info/reports',
+    url: 'https://msmt.info/Publications/detail/MSMT%20Report/4221',
     note: {
       zh: '多邊制裁監督小組第 2 份報告，138 頁；報告期間 2024-01～2025-09。Figure 1（p. 13）為本圖 2025 年架構的主要依據。報告頁碼＝PDF 頁碼 − 2。',
       en: 'Second report of the 11-state Multilateral Sanctions Monitoring Team, 138 pages, covering 2024-01 to 2025-09. Figure 1 (p. 13) is the main basis for this chart\'s 2025 structure. Report page = PDF page − 2.'
@@ -48,7 +48,7 @@ DPRK.addSources({
     publisher: 'U.S. Department of Justice',
     date: '2018-09-06',
     type: 'doj',
-    url: 'https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and'
+    url: 'https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and'
   },
   'doj-2024-rim': {
     title: 'United States v. Rim Jong Hyok — indictment (Andariel / Maui ransomware)',
@@ -201,7 +201,8 @@ DPRK.addSources({
     title: 'Cyber Threat Trend Report (January 2024)',
     publisher: 'Korea Internet & Security Agency (KISA)',
     date: '2024-01',
-    type: 'gov'
+    type: 'gov',
+    url: 'https://www.kisa.or.kr/20205/form?postSeq=1025'
   },
   'other-kr-advisory-2024-08-05': {
     title: "Joint Cyber Security Advisory: DPRK State-Sponsored Hacking Group's Technology Theft in the Construction and Machinery Sectors",

@@ -10,7 +10,7 @@ DPRK.addSources({
     title: "Security Council Consolidated List — Democratic People's Republic of Korea (1718 Committee) entries, incl. KPe.027, KPe.028, KPe.030, KPe.031, KPe.054",
     publisher: "United Nations Security Council",
     date: "2024-03-07",
-    url: "https://scsanctions.un.org/r/en/dprk",
+    url: "https://main.un.org/securitycouncil/en/sanctions/1718/materials",
     type: "un"
   },
   "poe-2019-691": {

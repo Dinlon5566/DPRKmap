@@ -60,12 +60,12 @@ DPRK.addSources({
   'other-theblock-2025-01-23-phemex': {
     title: 'North Korea hack group possibly behind $70 million Phemex exploit, experts say',
     publisher: 'The Block (Daniel Kuhn)', date: '2025-01-23',
-    url: 'https://www.theblock.co/post/336754/north-korea-hack-group-possibly-behind-70-million-phemex-exploit-experts-say', type: 'media'
+    url: 'https://www.theblock.co/news/regulation/2025-01-23-north-korea-hack-group-possibly-behind-70-million-phemex-exploit-experts-say-336754', type: 'media'
   },
   'other-kaspersky-2018-03-09-olympic': {
     title: 'The Olympic False Flag: How infamous OlympicDestroyer malware was designed to confuse cybersecurity community',
     publisher: 'Kaspersky', date: '2018-03-09',
-    url: 'https://www.kaspersky.com/about/press-releases/2018_the-olympic-false-flag', type: 'vendor'
+    url: 'https://www.kaspersky.com/about/press-releases/the-olympic-false-flag', type: 'vendor'
   },
   'other-aljazeera-2020-10-19-gru': {
     title: 'US charges six Russian military officers over cyberattacks',

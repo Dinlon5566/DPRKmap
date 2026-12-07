@@ -937,4 +937,23 @@
     ],
     sources: ['other-sekoia-2026-beyond-lazarus']
   });
+
+  // =====================================================================
+  // UNC3782（Mandiant／Google）：ATT&CK、Malpedia、ETDA 都沒有這個群集的頁面（2026-12-07 查證），
+  // 所以不加 profiles，validator W09 的警告是誠實的缺口。這裡只補 Google 2025-02 報告的內容。
+  // =====================================================================
+  var S_3782 = ['other-gtig-2025-02-cybercrime'];
+  DPRK.addPatch('unc3782', {
+    intel: [
+      I('2025-02-12', 'Google 威脅情報小組：UNC3782 是疑似北韓的行為者，至少自 2022 年起活動，同時從事針對加密貨幣產業的金融犯罪與間諜活動。間諜目標包括設法打擊加密貨幣犯罪的南韓組織，例如律師事務所及相關的政府與媒體單位。它鎖定的使用者分布在以太坊、比特幣、Arbitrum、Binance Smart Chain、Cronos、Polygon、TRON 與 Solana 等平台。',
+        'Google Threat Intelligence Group: UNC3782 is a suspected North Korean actor, active since at least 2022, that carries out both financial crime against the cryptocurrency sector and espionage. Its espionage targets include South Korean organisations working against cryptocurrency crime, such as law firms and related government and media bodies. It has gone after users on Ethereum, Bitcoin, Arbitrum, Binance Smart Chain, Cronos, Polygon, TRON and Solana.', S_3782)
+    ],
+    targets: [
+      { kind: 'sector', name: { zh: '打擊加密貨幣犯罪的南韓律師事務所、政府與媒體單位', en: 'South Korean law firms, government and media bodies working against cryptocurrency crime' }, sources: S_3782 }
+    ],
+    timeline: [
+      { date: '2022', zh: 'Google 說 UNC3782 至少從這一年起就在活動。', en: 'Google says UNC3782 has been active since at least this year.', sources: S_3782, confidence: 'reported' }
+    ],
+    sources: S_3782
+  });
 })();

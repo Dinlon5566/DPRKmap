@@ -124,7 +124,7 @@
     'personStatus.both': { zh: '已受制裁並被起訴', en: 'sanctioned and indicted' },
     'personStatus.official': { zh: '官方文件點名', en: 'named in official documents' },
     profiles: { zh: '威脅情資檔案', en: 'Threat-intel profiles' },
-    profilesHelp: { zh: '外部資料庫對這個單位的整理頁面，分群範圍不一定與本圖相同', en: 'External knowledge-base pages on this unit. Their group boundaries may differ from this chart.' },
+    profilesHelp: { zh: '外部資料庫對這個單位的整理頁面，各家劃分群組的範圍不盡相同', en: 'External knowledge-base pages on this unit. Each one draws its group boundaries differently.' },
     'profileKind.mitre': { zh: 'MITRE ATT&CK', en: 'MITRE ATT&CK' },
     'profileKind.malpedia': { zh: 'Malpedia', en: 'Malpedia' },
     'profileKind.etda': { zh: 'ETDA 威脅群組卡', en: 'ETDA threat group card' },
@@ -151,6 +151,8 @@
     sourceMissing: { zh: '未知來源', en: 'Unknown source' },
     backToEra: { zh: '← 時代總覽', en: '← Era overview' },
     backToEraAria: { zh: '取消選取，回到時代總覽', en: 'Clear selection and return to the era overview' },
+    unitPage: { zh: '單位頁面', en: 'Unit page' },
+    unitPageHelp: { zh: '這個單位的獨立網頁，可以分享或加入書籤', en: 'A standalone page for this unit, to share or bookmark' },
 
     // era overview
     eraOverview: { zh: '時代總覽', en: 'Era overview' },
@@ -197,7 +199,10 @@
     keyboardHelp: { zh: '鍵盤操作：按 ← 或 → 切換時代，按 / 搜尋，按 Esc 取消選取。也可以用 Tab 移到單位上，再按 Enter 選取。', en: 'Keyboard: press ← or → to change era, / to search and Esc to clear the selection. You can also Tab to a unit and press Enter to select it.' }
   };
 
-  var lang = 'zh';
+  // Language of the page as served (index.html is zh-Hant, en/index.html is en). Read once at load,
+  // before setLang() starts rewriting <html lang>; app.js uses it when the URL hash has no "lang".
+  var pageLang = /^en\b/i.test(document.documentElement.getAttribute('lang') || '') ? 'en' : 'zh';
+  var lang = pageLang;
 
   function t(key, vars) {
     var entry = S[key];
@@ -230,6 +235,7 @@
     t: t,
     pick: pick,
     setLang: setLang,
+    pageLang: pageLang,
     lang: function () { return lang; }
   };
 })();

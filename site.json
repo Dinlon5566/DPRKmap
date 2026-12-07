@@ -1,0 +1,23 @@
+{
+  "baseUrl": "https://dinlon5566.com/DPRKmap/",
+  "author": "Dinlon5566",
+  "dateModified": "2026-12-07",
+  "license": "https://opensource.org/license/mit",
+  "ogImage": { "path": "og-image.png", "width": 1200, "height": 630 },
+  "zh": {
+    "siteName": "北韓網路行動組織圖",
+    "title": "北韓網路行動組織圖：Lazarus、偵察總局與 IT 工作者 | DPRK Cyber Operations Org Chart",
+    "description": "Lazarus、偵察總局與海外 IT 工作者：北韓網路行動單位的互動式組織圖，比較 2009 年以前到 2025 年的隸屬變化，每筆資料都附公開來源。",
+    "ogImageAlt": "北韓網路行動組織圖",
+    "unitsTitle": "單位索引：北韓網路行動與 IT 工作者相關單位",
+    "unitsDescription": "北韓網路行動組織圖收錄的全部 {n} 個單位，依類別排列：偵察總局等機關、Lazarus 等駭客群集、IT 工作者單位、掩護公司與金融管道。"
+  },
+  "en": {
+    "siteName": "DPRK Cyber Operations Org Chart",
+    "title": "DPRK Cyber Operations Org Chart: Lazarus, RGB and IT Workers",
+    "description": "Lazarus, the Reconnaissance General Bureau and North Korean IT workers: an interactive org chart of DPRK cyber units from before 2009 to 2025, all sourced.",
+    "ogImageAlt": "DPRK Cyber Operations Org Chart",
+    "unitsTitle": "Unit index: North Korean cyber and IT-worker units",
+    "unitsDescription": "All {n} units in the DPRK Cyber Operations Org Chart by category: the Reconnaissance General Bureau, Lazarus and other hacking groups, IT-worker units, fronts and banks."
+  }
+}

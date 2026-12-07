@@ -46,6 +46,19 @@
   }
   function safeUrl(u) { return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null; }
 
+  /* ---------- static unit pages (unit/<id>.html, en/unit/<id>.html) ---------- */
+  // Site root = the folder that holds js/panel.js, taken from this script's own resolved URL, so it is
+  // right from index.html and from en/index.html (which loads ../js/panel.js), over http(s) and file://.
+  var SITE_ROOT = (function () {
+    var s = document.currentScript || document.querySelector('script[src$="js/panel.js"]');
+    var src = s && s.src ? s.src : '';
+    return /js\/panel\.js(?:[?#].*)?$/.test(src) ? src.replace(/js\/panel\.js(?:[?#].*)?$/, '') : '';
+  })();
+  /** URL of a unit's static page in the given UI language ('zh' → unit/<id>.html, 'en' → en/unit/<id>.html). */
+  function unitPageUrl(id, lang) {
+    return SITE_ROOT + (lang === 'en' ? 'en/' : '') + 'unit/' + encodeURIComponent(id) + '.html';
+  }
+
   /* ---------- helpers ---------- */
   function eraNode(era, id) {
     if (!era) return null;
@@ -368,7 +381,10 @@
       }, pick(er.label));
     });
     var head = h('header', { class: 'p-head' },
-      h('button', { type: 'button', class: 'back', 'aria-label': t('backToEraAria'), onclick: function () { opts.onSelect(null); } }, t('backToEra')),
+      h('div', { class: 'p-head-nav' },
+        h('button', { type: 'button', class: 'back', 'aria-label': t('backToEraAria'), onclick: function () { opts.onSelect(null); } }, t('backToEra')),
+        // plain link to the unit's static page (crawlable, shareable); same tab, like any page link
+        h('a', { class: 'p-permalink', href: unitPageUrl(id, I.lang()), title: t('unitPageHelp') }, t('unitPage'))),
       // Chinese UI: Chinese title, English subtitle, Korean below. English UI: English title, Korean subtitle.
       I.lang() === 'en'
         ? h('h2', { class: 'p-name-main', lang: 'en', text: ent.names.en })
@@ -847,6 +863,7 @@
     // resolve the static intro now: the first render replaces the static panel body that contains it
     init: function (o) { opts = o; introNode(); },
     homeHeading: homeHeading,
+    unitPageUrl: unitPageUrl,
     intro: introNode,
     render: render,
     legend: function (compact) { var l = legend(compact); decorateLegendSwatches(l); return l; },

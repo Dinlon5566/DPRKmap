@@ -25,10 +25,11 @@
     window.addEventListener('unhandledrejection', function () { errorCount++; });
   }
 
-  var state = { era: null, lang: 'zh', sel: null, extras: true, hover: null, home: false };
+  var state = { era: null, lang: I.pageLang, sel: null, extras: true, hover: null, home: false };
   var view = { k: 1, tx: 0, ty: 0, userZoomed: false };
   var layout = null;
   var fitK = 0.08;          // scale chosen by the last fit()
+  var fitWhole = false;     // last fit() showed the whole chart ("Fit" button / "0"), kept on automatic refits
   var els = {};
   var lastHash = null;
   var applying = false;
@@ -164,6 +165,9 @@
       var extrasChanged = prev.extras !== state.extras;
       var selChanged = prev.sel !== state.sel;
       DPRK.config.extras = state.extras;
+      // narrow screens: an era overview (no unit, not home) uses the lower "peek" sheet height (css/app.css);
+      // set before fit() below so the chart is fitted to the area left above the sheet
+      document.body.classList.toggle('sheet-peek', !state.home && !state.sel);
 
       if (langChanged || !started) { I.setLang(state.lang); paintChrome(); }
       else if (eraChanged || extrasChanged) paintTabs();
@@ -172,6 +176,8 @@
         drawChart(o.animate !== false && started && !langChanged);
         if ((eraChanged && !view.userZoomed) || !started) fit(started && o.animate !== false);
         else if (eraChanged && state.sel && !o.noHash) setTimeout(function () { revealNode(state.sel); }, 0);
+        // a kept pan/zoom rarely suits the new era's layout on a phone, and anywhere it can point at empty space: refit
+        else if (eraChanged && (isNarrow() || !anyNodeVisible())) fit(o.animate !== false);
       }
       if (selChanged || eraChanged || langChanged || extrasChanged || homeChanged || !started || o.forcePanel) {
         DPRK.panel.render(state);
@@ -235,19 +241,57 @@
     vp.style.transform = 'translate(' + view.tx + 'px,' + view.ty + 'px) scale(' + view.k + ')';
     if (els.zoomLevel) els.zoomLevel.textContent = Math.round(view.k * 100) + '%';
   }
-  function fit(animate) {
-    if (!layout) return;
+  /** Part of the chart the reader can actually see: on narrow screens an open bottom sheet covers its lower part.
+   *  (offsetHeight is the sheet's layout height, unaffected by its slide transform, so this is the target state.) */
+  function visibleRect() {
     var r = DPRK.render.svg().getBoundingClientRect();
+    var h = r.height;
+    if (isNarrow() && document.body.classList.contains('panel-open') && els.panel) {
+      h = Math.min(h, window.innerHeight - els.panel.offsetHeight - r.top);
+    }
+    return { width: r.width, height: r.height ? Math.max(Math.min(80, r.height), h) : 0 };
+  }
+  /** Narrow screens: never start below this zoom (node labels stay legible); the "Fit" button still shows everything. */
+  var READ_K = 0.6;
+  /** Fit the chart into the visible area. whole=false (automatic views): on a narrow screen where the whole chart
+   *  would be unreadably small, start at READ_K with the top of the hierarchy centred instead. */
+  function fit(animate, whole) {
+    if (!layout) return;
+    var r = visibleRect();
     if (!r.width || !r.height) return;
     var pad = 14;
     var k = Math.min((r.width - 2 * pad) / layout.width, (r.height - 2 * pad) / layout.height, 1.3);
     k = Math.max(0.05, k);
     fitK = k;
-    view.k = k;
-    view.tx = (r.width - layout.width * k) / 2;
-    view.ty = Math.max(pad, (r.height - layout.height * k) / 2);
+    var root = null;
+    if (!whole && k < READ_K && isNarrow()) {
+      layout.nodes.forEach(function (n) {
+        if (n.group == null && (!root || n.y < root.y || (n.y === root.y && Math.abs(n.x + n.w / 2 - layout.width / 2) < Math.abs(root.x + root.w / 2 - layout.width / 2)))) root = n;
+      });
+    }
+    if (root) {
+      k = READ_K;
+      view.k = k;
+      view.tx = r.width / 2 - (root.x + root.w / 2) * k;
+      view.ty = 60 - root.y * k;   // below the zoom buttons in the top-left corner
+    } else {
+      view.k = k;
+      view.tx = (r.width - layout.width * k) / 2;
+      view.ty = Math.max(pad, (r.height - layout.height * k) / 2);
+    }
     view.userZoomed = false;
+    fitWhole = !!whole;
     applyView(animate);
+  }
+  /** True when at least one node of the current layout lies inside the visible part of the chart. */
+  function anyNodeVisible() {
+    if (!layout) return true;
+    var r = visibleRect(), hit = false;
+    layout.nodes.forEach(function (n) {
+      var x = n.x * view.k + view.tx, y = n.y * view.k + view.ty;
+      if (x < r.width && y < r.height && x + n.w * view.k > 0 && y + n.h * view.k > 0) hit = true;
+    });
+    return hit;
   }
   /** Smallest zoom: 8 %, or less if "fit" needed less (so zooming never fights the fitted view). */
   function minK() { return Math.min(0.08, fitK); }
@@ -261,7 +305,7 @@
     applyView(animate);
   }
   function zoomCenter(factor) {
-    var r = DPRK.render.svg().getBoundingClientRect();
+    var r = visibleRect();
     zoomAt(r.width / 2, r.height / 2, factor, true);
   }
   /** Pan so that a node is visible (used for search / keyboard selection). */
@@ -271,7 +315,7 @@
     var n = null;
     layout.nodes.forEach(function (x) { if (x.id === id) n = x; });
     if (!n) return;
-    var r = DPRK.render.svg().getBoundingClientRect();
+    var r = visibleRect();   // above the bottom sheet on narrow screens
     var sx = n.x * view.k + view.tx, sy = n.y * view.k + view.ty, sw = n.w * view.k, sh = n.h * view.k;
     var m = 40;
     if (sx >= m && sy >= m && sx + sw <= r.width - m && sy + sh <= r.height - m) return;
@@ -351,7 +395,12 @@
     svg.addEventListener('click', function (ev) {
       if (suppressClick) return;
       var g = ev.target.closest && ev.target.closest('.node');
-      if (g) onNodeActivate(g.getAttribute('data-id'));
+      if (g) {
+        var id = g.getAttribute('data-id');
+        onNodeActivate(id);
+        // narrow screens: the sheet slides up over the chart, so keep the tapped unit in view above it
+        if (isNarrow()) setTimeout(function () { revealNode(id); }, 30);
+      }
       else setState({ sel: null });
     });
     svg.addEventListener('keydown', function (ev) {
@@ -510,10 +559,14 @@
     var l = $('panelToggleLabel');
     if (l) l.textContent = t(state.home ? 'panelToggleHome' : 'panelToggle');
   }
-  function setPanelOpen(open) {
+  function setPanelOpen(open, animate) {
+    var was = document.body.classList.contains('panel-open');
     document.body.classList.toggle('panel-open', !!open);
     $('panelToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
     syncPanelInert();
+    // narrow screens: the sheet changes how much chart is visible; refit an untouched overview to the new area
+    // (with a unit selected, revealNode keeps that unit in view instead)
+    if (was !== !!open && started && isNarrow() && !view.userZoomed && !state.sel && !testing) fit(animate !== false, fitWhole);
   }
   /** Collapsed bottom sheet (narrow screens): body is off-screen, so take it out of the Tab order / a11y tree. */
   function syncPanelInert() {
@@ -555,7 +608,7 @@
     else if (ev.key === 'Escape') { if (state.sel) setState({ sel: null }); if (isNarrow()) setPanelOpen(false); }
     else if (ev.key === '+' || ev.key === '=') zoomCenter(1.25);
     else if (ev.key === '-' || ev.key === '_') zoomCenter(0.8);
-    else if (ev.key === '0') fit(true);
+    else if (ev.key === '0') fit(true, true);
   }
 
   /* ---------- selfTest ---------- */
@@ -652,13 +705,17 @@
         check(zh && zh.textContent.trim(), era.id + ': empty title in panel for ' + n.id);
         if (state.lang !== 'en') check(en && en.textContent.trim(), era.id + ': empty English subtitle in panel for ' + n.id);
         check(desc && desc.textContent.trim(), era.id + ': empty description for ' + n.id);
-        var g = DPRK.render.nodeEl(n.id);
+        var up = p.querySelector('a.p-permalink');
+        check(up && up.getAttribute('href') === DPRK.panel.unitPageUrl(n.id, state.lang), era.id + ': unit-page link missing or wrong for ' + n.id);
+        var g =DPRK.render.nodeEl(n.id);
         check(g && g.classList.contains('sel'), era.id + ': node not highlighted ' + n.id);
       });
       // English UI once per era
       setState({ lang: 'en', sel: era.nodes[0] && era.nodes[0].id }, { noHash: true, animate: false });
       var en2 = els.panel.querySelector('.p-desc');
       check(en2 && en2.textContent.trim(), era.id + ': empty English description');
+      var up2 = els.panel.querySelector('a.p-permalink');
+      check(!era.nodes[0] || (up2 && /\/en\/unit\/[^/]+\.html$/.test(up2.getAttribute('href'))), era.id + ': English unit-page link does not point into en/unit/');
       setState({ lang: saved.lang, sel: null }, { noHash: true, animate: false });
     });
     // home view: the static intro is in the panel, only the block for the UI language is shown,
@@ -679,6 +736,10 @@
       check(oth && getComputedStyle(oth).display === 'none', tag + 'other-language intro block not hidden');
       var hd = DPRK.panel.homeHeading();
       check(hd && blk && blk.contains(hd) && hd.getAttribute('tabindex') === '-1', tag + 'intro heading not focusable');
+      // hash links ("#era=…&sel=…") must resolve; plain page links (e.g. the unit index) are not routes
+      var hashLinks = blk ? blk.querySelectorAll('.intro-start a[href^="#"]') : [];
+      check(hashLinks.length >= 5, tag + 'start-here hash links missing');
+      check(blk && blk.querySelector('.intro-start a[href$="units.html"]'), tag + 'start-here link to the unit index missing');
       if (blk) blk.querySelectorAll('a[href^="#"]').forEach(function (a) {
         var p = new URLSearchParams(a.getAttribute('href').slice(1)), er = DPRK.era(p.get('era')), sl = p.get('sel');
         check(!!er, tag + 'start-here link to unknown era ' + a.getAttribute('href'));
@@ -740,7 +801,7 @@
     $('langBtn').addEventListener('click', function () { setState({ lang: state.lang === 'zh' ? 'en' : 'zh' }, { push: false }); });
     $('zoomIn').addEventListener('click', function () { zoomCenter(1.25); });
     $('zoomOut').addEventListener('click', function () { zoomCenter(0.8); });
-    $('fitBtn').addEventListener('click', function () { fit(true); });
+    $('fitBtn').addEventListener('click', function () { fit(true, true); });
     $('aboutBtn').addEventListener('click', openAbout);
     $('aboutClose').addEventListener('click', function () { var d = $('aboutDlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
     $('aboutDlg').addEventListener('click', function (ev) { if (ev.target === ev.currentTarget && ev.currentTarget.close) ev.currentTarget.close(); });
@@ -757,21 +818,23 @@
     var rt = null;
     window.addEventListener('resize', function () {
       clearTimeout(rt);
-      rt = setTimeout(function () { syncPanelInert(); if (!view.userZoomed) fit(false); }, 120);
+      rt = setTimeout(function () { syncPanelInert(); if (!view.userZoomed) fit(false, fitWhole); }, 120);
     });
     syncPanelInert();
-    window.addEventListener('beforeprint', function () { fit(false); });
+    window.addEventListener('beforeprint', function () { fit(false, true); });   // print the whole chart
     window.addEventListener('afterprint', function () { fit(false); });
     var cr = els.chart.getBoundingClientRect();
     if (isNarrow() || cr.width < 1000 || cr.height < 600) $('legend').removeAttribute('open');
 
     var hsh = readHash();
     var init = stateFromHash(hsh);
-    if (!hsh.lang) init.lang = 'zh';
+    // initial language: "lang" in the hash > the served page's <html lang> (en/index.html → en) > zh
+    if (hsh.lang !== 'en' && hsh.lang !== 'zh') init.lang = I.pageLang;
     setState(init, { push: false, animate: false });
     lastHash = location.hash;
-    // home on a narrow screen: open the bottom sheet so the introduction is visible (focus is not moved on load)
-    if (state.home && isNarrow()) setPanelOpen(true);
+    // narrow screen: open the bottom sheet so the introduction (home, full height) or the era overview
+    // (lower "peek" height, chart refitted above it) is visible; focus is not moved on load
+    if (isNarrow()) setPanelOpen(true, false);
     if (state.sel) setTimeout(function () { revealNode(state.sel); }, 60);
     if (hsh.selftest === '1') setTimeout(selfTest, 80);
   }

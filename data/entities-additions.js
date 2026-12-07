@@ -336,7 +336,7 @@
     ],
     people: [
       person('Kim Ki Hyok', '美國財政部說他帶領 Alis 在俄羅斯的 IT 工作者團，2024 年起替團隊轉移近 50 萬美元加密貨幣，2026 年遭制裁', 'US Treasury says he leads Alis\'s IT-worker delegation in Russia and has moved nearly US$500,000 in crypto for it since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28']),
-      person('Ilya Aleksandrovich Boykov', '俄羅斯人。美國財政部指稱他 2024 年起替 Alis 兌換約 350 萬美元加密貨幣，2026 年遭制裁', 'Russian national. US Treasury alleges he has converted about US$3.5 million in crypto for Alis since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28'])
+      person('Ilya Aleksandrovich Boykov', '俄羅斯人。美國財政部指稱他 2024 年起替 Alis 經手約 350 萬美元的加密貨幣交易，2026 年遭制裁', 'Russian national. US Treasury alleges he has handled about US$3.5 million in crypto transactions for Alis since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28'])
     ]
   });
 
@@ -463,7 +463,7 @@
       person('Kim Se Un', 'Sobaeksu 的北韓代表，2025 年遭美國制裁', 'North Korean representative of Sobaeksu, sanctioned by the US in 2025', 'sanctioned', ['ofac-2025-07-24']),
       person('Jo Kyong Hun', 'Sobaeksu 的 IT 團隊負責人，2025 年遭美國制裁', 'Sobaeksu IT team leader, sanctioned by the US in 2025', 'sanctioned', ['ofac-2025-07-24']),
       person('Myong Chol Min', '多家北韓公司的貿易代表，美國財政部說他與 Kim Se Un 合作規避制裁，2025 年遭制裁', 'Trade representative of several DPRK companies who, US Treasury says, worked with Kim Se Un to evade sanctions. Sanctioned in 2025', 'sanctioned', ['ofac-2025-07-24']),
-      person('Do Phi Khanh', '美國財政部指稱他把自己的身分借給 Kim Se Un 開戶，協助洗 IT 工作者的收入，2026 年遭制裁', 'US Treasury alleges he lent his identity to Kim Se Un for banking and helped launder IT-worker proceeds. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12']),
+      person('Do Phi Khanh', '美國財政部說他是 Kim Se Un 的代理人，很可能把自己的身分借給 Kim 開銀行帳戶，用來轉移北韓 IT 工作者的收入，2026 年遭制裁', 'US Treasury says he acts as a stand-in for Kim Se Un and likely lends him his identity to open bank accounts used to move North Korean IT workers\' earnings. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12']),
       person('Hoang Van Nguyen', '美國財政部指稱他替 Kim Se Un 開銀行帳戶、處理加密貨幣交易，2026 年遭制裁', 'US Treasury alleges he opened bank accounts and enabled crypto transactions for Kim Se Un. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12'])
     ]
   });

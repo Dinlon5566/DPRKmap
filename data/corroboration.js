@@ -257,8 +257,8 @@
       { kind: 'sanction', title: 'OFAC designation of Amnokgang Technology Development Company (E.O. 13810)', date: '2026-03-12', jurisdiction: 'US (OFAC)',
         sources: ['ofac-2026-03-12', 'ofac-sdn-amnokgang'],
         summary: {
-          zh: '美國財政部以「在北韓資訊科技產業營運」為由制裁，指 Amnokgang 管理海外 IT 工作者代表團，並非法採購、轉賣軍用與商用技術。同案也制裁越南換匯商 Nguyen Quang Viet 及其公司。他在 2023 年中至 2025 年中替北韓人把約 250 萬美元換成加密貨幣，其中包括 Amnokgang IT 工作者的收入。',
-          en: "Sanctioned by the US Treasury for operating in North Korea's IT industry. Treasury says it manages overseas IT-worker delegations and illicitly procures and resells military and commercial technology. The same action targeted Vietnamese money-changer Nguyen Quang Viet and his company, who converted about US$2.5 million into cryptocurrency for North Koreans between mid-2023 and mid-2025, including earnings of Amnokgang-linked IT workers."
+          zh: '美國財政部以「在北韓資訊科技產業營運」為由制裁，指 Amnokgang 管理海外 IT 工作者代表團，並非法採購、轉賣軍用與商用技術。同案也制裁越南換匯商 Nguyen Quang Viet 及其公司。財政部指稱他在 2023 年中至 2025 年中替北韓人把約 250 萬美元換成加密貨幣，其中包括 Amnokgang IT 工作者的收入。',
+          en: "Sanctioned by the US Treasury for operating in North Korea's IT industry. Treasury says it manages overseas IT-worker delegations and illicitly procures and resells military and commercial technology. The same action targeted Vietnamese money-changer Nguyen Quang Viet and his company. Treasury alleges he converted about US$2.5 million into cryptocurrency for North Koreans between mid-2023 and mid-2025, including earnings of Amnokgang-linked IT workers."
         } }
     ],
     intel: [

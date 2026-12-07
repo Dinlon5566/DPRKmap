@@ -11,7 +11,7 @@
 
 ## 1. Figure 1 的 55 個實體（擁有者：C，`data/entities-core.js`）
 
-SVG id 指 `learning/MSMT2025_DPRK_notes/_assets/fig-1-zh.svg` 的 `<g id>`；中英名取自該 `<g>` 內的 `<text class="zh">` / `<text class="en">`（APT 節點只有一行英文）。
+SVG id 指編者依 MSMT/2025/2 報告 Figure 1 重繪之 SVG（未隨網站發布）的 `<g id>`；中英名取自該 `<g>` 內的 `<text class="zh">` / `<text class="en">`（APT 節點只有一行英文）。
 
 | # | 正式 id | SVG id | 中文（圖上） | English (figure) | 類別 |
 |---|---|---|---|---|---|

@@ -29,7 +29,7 @@
       category: 'organ',
       descriptions: {
         zh: '1992 年憲法把軍隊統帥權由主席移交國防委員會，金正日以國防委員長身分直接掌控軍隊。國防委員會名義上監督國家安全保衛部、人民保安省、人民武力部與人民軍，其中人民武力部後來改稱人民武力省。2012 年 4 月金正恩出任新設的「第一委員長」。2016 年 6 月，國防委員會由另一個機構國務委員會取代。',
-        en: 'The 1992 constitution moved command of the armed forces from the president to the NDC, through which Kim Jong Il ruled as chairman. The NDC nominally oversaw the State Security Department, the Ministry of People\'s Security, the Ministry of People\'s Armed Forces (人民武力部, later styled 人民武力省) and the KPA. Kim Jong Un became its newly created "first chairman" in April 2012. In June 2016 it was replaced by a separate body, the State Affairs Commission.'
+        en: 'The 1992 constitution moved command of the armed forces from the president to the NDC, through which Kim Jong Il ruled as chairman. The NDC nominally oversaw the State Security Department, the Ministry of People\'s Security, the Ministry of People\'s Armed Forces and the KPA. Kim Jong Un became its newly created "first chairman" in April 2012. In June 2016 it was replaced by a separate body, the State Affairs Commission.'
       },
       dissolved: '2016-06',
       sources: [HP, DOD12, DOD13],

@@ -111,7 +111,7 @@ DPRK.addSources({
     title: 'FBI confirms Lazarus Group and APT38 were responsible for $100 million bridge hack',
     publisher: 'The Block',
     date: '2023-01-23',
-    url: 'https://www.theblock.co/post/204928/fbi-confirms-lazarus-group-and-apt38-were-responsible-for-100-million-bridge-hack',
+    url: 'https://www.theblock.co/news/regulation/2023-01-23-fbi-confirms-lazarus-group-and-apt38-were-responsible-for-100-million-bridge-hack-204928',
     type: 'media'
   },
   'other-techcrunch-2023-08-23-fbi': {
@@ -139,7 +139,7 @@ DPRK.addSources({
     title: "North Korea's Lazarus Group suspected in $30 million Upbit hack: report",
     publisher: 'The Block',
     date: '2025-11-27',
-    url: 'https://www.theblock.co/post/380743/lazarus-group-suspected-upbit-hack',
+    url: 'https://www.theblock.co/news/business/2025-11-27-lazarus-group-suspected-upbit-hack-380743',
     type: 'media'
   },
   'other-koreatimes-2024-05-11-court': {
@@ -208,7 +208,7 @@ DPRK.addSources({
   'other-bleepingcomputer-2025-06-laptop-farms': {
     title: 'US disrupts North Korean IT worker "laptop farm" scheme in 16 states',
     publisher: 'BleepingComputer',
-    date: '2025-06',
+    date: '2025-07-01',
     url: 'https://www.bleepingcomputer.com/news/security/us-disrupts-north-korean-it-worker-laptop-farm-scheme-in-16-states/',
     type: 'media'
   }

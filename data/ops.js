@@ -637,8 +637,8 @@
         ['other-knowbe4-2024-07-23'], 'reported'),
       inc('2025-06',
         { zh: '美國司法部全國掃蕩「筆電農場」', en: 'US nationwide crackdown on laptop farms' },
-        { zh: '2024-10 至 2025-06，美國當局搜索 16 州 29 處疑似「筆電農場」，查扣 29 個金融帳戶、21 個假網站與約 200 台電腦。協助者盜用 80 多名美國人的身分，讓北韓 IT 工作者進入 100 多家美國公司，創造逾 500 萬美元收入，並造成公司約 300 萬美元損失。部分人員還取得受美國國際武器貿易條例（ITAR）管制的軍事技術資料。',
-          en: 'Between October 2024 and June 2025 US authorities searched 29 suspected laptop farms in 16 states, seizing 29 financial accounts, 21 fake websites and about 200 computers. Facilitators stole the identities of more than 80 Americans to place North Korean IT workers at over 100 US companies, generating more than US$5 million and causing about US$3 million in losses. Some workers accessed US military technology data controlled under ITAR.' },
+        { zh: '2025-06 美國司法部宣布，當局搜索 16 州 29 處已知或疑似的「筆電農場」，查扣 29 個金融帳戶、21 個假網站與約 200 台電腦。司法部說北韓 IT 工作者已進入 100 多家美國公司。其中麻州一案的起訴書指控，協助者盜用 80 多名美國人的身分，替北韓賺進逾 500 萬美元，並造成公司至少 300 萬美元損失。同案的海外共犯還取得一家國防承包商受美國國際武器貿易條例（ITAR）管制的技術資料。',
+          en: 'In June 2025 the US Justice Department announced searches of 29 known or suspected laptop farms in 16 states and the seizure of 29 financial accounts, 21 fake websites and about 200 computers. The DOJ says North Korean IT workers had obtained jobs at more than 100 US companies. In one of the cases, in Massachusetts, the indictment alleges that facilitators used the identities of more than 80 Americans, earning more than US$5 million for the DPRK and causing at least US$3 million in losses. An overseas co-conspirator in that case also accessed a defence contractor\'s technical data controlled under ITAR.' },
         ['other-bleepingcomputer-2025-06-laptop-farms', 'doj-2025-06-30'], 'confirmed',
         { zh: '逾 500 萬美元收入、100 多家公司', en: 'over US$5 million; 100+ companies' })
     ],
