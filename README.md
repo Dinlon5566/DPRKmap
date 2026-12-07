@@ -41,7 +41,7 @@
 
 ```
 index.html                  頁面與固定的 <script> 載入順序（順序是契約，validator 會比對）；<!-- build:head:start --> 與 <!-- build:head:end --> 之間由腳本產生
-site.json                   首頁 <head> 的文字（站名、標題、描述）、baseUrl、作者與 dateModified
+site.json                   首頁 <head> 的文字（站名、標題、描述）、baseUrl、作者、dateModified，以及 analyticsId（Google Analytics 評估 ID，留空就不加追蹤碼）
 en/index.html               組織圖的英文入口頁（由 index.html 產生）
 units.html、en/units.html   中英文單位索引（產生）
 unit/、en/unit/             每個單位的中英文靜態頁面（產生）

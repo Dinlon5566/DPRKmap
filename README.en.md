@@ -41,7 +41,7 @@ That adds canonical and hreflang links, `og:url`, `og:image` (`og-image.png`, so
 
 ```
 index.html                  the page and the fixed <script> load order (the order is a contract the validator checks); the block between <!-- build:head:start --> and <!-- build:head:end --> is generated
-site.json                   texts for the home page head (site names, titles, descriptions), baseUrl, author and dateModified
+site.json                   texts for the home page head (site names, titles, descriptions), baseUrl, author, dateModified and analyticsId (Google Analytics measurement id; leave it out for no tracking tag)
 en/index.html               English entry page of the chart (generated from index.html)
 units.html, en/units.html   unit index per language (generated)
 unit/, en/unit/             one static page per unit and language (generated)

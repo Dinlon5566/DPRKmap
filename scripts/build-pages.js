@@ -239,7 +239,22 @@ function seoHead(o, indent) {
   } else {
     L.push('<meta name="twitter:card" content="summary">');
   }
-  return L.map(function (l) { return indent + l; }).join('\n') + '\n' + jsonLd(o.ld, indent);
+  return L.map(function (l) { return indent + l; }).join('\n') + '\n' + jsonLd(o.ld, indent) + analyticsHead(indent);
+}
+/* Google Analytics tag, emitted on every page when site.json "analyticsId" holds a GA4 measurement id (G-XXXXXXXXXX). */
+function analyticsHead(indent) {
+  var id = site.analyticsId;
+  if (!id) return '';
+  if (!/^G-[A-Z0-9]+$/.test(id)) throw new Error('site.json "analyticsId" must look like G-XXXXXXXXXX, got: ' + id);
+  return '\n' + [
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + id + '"></script>',
+    '<script>',
+    '  window.dataLayer = window.dataLayer || [];',
+    '  function gtag(){dataLayer.push(arguments);}',
+    "  gtag('js', new Date());",
+    "  gtag('config', '" + id + "');",
+    '</script>'
+  ].map(function (l) { return indent + l; }).join('\n');
 }
 function websiteLd(lang) {
   var other = lang === 'zh' ? 'en' : 'zh';
