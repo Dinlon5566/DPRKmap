@@ -116,6 +116,12 @@ a { color: var(--accent); }
 .sr-en { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sr-eras { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; max-width: 45%; }
 .sr-empty { padding: 8px; color: var(--muted); }
+/* why a result matched (alias / operation / malware), with the matched part marked */
+.sr-why { font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+.sr-why-kind { color: var(--muted); }
+.sr-why mark { background: #fde9a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+/* the operation / malware item a search pick led to */
+.item.search-hit { background: #fff4cc; box-shadow: 0 0 0 3px #fff4cc; border-radius: 3px; transition: background 600ms ease, box-shadow 600ms ease; }
 
 /* ---------- chart ---------- */
 #chart {
@@ -163,6 +169,10 @@ a { color: var(--accent); }
 .node:focus-visible .box { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
 .node.dim, .edge.dim, .elabel.dim { opacity: .25; }
 .node.exiting { pointer-events: none; }
+/* hover highlight timing, set by js/app.js while the fade runs: 600 ms when pointing at a unit, 50 ms when leaving */
+/* (svg. prefix and !important: must also win over .no-anim, which stays on the svg after a draw without animation) */
+svg.hl-in .node, svg.hl-in .block-frame, svg.hl-in .edge, svg.hl-in .elabel { transition: opacity 600ms ease !important; }
+svg.hl-out .node, svg.hl-out .block-frame, svg.hl-out .edge, svg.hl-out .elabel { transition: opacity 50ms linear !important; }
 
 .edge { fill: none; stroke: #222; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: square; transition: opacity 300ms ease; }
 .edge.k-confirmed { stroke: #222; }
@@ -183,6 +193,9 @@ a { color: var(--accent); }
   position: absolute; left: 12px; bottom: 8px; margin: 0; font-size: 11.5px; color: var(--muted);
   background: rgba(255, 255, 255, .85); padding: 2px 6px; border-radius: 4px; pointer-events: none; z-index: 4;
 }
+/* part of the chart is off screen: say so, and point at the Fit button */
+#chart.partial .chart-hint { color: var(--ink); background: #fff4cc; border: 1px solid #e6c96a; font-size: 12.5px; }
+#chart.partial #fitBtn { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
 /* legend (fixed bottom-right of the chart, like Figure 1) */
 .legend {
@@ -482,6 +495,8 @@ dialog#aboutDlg form { text-align: right; margin: 8px 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .node, .edge, .elabel, .block-frame, #viewport.vp-anim, #panel, .p-fold > summary::before { transition: none !important; }
+  svg.hl-in .node, svg.hl-in .block-frame, svg.hl-in .edge, svg.hl-in .elabel,
+  svg.hl-out .node, svg.hl-out .block-frame, svg.hl-out .edge, svg.hl-out .elabel { transition: none !important; }
 }
 
 /* ---------- print ---------- */

@@ -5,7 +5,9 @@
  *   DPRK.panel.render(state)           state = { era, sel, lang, extras, home }  (home + no sel → the static #intro)
  *   DPRK.panel.homeHeading()           → h2 of the intro block for the current language
  *   DPRK.panel.legend()                → DOM element (bilingual figure legend)
- *   DPRK.panel.initSearch(input, listEl, onPick(id))
+ *   DPRK.panel.initSearch(input, listEl, onPick(id, reason))   reason: what matched (null for a shown name)
+ *   DPRK.panel.search(q)               → [{ id, reason }]   (names first, then operations / malware)
+ *   DPRK.panel.revealHit(reason)       open + scroll to the matched operation / malware item in the unit panel
  *   DPRK.panel.diff(prevEra, curEra, extras) → { added, removed, reparented, relabelled }
  *
  * All data text is inserted with textContent (never innerHTML). External links are http(s) only.
@@ -738,6 +740,33 @@
     return intro.querySelector('h2');
   }
 
+  /**
+   * After a search pick that matched an operation or a malware family: open that folded section of the
+   * unit panel, scroll it into view and mark the matching item. Returns true when the item was found.
+   */
+  function revealHit(reason) {
+    if (!reason || !reason.item || (reason.kind !== 'op' && reason.kind !== 'malware' && reason.kind !== 'tool')) return false;
+    var body = opts.el.querySelector('.panel-body');
+    var sec = body && body.querySelector('.p-' + (reason.kind === 'op' ? 'incidents' : 'malware'));
+    if (!sec) return false;
+    var want = reason.kind === 'op' ? pick(reason.item) : String(reason.item);
+    var li = null;
+    sec.querySelectorAll('li.item').forEach(function (x) {
+      var tt = x.querySelector('.item-title');
+      if (!li && tt && tt.textContent === want) li = x;
+    });
+    var det = sec.querySelector('details.p-fold');
+    // opening it here is not the reader's choice: keep it out of the remembered fold state
+    if (det && !det.open) { det.dataset.initial = '1'; det.open = true; }
+    var target = li || sec;
+    body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+    if (li) {
+      li.classList.add('search-hit');
+      setTimeout(function () { li.classList.remove('search-hit'); }, 2600);
+    }
+    return !!li;
+  }
+
   /* ---------- public render ---------- */
   function render(state) {
     var el = opts.el;
@@ -770,38 +799,108 @@
     try { s = s.normalize('NFKC'); } catch (e) { /* old browsers */ }
     return s.toLowerCase().replace(/[\s.\-_·・()（）［］\[\]'"’,，、/／]+/g, '');
   }
+  /**
+   * Search index, built once per language (catalog = null forces a rebuild). Per unit:
+   *   names   – shown names, short names, aliases, era labels, the id  (tier 0: always ranked first)
+   *   things  – notable operations (zh + en name) and malware / tools (name + aliases)  (tier 1)
+   * Each key: { n: normalised text, raw, kind: 'name'|'alias'|'op'|'malware'|'tool', shown?, date?, label? }.
+   * Units in the current era get a small bonus; the reason line says what matched when it is not a shown name.
+   */
   var catalog = null;
   function buildCatalog() {
+    var en = I.lang() === 'en';
     catalog = Object.keys(DPRK.entities).map(function (id) {
       var e = DPRK.entities[id];
-      var keys = [id, e.names.zh, e.names.en, e.names.ko];
-      if (e.short) keys.push(e.short.zh, e.short.en);
-      (e.aliases || []).forEach(function (a) { keys.push(a); });
+      var names = [], things = [];
+      function nm(raw, kind, shown) { if (raw) names.push({ n: norm(raw), raw: String(raw), kind: kind, shown: !!shown }); }
+      // the result row shows names.zh + names.en (Chinese UI) or names.en + names.ko (English UI)
+      nm(e.names.zh, 'alias', !en); nm(e.names.en, 'alias', true); nm(e.names.ko, 'alias', en);
+      if (e.short) { nm(e.short.zh, 'alias'); nm(e.short.en, 'alias'); }
+      (e.aliases || []).forEach(function (a) { nm(a, 'alias'); });
       DPRK.erasSorted().forEach(function (er) {
         var n = eraNode(er, id);
-        if (n && n.label) keys.push(n.label.zh, n.label.en);
+        if (n && n.label) { nm(n.label.zh, 'alias'); nm(n.label.en, 'alias'); }
       });
-      return { id: id, keys: keys.filter(Boolean).map(norm) };
+      nm(id, 'alias');
+      (e.incidents || []).forEach(function (x) {
+        if (!x || !x.name) return;
+        var year = x.date ? String(x.date).slice(0, 4) : '';
+        // the UI language first, so a match in both languages is shown in the reader's language
+        [en ? x.name.en : x.name.zh, en ? x.name.zh : x.name.en].forEach(function (raw) {
+          if (raw) things.push({ n: norm(raw), raw: String(raw), kind: 'op', year: year, item: x.name });
+        });
+      });
+      (e.malware || []).forEach(function (m) {
+        if (!m || !m.name) return;
+        var kind = m.kind === 'tool' ? 'tool' : 'malware';
+        things.push({ n: norm(m.name), raw: String(m.name), kind: kind, item: m.name });
+        (m.aliases || []).forEach(function (a) { if (a) things.push({ n: norm(a), raw: String(a), kind: kind, of: String(m.name), item: m.name }); });
+      });
+      return { id: id, names: names.filter(function (k) { return k.n; }), things: things.filter(function (k) { return k.n; }) };
     });
   }
+  /** 0 exact, 1 prefix, 2 substring, Infinity no match. */
+  function rank(k, nq) {
+    if (k === nq) return 0;
+    var i = k.indexOf(nq);
+    return i === 0 ? 1 : i > 0 ? 2 : Infinity;
+  }
+  /** Best-matching key of a list (first one wins ties, so the list order is the preference order). */
+  function bestKey(keys, nq) {
+    var best = null, bs = Infinity;
+    keys.forEach(function (k) { var s = rank(k.n, nq); if (s < bs) { bs = s; best = k; } });
+    return best ? { key: best, score: bs } : null;
+  }
+  /**
+   * → [{ id, reason }] (at most 14). reason = null when the query is in a name the result row shows;
+   * otherwise { kind, label, text, q, year?, of? } (label = translated kind, text = the matched string).
+   */
   function search(q) {
     if (!catalog) buildCatalog();
     var nq = norm(q);
     if (!nq) return [];
-    var cur = opts.getState ? opts.getState() : {};
+    var cur = opts && opts.getState ? opts.getState() : {};
     var curEra = DPRK.era(cur.era);
     var res = [];
     catalog.forEach(function (c) {
-      var best = Infinity;
-      c.keys.forEach(function (k) {
-        if (k === nq) best = Math.min(best, 0);
-        else if (k.indexOf(nq) === 0) best = Math.min(best, 1);
-        else if (k.indexOf(nq) > 0) best = Math.min(best, 2);
-      });
-      if (best < Infinity) res.push({ id: c.id, score: best + (eraNode(curEra, c.id) ? 0 : 0.5) });
+      var bonus = eraNode(curEra, c.id) ? 0 : 0.5;
+      var nb = bestKey(c.names, nq);
+      if (nb) {
+        var shownHit = c.names.some(function (k) { return k.shown && k.n.indexOf(nq) >= 0; });
+        res.push({ id: c.id, score: nb.score + bonus, reason: shownHit ? null : why(nb.key, q) });
+        return;
+      }
+      var tb = bestKey(c.things, nq);
+      if (tb) res.push({ id: c.id, score: 10 + tb.score + bonus, reason: why(tb.key, q) });
     });
     res.sort(function (a, b) { return a.score - b.score || (a.id < b.id ? -1 : 1); });
-    return res.slice(0, 14).map(function (r) { return r.id; });
+    return res.slice(0, 14).map(function (r) { return { id: r.id, reason: r.reason }; });
+  }
+  function why(k, q) {
+    return { kind: k.kind, label: t('searchWhy.' + k.kind), text: k.raw, q: q, year: k.year || '', of: k.of || '', item: k.item || null };
+  }
+  /** [start, end) of the normalised query inside raw text (norm() drops spaces and punctuation), or null. */
+  function matchRange(raw, q) {
+    var nq = norm(q);
+    if (!nq) return null;
+    var flat = '', map = [];
+    for (var i = 0; i < raw.length; i++) {
+      var c = norm(raw[i]);
+      for (var j = 0; j < c.length; j++) { flat += c[j]; map.push(i); }
+    }
+    var at = flat.indexOf(nq);
+    if (at < 0) return null;
+    return [map[at], map[at + nq.length - 1] + 1];
+  }
+  /** "Operation: Bybit theft (2025)" with the matched part in <mark>. */
+  function reasonLine(r) {
+    var line = h('span', { class: 'sr-why' }, h('span', { class: 'sr-why-kind', text: r.label + t('sepColon') }));
+    var mr = matchRange(r.text, r.q);
+    if (mr) line.appendChild(h('span', null, r.text.slice(0, mr[0]), h('mark', { text: r.text.slice(mr[0], mr[1]) }), r.text.slice(mr[1])));
+    else line.appendChild(document.createTextNode(r.text));
+    var tail = r.of || r.year;
+    if (tail) line.appendChild(document.createTextNode(I.lang() === 'en' ? ' (' + tail + ')' : '（' + tail + '）'));
+    return line;
   }
 
   function initSearch(input, list, onPick) {
@@ -816,14 +915,15 @@
       if (!results.length) {
         list.appendChild(h('li', { class: 'sr-empty', role: 'option', 'aria-disabled': 'true', text: t('searchNone') }));
       }
-      results.forEach(function (id, i) {
-        var e = DPRK.entity(id);
+      results.forEach(function (r, i) {
+        var id = r.id, e = DPRK.entity(id);
         var erasIn = DPRK.erasSorted().filter(function (er) { return eraNode(er, id); });
         var li = h('li', { id: 'sr-' + i, role: 'option', class: 'sr-item' + (i === active ? ' active' : ''), 'aria-selected': i === active ? 'true' : 'false',
           onmousedown: function (ev) { ev.preventDefault(); },
           onclick: function () { pickIt(i); } },
           h('span', { class: 'swatch sw-' + e.category, 'aria-hidden': 'true' }),
-          h('span', { class: 'sr-names' }, h('span', { class: 'sr-zh', text: I.lang() === 'en' ? e.names.en : e.names.zh }), h('span', { class: 'sr-en', text: I.lang() === 'en' ? (e.names.ko || '') : e.names.en })),
+          h('span', { class: 'sr-names' }, h('span', { class: 'sr-zh', text: I.lang() === 'en' ? e.names.en : e.names.zh }), h('span', { class: 'sr-en', text: I.lang() === 'en' ? (e.names.ko || '') : e.names.en }),
+            r.reason ? reasonLine(r.reason) : null),
           h('span', { class: 'sr-eras' }, erasIn.length ? erasIn.map(function (er) {
             return h('span', { class: 'chip mini' + (er.id === cur.era ? ' active' : ''), text: pick(er.label) });
           }) : h('span', { class: 'muted small', text: t('searchNotInEra') })));
@@ -834,12 +934,12 @@
       if (active >= 0) input.setAttribute('aria-activedescendant', 'sr-' + active); else input.removeAttribute('aria-activedescendant');
     }
     function pickIt(i) {
-      var id = results[i];
-      if (!id) return;
+      var r = results[i];
+      if (!r) return;
       close();
       input.value = '';
       input.blur();
-      onPick(id);
+      onPick(r.id, r.reason);
     }
     input.addEventListener('compositionstart', function () { composing = true; });
     input.addEventListener('compositionend', function () { composing = false; active = -1; paint(); });
@@ -869,6 +969,7 @@
     legend: function (compact) { var l = legend(compact); decorateLegendSwatches(l); return l; },
     initSearch: initSearch,
     search: function (q) { return search(q); },
+    revealHit: revealHit,
     diff: diff,
     h: h
   };

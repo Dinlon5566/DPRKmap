@@ -240,6 +240,19 @@
     vp.classList.toggle('vp-anim', !!animate);
     vp.style.transform = 'translate(' + view.tx + 'px,' + view.ty + 'px) scale(' + view.k + ')';
     if (els.zoomLevel) els.zoomLevel.textContent = Math.round(view.k * 100) + '%';
+    paintPartial();
+  }
+  /** Flag (#chart.partial + hint text) whether part of the chart lies outside the visible area. */
+  var partialShown = null;
+  function paintPartial() {
+    if (!layout || !els.chart) return;
+    var r = visibleRect(), s = 4;
+    var x1 = view.tx, y1 = view.ty, x2 = view.tx + layout.width * view.k, y2 = view.ty + layout.height * view.k;
+    var partial = x1 < -s || y1 < -s || x2 > r.width + s || y2 > r.height + s;
+    if (partial === partialShown) return;
+    partialShown = partial;
+    els.chart.classList.toggle('partial', partial);
+    $('chartHint').textContent = t(partial ? 'chartHintMore' : 'chartHint');
   }
   /** Part of the chart the reader can actually see: on narrow screens an open bottom sheet covers its lower part.
    *  (offsetHeight is the sheet's layout height, unaffected by its slide transform, so this is the target state.) */
@@ -253,8 +266,21 @@
   }
   /** Narrow screens: never start below this zoom (node labels stay legible); the "Fit" button still shows everything. */
   var READ_K = 0.6;
-  /** Fit the chart into the visible area. whole=false (automatic views): on a narrow screen where the whole chart
-   *  would be unreadably small, start at READ_K with the top of the hierarchy centred instead. */
+  /** Wide screens: smallest on-screen size (px) of a node's main label line for an automatic first view. */
+  var MIN_LABEL_PX = 9.5;
+  var labelPx = 0;
+  /** CSS font size of the main node label (.node .zh, 15px today), read once from a drawn node. */
+  function nodeLabelPx() {
+    if (!labelPx) {
+      var tx = els.chart && els.chart.querySelector('.node text.zh, .node text.apt-label');
+      labelPx = (tx && parseFloat(getComputedStyle(tx).fontSize)) || 0;
+    }
+    return labelPx || 15;
+  }
+  /** Lowest zoom for an automatic view: READ_K on narrow screens, MIN_LABEL_PX of label text on wide ones. */
+  function readK() { return isNarrow() ? READ_K : MIN_LABEL_PX / nodeLabelPx(); }
+  /** Fit the chart into the visible area. whole=false (automatic views): where the whole chart would be
+   *  unreadably small, start at readK() with the top of the hierarchy in view instead ("Fit" / "0" pass whole=true). */
   function fit(animate, whole) {
     if (!layout) return;
     var r = visibleRect();
@@ -264,15 +290,17 @@
     k = Math.max(0.05, k);
     fitK = k;
     var root = null;
-    if (!whole && k < READ_K && isNarrow()) {
+    var rk = readK();
+    if (!whole && k < rk) {
       layout.nodes.forEach(function (n) {
         if (n.group == null && (!root || n.y < root.y || (n.y === root.y && Math.abs(n.x + n.w / 2 - layout.width / 2) < Math.abs(root.x + root.w / 2 - layout.width / 2)))) root = n;
       });
     }
     if (root) {
-      k = READ_K;
+      k = rk;
       view.k = k;
-      view.tx = r.width / 2 - (root.x + root.w / 2) * k;
+      // centre the top unit; if the chart is narrow enough at this zoom, centre the whole width instead
+      view.tx = layout.width * k <= r.width - 2 * pad ? (r.width - layout.width * k) / 2 : r.width / 2 - (root.x + root.w / 2) * k;
       view.ty = 60 - root.y * k;   // below the zoom buttons in the top-left corner
     } else {
       view.k = k;
@@ -411,22 +439,42 @@
     svg.addEventListener('pointerover', function (ev) {
       if (ev.pointerType === 'touch') return;
       var g = ev.target.closest && ev.target.closest('.node');
-      var id = g ? g.getAttribute('data-id') : null;
-      if (id !== state.hover && !dragging) { state.hover = id; paintHighlight(); }
+      if (!dragging) setHover(svg, g ? g.getAttribute('data-id') : null, HOVER_DWELL_MS);
     });
-    svg.addEventListener('pointerleave', function () { if (state.hover) { state.hover = null; paintHighlight(); } });
+    svg.addEventListener('pointerleave', function () { setHover(svg, null, 0); });
     svg.addEventListener('focusin', function (ev) {
       var g = ev.target.closest && ev.target.closest('.node');
-      if (g) { state.hover = g.getAttribute('data-id'); paintHighlight(); }
+      if (g) setHover(svg, g.getAttribute('data-id'), 0);
     });
-    svg.addEventListener('focusout', function () { if (state.hover) { state.hover = null; paintHighlight(); } });
+    svg.addEventListener('focusout', function () { setHover(svg, null, 0); });
+  }
+  /* Hover / focus highlight. Pointing at a unit for HOVER_DWELL_MS starts a slow fade of everything unrelated
+   * (class hl-in); leaving the unit cancels a pending start and restores quickly (class hl-out). Keyboard focus
+   * skips the wait. The class sets the opacity timing while that fade runs (css/app.css: 600 ms in, 50 ms out)
+   * and is then removed, so the fades used when switching era are untouched. */
+  var HOVER_DWELL_MS = 300, HL_IN_MS = 600, HL_OUT_MS = 50, hoverTimer = null, hlTimer = null;
+  function setHover(svg, id, dwell) {
+    if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
+    if (id === state.hover) return;
+    if (state.hover) { state.hover = null; paintHover(svg, 'hl-out', HL_OUT_MS); }   // left the highlighted unit
+    if (!id) return;
+    if (!dwell) { state.hover = id; paintHover(svg, 'hl-in', HL_IN_MS); return; }
+    hoverTimer = setTimeout(function () { hoverTimer = null; state.hover = id; paintHover(svg, 'hl-in', HL_IN_MS); }, dwell);
+  }
+  function paintHover(svg, cls, ms) {
+    svg.classList.remove('hl-in', 'hl-out');
+    svg.classList.add(cls);
+    paintHighlight();
+    if (hlTimer) clearTimeout(hlTimer);
+    hlTimer = setTimeout(function () { hlTimer = null; svg.classList.remove('hl-in', 'hl-out'); }, ms + 60);
   }
 
   /** The one selection handler: used by clicks, keyboard, search and selfTest. */
   function onNodeActivate(id, o) {
     setState({ sel: id || null }, o);
   }
-  function selectFromSearch(id) {
+  /** Search pick. reason (from DPRK.panel.search) set → the match was an operation or malware: show that item too. */
+  function selectFromSearch(id, reason) {
     var era = curEra();
     if (eraHas(era, id)) {
       var n = era.nodes.filter(function (x) { return x.id === id; })[0];
@@ -440,7 +488,7 @@
         setState({ era: target.id, sel: id, extras: tn.extra ? true : state.extras });
       } else setState({ sel: id });
     }
-    setTimeout(function () { revealNode(id); }, 30);
+    setTimeout(function () { revealNode(id); if (reason && state.sel === id) DPRK.panel.revealHit(reason); }, 30);
   }
   function selectInEra(id, eraId) {
     var era = DPRK.era(eraId);
@@ -531,7 +579,9 @@
     $('fitBtn').textContent = t('fit');
     var ab = $('aboutBtn');
     ab.textContent = t('about'); ab.setAttribute('aria-label', t('about'));
-    $('chartHint').textContent = t('chartHint');
+    partialShown = null;   // repaint the hint line in the new language
+    paintPartial();
+    if (!layout) $('chartHint').textContent = t('chartHint');
     $('legendTitle').textContent = t('legend');
     var lgBody = $('legendBody');
     while (lgBody.firstChild) lgBody.removeChild(lgBody.firstChild);
@@ -749,6 +799,36 @@
       if (first) {
         onNodeActivate(first.id, { noHash: true, animate: false });
         check(!state.home && state.sel === first.id && !els.panel.querySelector('#intro'), tag + 'selecting a unit did not leave home');
+      }
+    });
+    // search: an operation name and a malware name each lead to their unit(s) with a reason line;
+    // a unit's own name ranks first and needs no reason
+    var withInc = null, withMal = null;
+    Object.keys(DPRK.entities).forEach(function (id) {
+      var e = DPRK.entities[id];
+      if (!withInc && e.incidents && e.incidents.length) withInc = e;
+      if (!withMal && e.malware && e.malware.length) withMal = e;
+    });
+    ['zh', 'en'].forEach(function (lg) {
+      setState({ lang: lg, sel: null, home: false }, { noHash: true, animate: false });
+      var tag = 'search (' + lg + '): ';
+      function hasReason(q, id, kinds) {
+        var rs = DPRK.panel.search(q);
+        check(rs.some(function (r) { return r.reason && kinds.indexOf(r.reason.kind) >= 0 && r.reason.label && r.reason.text; }), tag + '"' + q + '" gave no result with a ' + kinds.join('/') + ' reason');
+        check(rs.some(function (r) { return r.id === id; }), tag + '"' + q + '" did not list ' + id);
+      }
+      if (withInc) hasReason(withInc.incidents[0].name[lg], withInc.id, ['op']);
+      if (withMal) hasReason(withMal.malware[0].name, withMal.id, ['malware', 'tool']);
+      var e0 = DPRK.entity(curEra().nodes[0].id), r0 = DPRK.panel.search(lg === 'en' ? e0.names.en : e0.names.zh)[0];
+      check(r0 && r0.id === e0.id && !r0.reason, tag + 'own name of ' + e0.id + ' not ranked first without a reason');
+      if (withMal) {
+        var inp = $('search');
+        inp.value = withMal.malware[0].name;
+        inp.dispatchEvent(new Event('input'));
+        check(!!$('searchResults').querySelector('.sr-item .sr-why mark'), tag + 'reason line with a marked match not drawn');
+        inp.value = '';
+        search.close();
+        $('searchResults').hidden = true;
       }
     });
     setState({ era: saved.era, sel: saved.sel, extras: saved.extras, lang: saved.lang, home: saved.home }, { noHash: true, animate: false });
