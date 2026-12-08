@@ -33,17 +33,17 @@
       short: { zh: 'Dongmyong', en: 'Dongmyong' },
       category: 'it',
       descriptions: {
-        zh: '據南韓政府說法，這是勞動黨軍需工業部旗下的 IT 公司，把北韓 IT 工作者派到寮國，並從事加密貨幣平台開發等高收益的外匯工作。\n\n2023-05-23 南韓與美國同日對北韓 IT 工作者網絡出手，南韓把這家公司和其派遣團團長列入獨自制裁。可見軍需工業部除了 313 總局，還有其他管道派人出國接案。',
+        zh: '據南韓政府說法，該公司為勞動黨軍需工業部旗下的 IT 公司，將北韓 IT 工作者派往寮國，並從事加密貨幣平台開發等高收益的外匯工作。\n\n2023-05-23 南韓與美國同日對北韓 IT 工作者網絡採取行動，南韓將該公司與其派遣團團長列入獨自制裁。由此可見，軍需工業部除了 313 總局，還有其他管道派人出國接案。',
         en: 'According to the South Korean government, it is an IT company under the Workers\' Party Munitions Industry Department. It sends North Korean IT workers to Laos and takes on lucrative foreign-currency work such as building cryptocurrency platforms.\n\nOn 23 May 2023, when Seoul and Washington acted against DPRK IT-worker networks on the same day, South Korea put the company and its delegation head on its own sanctions list. It shows that the Munitions Industry Department sends workers abroad through channels other than the 313 General Bureau.'
       },
       sanctions: [{ list: 'ROK', ref: 'ROK MOFA designation (2023-05-23)', date: '2023-05-23' }],
       legal: [
         { kind: 'sanction', title: 'ROK independent sanctions: Dongmyong Technology Trading Company and its delegation head', date: '2023-05-23', jurisdiction: 'ROK',
           sources: [ROK23, RFA23],
-          summary: P('南韓外交部列名時說明，這是軍需工業部旗下、派 IT 工作者到寮國的公司。', 'South Korea\'s foreign ministry lists it as a Munitions Industry Department company that sends IT workers to Laos.') }
+          summary: P('南韓外交部列名時指出，該公司隸屬軍需工業部，並派遣 IT 工作者前往寮國。', 'South Korea\'s foreign ministry lists it as a Munitions Industry Department company that sends IT workers to Laos.') }
       ],
       locations: [
-        loc('寮國', 'Laos', '南韓政府說公司的 IT 工作者派駐寮國。', 'South Korea says its IT workers are posted in Laos.', [ROK23, RFA23])
+        loc('寮國', 'Laos', '南韓政府指出，該公司的 IT 工作者派駐寮國。', 'South Korea says its IT workers are posted in Laos.', [ROK23, RFA23])
       ],
       people: [
         person('김효동 (Kim Hyo Dong)', '派遣團團長，2023 年遭南韓制裁', 'Delegation head, sanctioned by South Korea in 2023', 'sanctioned', [ROK23, RFA23])
@@ -58,20 +58,20 @@
       aliases: ['Kumsong School', 'Kumsong Middle Schools'],
       category: 'university',
       descriptions: {
-        zh: '平壤的菁英中學，專收資訊與網路方面的資優學生。美國 2022 年的 IT 工作者指引說，北韓從金星學院、金星第一中學等學校很早就挑出尖子，再送進金日成綜合大學、金策工業綜合大學等名校的理工科系。\n\n南韓政府 2023-05-23 將金星學院列入制裁，理由是許多北韓 IT 工作者與駭客都是該校校友。這是少數因「培訓」而非「行動」被制裁的機構，說明北韓的網路人才從青少年時期就開始培養。',
+        zh: '平壤的菁英中學，專收資訊與網路方面的資優學生。美國 2022 年的 IT 工作者指引指出，北韓自金星學院、金星第一中學等學校及早選拔優秀學生，再送入金日成綜合大學、金策工業綜合大學等名校的理工科系。\n\n南韓政府 2023-05-23 將金星學院列入制裁，理由是許多北韓 IT 工作者與駭客均為該校校友。該校是少數因「培訓」而非「行動」被制裁的機構，顯示北韓的網路人才自青少年時期即開始培養。',
         en: 'An elite secondary school in Pyongyang for students gifted in computing and cyber skills. The 2022 US guidance on DPRK IT workers says top pupils are picked young from schools such as Kumsong Academy and Kumsong Middle School No. 1. They then move on to elite science programmes at universities like Kim Il Sung University and Kim Chaek University of Technology.\n\nSouth Korea sanctioned it on 23 May 2023, saying many North Korean IT workers and hackers are its alumni. It is one of the few bodies sanctioned for training rather than operations, which shows that the DPRK starts building its cyber workforce in the teenage years.'
       },
       sanctions: [{ list: 'ROK', ref: 'ROK MOFA designation (2023-05-23)', date: '2023-05-23' }],
       legal: [
         { kind: 'sanction', title: 'ROK independent sanctions: Kumsong Academy', date: '2023-05-23', jurisdiction: 'ROK',
           sources: [ROK23, RFA23],
-          summary: P('南韓外交部說這是 IT 與網路資優教育機構，許多北韓 IT 工作者與駭客出身於此。', 'South Korea\'s foreign ministry calls it a gifted-education school for IT and cyber, attended by many North Korean IT workers and hackers.') }
+          summary: P('南韓外交部稱該校為 IT 與網路資優教育機構，許多北韓 IT 工作者與駭客出身於此。', 'South Korea\'s foreign ministry calls it a gifted-education school for IT and cyber, attended by many North Korean IT workers and hackers.') }
       ],
       intel: [
         { date: '2022-05-16', sources: [ADV22],
-          summary: P('美國國務院、財政部與聯邦調查局的指引：北韓從金星學院與金星第一中學等學校很早就招收優秀學生，送進頂尖大學的理工課程。', 'US State, Treasury and FBI guidance: the DPRK recruits top students at a young age from schools such as Kumsong Academy and Kumsong Middle School No. 1 into elite university science programmes.') },
+          summary: P('美國國務院、財政部與聯邦調查局的指引：北韓自金星學院與金星第一中學等學校及早招收優秀學生，送入頂尖大學的理工課程。', 'US State, Treasury and FBI guidance: the DPRK recruits top students at a young age from schools such as Kumsong Academy and Kumsong Middle School No. 1 into elite university science programmes.') },
         { date: '2026-09-07', sources: [SEKOIA],
-          summary: P('資安廠商 Sekoia 與 Kudelski 的報告說，平壤的金星中學系統收 11 到 17 歲的學生，之後升入大學再接受網路訓練。', 'A report by the security firms Sekoia and Kudelski says Pyongyang\'s Kumsong schools take pupils aged 11 to 17, who then move on to university for cyber training.') }
+          summary: P('資安廠商 Sekoia 與 Kudelski 的報告指出，平壤的金星中學系統招收 11 至 17 歲的學生，其後升入大學再接受網路訓練。', 'A report by the security firms Sekoia and Kudelski says Pyongyang\'s Kumsong schools take pupils aged 11 to 17, who then move on to university for cyber training.') }
       ],
       locations: [
         loc('平壤', 'Pyongyang', null, null, [SEKOIA])
@@ -85,16 +85,16 @@
       short: { zh: 'Myongan', en: 'Myongan' },
       category: 'it',
       descriptions: {
-        zh: '據南韓政府說法，這家公司隸屬勞動黨軍需工業部。2024-05-24 南韓制裁它的 5 名成員，說他們非法滯留俄羅斯海參崴，以 IT 接案賺外匯，資助北韓的核武與飛彈開發。\n\n公司本身沒有被列名。英文拼寫依韓文音譯，不是官方寫法。',
+        zh: '據南韓政府說法，該公司隸屬勞動黨軍需工業部。2024-05-24 南韓制裁其 5 名成員，指出他們非法滯留俄羅斯海參崴，以 IT 接案賺取外匯，資助北韓的核武與飛彈開發。\n\n公司本身並未被列名。英文拼寫依韓文音譯，並非官方寫法。',
         en: 'According to the South Korean government, it belongs to the Workers\' Party Munitions Industry Department. On 24 May 2024 South Korea sanctioned five of its members, saying they were living illegally in Vladivostok, Russia, and earning foreign currency through IT work to fund nuclear and missile development.\n\nThe company itself was not designated. The English spelling is a transliteration of the Korean name, not an official form.'
       },
       legal: [
         { kind: 'sanction', title: 'ROK independent sanctions on five Myongan Company IT workers in Vladivostok', date: '2024-05-24', jurisdiction: 'ROK',
           sources: ['other-rok-mofa-2024-05-24'],
-          summary: P('南韓外交部制裁 7 人，其中 5 人是軍需工業部旗下 Myongan 公司、在海參崴以 IT 賺外匯的人員。', 'South Korea\'s foreign ministry sanctioned seven people, five of them IT workers of the Munitions Industry Department\'s Myongan Company earning foreign currency in Vladivostok.') }
+          summary: P('南韓外交部制裁 7 人，其中 5 人為軍需工業部旗下 Myongan 公司在海參崴以 IT 賺取外匯的人員。', 'South Korea\'s foreign ministry sanctioned seven people, five of them IT workers of the Munitions Industry Department\'s Myongan Company earning foreign currency in Vladivostok.') }
       ],
       locations: [
-        loc('俄羅斯海參崴', 'Vladivostok, Russia', '南韓政府說其成員非法滯留當地從事 IT 工作。', 'South Korea says its members stay there illegally doing IT work.', ['other-rok-mofa-2024-05-24'])
+        loc('俄羅斯海參崴', 'Vladivostok, Russia', '南韓政府指出，其成員非法滯留當地從事 IT 工作。', 'South Korea says its members stay there illegally doing IT work.', ['other-rok-mofa-2024-05-24'])
       ],
       people: [
         person('김정길', 'Myongan 公司 IT 人員，2024 年遭南韓制裁', 'Myongan Company IT worker, sanctioned by South Korea in 2024', 'sanctioned', ['other-rok-mofa-2024-05-24']),
@@ -112,17 +112,17 @@
       short: { zh: 'Kumjong', en: 'Kumjong' },
       category: 'it',
       descriptions: {
-        zh: '南韓政府 2024-12-26 列入制裁的北韓 IT 公司。南韓說這家公司把大量北韓 IT 工作者派到海外，把賺到的錢當軍費上繳政權。其駐中國丹東的負責人也一併被制裁。\n\n同一次行動制裁了 14 名軍需工業部 313 總局的海外 IT 人員，但公告沒有寫明這家公司的上級，所以說它隸屬 313 總局只是推測。英文名稱譯自韓文，不是官方寫法。',
+        zh: '南韓政府 2024-12-26 列入制裁的北韓 IT 公司。南韓指出，該公司將大量北韓 IT 工作者派往海外，並將所得收入作為軍費上繳政權。其駐中國丹東的負責人也一併遭到制裁。\n\n同一次行動制裁了 14 名軍需工業部 313 總局的海外 IT 人員，但公告未指明該公司的上級機關，因此其隸屬 313 總局僅屬推測。英文名稱譯自韓文，並非官方寫法。',
         en: 'A North Korean IT company that South Korea sanctioned on 26 December 2024. Seoul says it sends large numbers of IT workers abroad and hands their earnings to the regime as military funds. Its chief in Dandong, China, was sanctioned too.\n\nThe same action targeted 14 overseas IT operatives of the Munitions Industry Department\'s 313 General Bureau, but the announcement does not name this company\'s parent, so its tie to the 313 General Bureau is only an inference. The English name is translated from the Korean, not an official form.'
       },
       sanctions: [{ list: 'ROK', ref: 'ROK MOFA designation (2024-12-26)', date: '2024-12-26' }],
       legal: [
         { kind: 'sanction', title: 'ROK independent sanctions: Korea Kumjong Economic Information Technology Exchange Company and 15 IT operatives', date: '2024-12-26', jurisdiction: 'ROK',
           sources: ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313'],
-          summary: P('南韓外交部制裁這家公司與 15 名海外 IT 人員，其中 14 人屬 313 總局，12-30 生效。', 'South Korea\'s foreign ministry sanctioned the company and 15 overseas IT operatives, 14 of them from the 313 General Bureau. The sanctions took effect on 30 December.') }
+          summary: P('南韓外交部制裁該公司與 15 名海外 IT 人員，其中 14 人隸屬 313 總局，制裁自 12-30 生效。', 'South Korea\'s foreign ministry sanctioned the company and 15 overseas IT operatives, 14 of them from the 313 General Bureau. The sanctions took effect on 30 December.') }
       ],
       locations: [
-        loc('中國丹東', 'Dandong, China', '南韓說公司的駐丹東負責人也被制裁。', 'South Korea says its Dandong chief was also sanctioned.', ['other-rfa-2024-12-26-313', 'other-rok-mofa-2024-12-26-it'])
+        loc('中國丹東', 'Dandong, China', '南韓指出，該公司的駐丹東負責人也遭到制裁。', 'South Korea says its Dandong chief was also sanctioned.', ['other-rfa-2024-12-26-313', 'other-rok-mofa-2024-12-26-it'])
       ],
       people: [
         person('신정호', '駐丹東負責人，2024 年遭南韓制裁', 'Chief in Dandong, sanctioned by South Korea in 2024', 'sanctioned', ['other-rfa-2024-12-26-313', 'other-rok-mofa-2024-12-26-it'])
@@ -137,7 +137,7 @@
       aliases: ['General Political Bureau', 'Ministry of People\'s Armed Forces General Political Bureau'],
       category: 'organ',
       descriptions: {
-        zh: '朝鮮人民軍裡負責政治工作的高層機關。美國財政部 2025-08-27 的制裁公告說，Korea Sinjin 貿易公司隸屬「人民武力省總政治局」，財政部並稱該局已受美國制裁。Korea Sinjin 依政府官員的指示，管理 Chinyong 派到海外的 IT 工作者，並分享其收入。\n\n這是公開文件中少見的、把軍隊政治機關和 IT 工作者收入直接連起來的說法。',
+        zh: '朝鮮人民軍內負責政治工作的高層機關。美國財政部 2025-08-27 的制裁公告指出，Korea Sinjin 貿易公司隸屬「人民武力省總政治局」，財政部並稱該局已受美國制裁。Korea Sinjin 依政府官員的指示，管理 Chinyong 派往海外的 IT 工作者，並分享其收入。\n\n此為公開文件中少見、將軍隊政治機關與 IT 工作者收入直接連結的說法。',
         en: 'The senior body in charge of political work inside the Korean People\'s Army. The US Treasury\'s designation of 27 August 2025 says Korea Sinjin Trading Corporation is subordinate to the "Ministry of People\'s Armed Forces General Political Bureau", which Treasury describes as US-sanctioned. Sinjin takes direction from officials on the IT workers Chinyong sends abroad and shares in their earnings.\n\nIt is a rare public statement tying the army\'s political apparatus directly to IT-worker revenue.'
       },
       people: [
@@ -157,7 +157,7 @@
     legal: [
       { kind: 'sanction', title: 'ROK independent sanctions: Technical Reconnaissance Bureau (first ROK cyber designations)', date: '2023-02-10', jurisdiction: 'ROK',
         sources: [ROK2302],
-        summary: P('南韓第一次因網路活動制裁北韓：4 人、7 個機構，包括技術偵察局、110 研究所、朝鮮博覽會合資公司、Lazarus、Bluenoroff、Andariel 與指揮自動化大學（美林大學）。', 'South Korea\'s first cyber-related designations of North Koreans: four people and seven bodies, including the Technical Reconnaissance Bureau, the 110 Research Center, Chosun Expo, Lazarus, Bluenoroff, Andariel and the Command Automation University (Mirim).') }
+        summary: P('南韓首次因網路活動制裁北韓：4 人、7 個機構，包括技術偵察局、110 研究所、朝鮮博覽會合資公司、Lazarus、Bluenoroff、Andariel 與指揮自動化大學（美林大學）。', 'South Korea\'s first cyber-related designations of North Koreans: four people and seven bodies, including the Technical Reconnaissance Bureau, the 110 Research Center, Chosun Expo, Lazarus, Bluenoroff, Andariel and the Command Automation University (Mirim).') }
     ]
   });
 
@@ -179,7 +179,7 @@
       { kind: 'sanction', title: 'ROK independent sanctions: Chosun Expo Joint Venture', date: '2023-02-10', jurisdiction: 'ROK', sources: [ROK2302] }
     ],
     locations: [
-      loc('中國', 'China', '美國財政部說 Park Jin Hyok 等人從北韓、中國等地進行攻擊。', 'US Treasury says Park Jin Hyok and his co-conspirators operated from North Korea, China and elsewhere.', ['ofac-2018-09-06-park'])
+      loc('中國', 'China', '美國財政部指出，Park Jin Hyok 等人自北韓、中國等地發動攻擊。', 'US Treasury says Park Jin Hyok and his co-conspirators operated from North Korea, China and elsewhere.', ['ofac-2018-09-06-park'])
     ],
     people: [
       person('Park Jin Hyok (박진혁)', '替朝鮮博覽會合資公司工作的程式設計師。美國 2018 年制裁並起訴，2021 年追加起訴，南韓 2023 年制裁', 'Programmer who worked for Chosun Expo. Sanctioned and charged by the US in 2018, charged again in 2021 and sanctioned by South Korea in 2023', 'both', ['ofac-2018-09-06-park', 'doj-2018-park', 'doj-2021-02-17', ROK2302])
@@ -191,7 +191,7 @@
     legal: [
       { kind: 'sanction', title: 'ROK independent sanctions: Lazarus Group, Bluenoroff and Andariel', date: '2023-02-10', jurisdiction: 'ROK', sources: [ROK2302] },
       { kind: 'sanction', title: 'OFAC designation of OTC traders Wu Huihui and Cheng Hung Man for supporting the Lazarus Group', date: '2023-04-24', jurisdiction: 'US', sources: ['ofac-2023-04-24-jy1435'],
-        summary: P('美國財政部指稱，中國的場外交易商 Wu Huihui 替北韓網路行為者把竊得的加密貨幣換成法幣，香港的 Cheng Hung Man 則用掩護公司協助他們進入美國金融體系。', 'US Treasury alleges that China-based over-the-counter trader Wu Huihui converted stolen cryptocurrency into cash for DPRK cyber actors, and that Hong Kong-based Cheng Hung Man used front companies to help them reach the US financial system.') }
+        summary: P('美國財政部指稱，中國的場外交易商 Wu Huihui 為北韓網路行為者將竊得的加密貨幣兌換為法幣，香港的 Cheng Hung Man 則利用掩護公司協助其進入美國金融體系。', 'US Treasury alleges that China-based over-the-counter trader Wu Huihui converted stolen cryptocurrency into cash for DPRK cyber actors, and that Hong Kong-based Cheng Hung Man used front companies to help them reach the US financial system.') }
     ],
     people: [
       person('Park Jin Hyok (박진혁)', '美國起訴書指稱的偵察總局網路單位成員，美國 2018 年、南韓 2023 年制裁', 'Alleged member of RGB cyber units in US indictments, sanctioned by the US in 2018 and South Korea in 2023', 'both', ['doj-2021-02-17', 'ofac-2018-09-06-park', ROK2302]),
@@ -216,7 +216,7 @@
     ],
     people: [
       person('Rim Jong Hyok', '美國 2024 年起訴書指稱的 Andariel 成員（Maui 勒索軟體案）', 'Alleged Andariel member charged by the US in 2024 (Maui ransomware case)', 'indicted', ['doj-2024-rim']),
-      person('Song Kum Hyok', '美國財政部指稱與 Andariel 有關，2022–2023 年用美國人的身分替海外北韓 IT 工作者建立假身分。2025 年遭美國制裁', 'US Treasury says he is linked to Andariel and in 2022–23 used US persons\' identities to build aliases for overseas DPRK IT workers. Sanctioned in 2025', 'sanctioned', ['ofac-2025-07-08'])
+      person('Song Kum Hyok', '美國財政部指稱與 Andariel 有關，2022–2023 年利用美國人的身分為海外北韓 IT 工作者建立假身分。2025 年遭美國制裁', 'US Treasury says he is linked to Andariel and in 2022–23 used US persons\' identities to build aliases for overseas DPRK IT workers. Sanctioned in 2025', 'sanctioned', ['ofac-2025-07-08'])
     ]
   });
 
@@ -225,7 +225,7 @@
     legal: [
       { kind: 'sanction', title: 'ROK independent sanctions: Kimsuky (world\'s first designation of the group)', date: '2023-06-02', jurisdiction: 'ROK',
         sources: ['other-rok-mofa-2023-06-02-kimsuky'],
-        summary: P('南韓外交部稱 Kimsuky 是偵察總局下的單位，十多年來竊取外交、安全與國防情報及武器、衛星技術。南韓是全球第一個制裁 Kimsuky 的國家，並把其加密貨幣錢包列入識別資料。', 'South Korea\'s foreign ministry calls Kimsuky an RGB unit that has stolen diplomatic, security and defence information and weapons and satellite technology for more than a decade. South Korea was the first country to sanction it and listed its cryptocurrency wallets as identifiers.') }
+        summary: P('南韓外交部稱 Kimsuky 為偵察總局轄下單位，十多年來竊取外交、安全與國防情報及武器、衛星技術。南韓為全球首個制裁 Kimsuky 的國家，並將其加密貨幣錢包列入識別資料。', 'South Korea\'s foreign ministry calls Kimsuky an RGB unit that has stolen diplomatic, security and defence information and weapons and satellite technology for more than a decade. South Korea was the first country to sanction it and listed its cryptocurrency wallets as identifiers.') }
     ]
   });
 
@@ -233,7 +233,7 @@
     sources: [ROK2302],
     legal: [
       { kind: 'sanction', title: 'ROK independent sanctions: Command Automation University (Mirim College)', date: '2023-02-10', jurisdiction: 'ROK', sources: [ROK2302],
-        summary: P('南韓說這所學校涉及培養與派出網路專業人員。', 'South Korea says it is involved in training and sending out cyber specialists.') }
+        summary: P('南韓指出，該校涉及培養與派遣網路專業人員。', 'South Korea says it is involved in training and sending out cyber specialists.') }
     ],
     intel: [
       { date: '2026-09-07', sources: [SEKOIA],
@@ -245,9 +245,9 @@
     sources: [ADV22, SEKOIA],
     intel: [
       { date: '2022-05-16', sources: [ADV22],
-        summary: P('美國 2022 年的 IT 工作者指引說，金日成綜合大學、金策工業綜合大學與平壤科學技術大學是北韓 IT 教育的重點學校，光這幾校就有約 3 萬名學生讀資訊通訊相關科系。', 'The 2022 US guidance on IT workers names Kim Il Sung University, Kim Chaek University of Technology and Pyongyang University of Science and Technology as the DPRK\'s leading IT schools, with about 30,000 students in ICT subjects at these universities alone.') },
+        summary: P('美國 2022 年的 IT 工作者指引指出，金日成綜合大學、金策工業綜合大學與平壤科學技術大學是北韓 IT 教育的重點學校，僅這幾所學校即有約 3 萬名學生就讀資訊通訊相關科系。', 'The 2022 US guidance on IT workers names Kim Il Sung University, Kim Chaek University of Technology and Pyongyang University of Science and Technology as the DPRK\'s leading IT schools, with about 30,000 students in ICT subjects at these universities alone.') },
       { date: '2026-09-07', sources: [SEKOIA],
-        summary: P('Sekoia 與 Kudelski 的報告說，金日成綜合大學與金策工大的頂尖學生會被分派到偵察總局，或軍需工業部、國防省的 IT 單位。', 'A Sekoia and Kudelski report says top students at Kim Il Sung University and Kim Chaek are commissioned into the RGB or placed in IT units under the Munitions Industry Department or the defence ministry.') }
+        summary: P('Sekoia 與 Kudelski 的報告指出，金日成綜合大學與金策工大的頂尖學生會被分派至偵察總局，或軍需工業部、國防省的 IT 單位。', 'A Sekoia and Kudelski report says top students at Kim Il Sung University and Kim Chaek are commissioned into the RGB or placed in IT units under the Munitions Industry Department or the defence ministry.') }
     ]
   });
 
@@ -255,9 +255,9 @@
     sources: [ADV22, SEKOIA],
     intel: [
       { date: '2022-05-16', sources: [ADV22],
-        summary: P('美國 2022 年的 IT 工作者指引把金策工業綜合大學列為北韓 IT 教育的重點學校之一。', 'The 2022 US guidance on IT workers lists Kim Chaek University of Technology among the DPRK\'s leading IT schools.') },
+        summary: P('美國 2022 年的 IT 工作者指引將金策工業綜合大學列為北韓 IT 教育的重點學校之一。', 'The 2022 US guidance on IT workers lists Kim Chaek University of Technology among the DPRK\'s leading IT schools.') },
       { date: '2026-09-07', sources: [SEKOIA],
-        summary: P('Sekoia 與 Kudelski 的報告說，金策工大與金日成綜合大學的頂尖學生會被分派到偵察總局，或軍需工業部、國防省的 IT 單位。', 'A Sekoia and Kudelski report says top students at Kim Chaek and Kim Il Sung University are commissioned into the RGB or placed in IT units under the Munitions Industry Department or the defence ministry.') }
+        summary: P('Sekoia 與 Kudelski 的報告指出，金策工大與金日成綜合大學的頂尖學生會被分派至偵察總局，或軍需工業部、國防省的 IT 單位。', 'A Sekoia and Kudelski report says top students at Kim Chaek and Kim Il Sung University are commissioned into the RGB or placed in IT units under the Munitions Industry Department or the defence ministry.') }
     ]
   });
 
@@ -265,16 +265,16 @@
 
   DPRK.addPatch('bureau-53', {
     locations: [
-      loc('寮國', 'Laos', '旗下 Chonsurim 與 Osong 船運的 IT 工作者團在寮國。', 'IT delegations of its fronts Chonsurim and Osong Shipping work in Laos.', ['ofac-2025-01-16']),
+      loc('寮國', 'Laos', '旗下 Chonsurim 與 Osong 船運的 IT 工作者團派駐寮國。', 'IT delegations of its fronts Chonsurim and Osong Shipping work in Laos.', ['ofac-2025-01-16']),
       loc('中國瀋陽', 'Shenyang, China', 'Osong 船運的首席代表駐瀋陽。', 'Osong Shipping\'s chief representative is based in Shenyang.', ['ofac-2025-01-16']),
       loc('坦尚尼亞', 'Tanzania', 'Junggongchon 的 IT 團隊派駐當地。', 'Junggongchon\'s IT team is based there.', [M('p. 22'), SEKOIA]),
-      loc('俄羅斯海參崴', 'Vladivostok, Russia', '可能的掩護公司 KKTC 把 IT 工作者派到當地的俄羅斯公司。', 'Its probable front KKTC placed IT workers with a Russian firm there.', [M('p. 64')])
+      loc('俄羅斯海參崴', 'Vladivostok, Russia', '其可能的掩護公司 KKTC 將 IT 工作者派至當地的俄羅斯公司。', 'Its probable front KKTC placed IT workers with a Russian firm there.', [M('p. 64')])
     ]
   });
 
   DPRK.addPatch('chonsurim', {
     locations: [
-      loc('寮國永珍', 'Vientiane, Laos', '美國財政部說其 IT 工作者團在寮國，2025 年的多邊制裁監督報告則寫明在永珍。', 'US Treasury places its IT delegation in Laos, and the 2025 multilateral sanctions-monitoring report specifies Vientiane.', ['ofac-2025-01-16', M('p. 22')])
+      loc('寮國永珍', 'Vientiane, Laos', '美國財政部指出其 IT 工作者團位於寮國，2025 年的多邊制裁監督報告則指明位於永珍。', 'US Treasury places its IT delegation in Laos, and the 2025 multilateral sanctions-monitoring report specifies Vientiane.', ['ofac-2025-01-16', M('p. 22')])
     ],
     people: [
       person('Jong In Chol', 'Chonsurim 駐寮國 IT 工作者團團長，2025 年遭美國制裁', 'President of Chonsurim\'s IT-worker delegation in Laos, sanctioned by the US in 2025', 'sanctioned', ['ofac-2025-01-16'])
@@ -283,7 +283,7 @@
 
   DPRK.addPatch('osong-shipping', {
     locations: [
-      loc('寮國', 'Laos', '美國財政部說 Osong 至少自 2022 年起在寮國經營 IT 工作者團。', 'US Treasury says it has run IT-worker delegations in Laos since at least 2022.', ['ofac-2025-01-16']),
+      loc('寮國', 'Laos', '美國財政部指出，Osong 至少自 2022 年起在寮國經營 IT 工作者團。', 'US Treasury says it has run IT-worker delegations in Laos since at least 2022.', ['ofac-2025-01-16']),
       loc('中國瀋陽', 'Shenyang, China', '首席代表駐地。', 'Base of its chief representative.', ['ofac-2025-01-16'])
     ],
     people: [
@@ -300,7 +300,7 @@
 
   DPRK.addPatch('liaoning-cti', {
     locations: [
-      loc('中國', 'China', '美國財政部說這家公司把電腦、顯示卡與網路設備運給 53 局。', 'US Treasury says it shipped computers, graphics cards and network equipment to Bureau 53.', ['ofac-2025-01-16'])
+      loc('中國', 'China', '美國財政部指出，該公司將電腦、顯示卡與網路設備運交 53 局。', 'US Treasury says it shipped computers, graphics cards and network equipment to Bureau 53.', ['ofac-2025-01-16'])
     ]
   });
 
@@ -310,18 +310,18 @@
       { kind: 'sanction', title: 'ROK independent sanctions: Chinyong and four of its representatives', date: '2023-05-23', jurisdiction: 'ROK', sources: [ROK23, RFA23] }
     ],
     locations: [
-      loc('俄羅斯海參崴', 'Vladivostok, Russia', '美國財政部說 Chinyong 在海參崴設有辦公室。', 'US Treasury says it has an office in Vladivostok.', ['ofac-2023-05-23', M('p. 22')]),
+      loc('俄羅斯海參崴', 'Vladivostok, Russia', '美國財政部指出，Chinyong 在海參崴設有辦公室。', 'US Treasury says it has an office in Vladivostok.', ['ofac-2023-05-23', M('p. 22')]),
       loc('寮國', 'Laos', '派遣團所在地之一。', 'One of the places where its delegations work.', ['ofac-2023-05-23', ROK23]),
       loc('中國瀋陽', 'Shenyang, China', '掩護公司 Shenyang Geumpungri 所在地。', 'Home of its front company Shenyang Geumpungri.', ['ofac-2025-08-27', M('p. 22')]),
-      loc('阿拉伯聯合大公國', 'United Arab Emirates', '美國財政部說旗下 Pioneer Bencont Star 設在阿聯。', 'US Treasury says its subsidiary Pioneer Bencont Star is UAE-based.', ['ofac-2024-03-27'])
+      loc('阿拉伯聯合大公國', 'United Arab Emirates', '美國財政部指出，其旗下 Pioneer Bencont Star 設於阿聯。', 'US Treasury says its subsidiary Pioneer Bencont Star is UAE-based.', ['ofac-2024-03-27'])
     ],
     people: [
       person('Kim Sang Man (김상만)', 'Chinyong 總負責人（南韓）／駐海參崴代表（美國）。美國財政部指稱他收受中俄 IT 團隊逾 200 萬美元加密貨幣，美韓於 2023 年制裁', 'Chinyong chief representative (ROK) / Vladivostok representative (US). US Treasury alleges he received over US$2 million in crypto from IT teams in China and Russia. Sanctioned by the US and South Korea in 2023', 'sanctioned', ['ofac-2023-05-23', ROK23]),
       person('김기혁 (Kim Ki Hyok)', 'Chinyong 駐俄羅斯代表，2023 年遭南韓制裁', 'Chinyong representative in Russia, sanctioned by South Korea in 2023', 'sanctioned', [ROK23]),
       person('김성일 (Kim Song Il)', 'Chinyong 駐中國代表，2023 年遭南韓制裁', 'Chinyong representative in China, sanctioned by South Korea in 2023', 'sanctioned', [ROK23]),
       person('전연근 (Jon Yon Gun)', 'Chinyong 駐寮國代表，2023 年遭南韓制裁', 'Chinyong representative in Laos, sanctioned by South Korea in 2023', 'sanctioned', [ROK23]),
-      person('Kim Hyo Dong', '美國財政部說他帶領 Chinyong 旗下另一個在俄 IT 工作者團，2026 年遭制裁', 'US Treasury says he leads a separate Chinyong-subordinate IT delegation in Russia. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28']),
-      person('Vitaliy Sergeyevich Andreyev', '俄羅斯人。美國財政部指稱他與北韓駐俄經貿官員 Kim Ung Sun 把加密貨幣換成美元現金，替 Chinyong 轉移近 60 萬美元，2025 年遭制裁', 'Russian national. US Treasury alleges he worked with DPRK trade official Kim Ung Sun to turn crypto into US-dollar cash, moving nearly US$600,000 for Chinyong. Sanctioned in 2025', 'sanctioned', ['ofac-2025-08-27']),
+      person('Kim Hyo Dong', '美國財政部指出，他率領 Chinyong 旗下另一個駐俄 IT 工作者團，2026 年遭制裁', 'US Treasury says he leads a separate Chinyong-subordinate IT delegation in Russia. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28']),
+      person('Vitaliy Sergeyevich Andreyev', '俄羅斯人。美國財政部指稱他與北韓駐俄經貿官員 Kim Ung Sun 將加密貨幣兌換為美元現金，為 Chinyong 轉移近 60 萬美元，2025 年遭制裁', 'Russian national. US Treasury alleges he worked with DPRK trade official Kim Ung Sun to turn crypto into US-dollar cash, moving nearly US$600,000 for Chinyong. Sanctioned in 2025', 'sanctioned', ['ofac-2025-08-27']),
       person('Kim Ung Sun', '北韓駐俄羅斯經貿領事官員，美國 2025 年以協助上述款項為由制裁', 'DPRK economic and trade consular official in Russia, sanctioned by the US in 2025 for facilitating those transfers', 'sanctioned', ['ofac-2025-08-27'])
     ]
   });
@@ -335,8 +335,8 @@
       loc('俄羅斯海參崴', 'Vladivostok, Russia', null, null, ['ofac-2024-03-27', M('p. 22')])
     ],
     people: [
-      person('Kim Ki Hyok', '美國財政部說他帶領 Alis 在俄羅斯的 IT 工作者團，2024 年起替團隊轉移近 50 萬美元加密貨幣，2026 年遭制裁', 'US Treasury says he leads Alis\'s IT-worker delegation in Russia and has moved nearly US$500,000 in crypto for it since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28']),
-      person('Ilya Aleksandrovich Boykov', '俄羅斯人。美國財政部指稱他 2024 年起替 Alis 經手約 350 萬美元的加密貨幣交易，2026 年遭制裁', 'Russian national. US Treasury alleges he has handled about US$3.5 million in crypto transactions for Alis since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28'])
+      person('Kim Ki Hyok', '美國財政部指出，他率領 Alis 在俄羅斯的 IT 工作者團，2024 年起為團隊轉移近 50 萬美元加密貨幣，2026 年遭制裁', 'US Treasury says he leads Alis\'s IT-worker delegation in Russia and has moved nearly US$500,000 in crypto for it since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28']),
+      person('Ilya Aleksandrovich Boykov', '俄羅斯人。美國財政部指稱他 2024 年起為 Alis 經手約 350 萬美元的加密貨幣交易，2026 年遭制裁', 'Russian national. US Treasury alleges he has handled about US$3.5 million in crypto transactions for Alis since 2024. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28'])
     ]
   });
 
@@ -346,29 +346,29 @@
       { kind: 'sanction', title: 'ROK independent sanctions: Pioneer Bencont Star Real Estate', date: '2024-03-28', jurisdiction: 'ROK', sources: ['other-rok-mofa-2024-03-28-it'] }
     ],
     locations: [
-      loc('阿拉伯聯合大公國', 'United Arab Emirates', '美國與南韓的制裁公告都寫公司設在阿聯。', 'Both the US and South Korean designations place it in the UAE.', ['ofac-2024-03-27', 'other-rok-mofa-2024-03-28-it']),
-      loc('寮國永珍', 'Vientiane, Laos', '2025 年的多邊制裁監督報告說這個團隊原本在杜拜，後來在永珍。', 'The 2025 multilateral sanctions-monitoring report says the team first worked from Dubai and later from Vientiane.', [M('p. 22')])
+      loc('阿拉伯聯合大公國', 'United Arab Emirates', '美國與南韓的制裁公告均載明該公司設於阿聯。', 'Both the US and South Korean designations place it in the UAE.', ['ofac-2024-03-27', 'other-rok-mofa-2024-03-28-it']),
+      loc('寮國永珍', 'Vientiane, Laos', '2025 年的多邊制裁監督報告指出，該團隊起初駐於杜拜，其後駐於永珍。', 'The 2025 multilateral sanctions-monitoring report says the team first worked from Dubai and later from Vientiane.', [M('p. 22')])
     ],
     people: [
-      person('Jon Yon Gun', '美國財政部說他是 Pioneer Bencont Star 團隊負責人，協調付款給 Chinyong。美國 2024 年、南韓 2023 年制裁', 'US Treasury says he is Pioneer Bencont Star\'s team lead and coordinated payments to Chinyong. Sanctioned by the US in 2024 and South Korea in 2023', 'sanctioned', ['ofac-2024-03-27', ROK23])
+      person('Jon Yon Gun', '美國財政部指出，他是 Pioneer Bencont Star 團隊負責人，負責協調支付給 Chinyong 的款項。美國 2024 年、南韓 2023 年制裁', 'US Treasury says he is Pioneer Bencont Star\'s team lead and coordinated payments to Chinyong. Sanctioned by the US in 2024 and South Korea in 2023', 'sanctioned', ['ofac-2024-03-27', ROK23])
     ]
   });
 
   DPRK.addPatch('shenyang-geumpungri', {
     locations: [
-      loc('中國瀋陽', 'Shenyang, China', '美國財政部稱這是 Chinyong 在中國的掩護公司，2021 年起替 Chinyong 與 Korea Sinjin 賺逾 100 萬美元。', 'US Treasury calls it Chinyong\'s Chinese front, earning over US$1 million for Chinyong and Korea Sinjin since 2021.', ['ofac-2025-08-27', M('p. 22')])
+      loc('中國瀋陽', 'Shenyang, China', '美國財政部稱該公司為 Chinyong 在中國的掩護公司，2021 年起為 Chinyong 與 Korea Sinjin 賺取逾 100 萬美元。', 'US Treasury calls it Chinyong\'s Chinese front, earning over US$1 million for Chinyong and Korea Sinjin since 2021.', ['ofac-2025-08-27', M('p. 22')])
     ]
   });
 
   DPRK.addPatch('umnal', {
     locations: [
-      loc('俄羅斯海參崴', 'Vladivostok, Russia', '2023 年底從寮國移來。', 'Moved there from Laos in late 2023.', [M('p. 64')])
+      loc('俄羅斯海參崴', 'Vladivostok, Russia', '2023 年底自寮國遷至當地。', 'Moved there from Laos in late 2023.', [M('p. 64')])
     ]
   });
 
   DPRK.addPatch('kktc', {
     locations: [
-      loc('俄羅斯海參崴', 'Vladivostok, Russia', '2025 年初起把 IT 工作者派到當地的俄羅斯公司。', 'From early 2025 it placed IT workers with a Russian firm there.', [M('p. 64')])
+      loc('俄羅斯海參崴', 'Vladivostok, Russia', '2025 年初起將 IT 工作者派至當地的俄羅斯公司。', 'From early 2025 it placed IT workers with a Russian firm there.', [M('p. 64')])
     ]
   });
 
@@ -393,8 +393,8 @@
       loc('俄羅斯海參崴', 'Vladivostok, Russia', '聯合國專家小組 2024 年報告依俄國公司登記資料列出其海參崴代表處，但無法確認是否仍在營運。', 'The Panel of Experts\' 2024 report lists a Vladivostok representative office from Russian company records but could not confirm it was still operating.', [{ id: 'poe-2024-215', loc: 'annex 87' }])
     ],
     people: [
-      person('Nguyen Quang Viet', '越南換匯商。美國財政部指稱他 2023 年中至 2025 年中替北韓人把約 250 萬美元換成加密貨幣，包括 Amnokgang IT 工作者的收入，2026 年遭制裁', 'Vietnamese money changer. US Treasury alleges he converted about US$2.5 million into crypto for North Koreans from mid-2023 to mid-2025, including Amnokgang IT workers\' earnings. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12']),
-      person('Vitold Viktorovich Obertas', '俄羅斯人。美國財政部指稱他 2025 年起替北韓官員兌換約 200 萬美元加密貨幣與至少 125 萬美元其他貨幣，包括替 Amnokgang 處理交易，2026 年遭制裁', 'Russian national. US Treasury alleges that since 2025 he has converted about US$2 million in crypto and at least US$1.25 million in other currencies for DPRK officials, including for Amnokgang. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28'])
+      person('Nguyen Quang Viet', '越南換匯商。美國財政部指稱他 2023 年中至 2025 年中為北韓人將約 250 萬美元兌換為加密貨幣，包括 Amnokgang IT 工作者的收入，2026 年遭制裁', 'Vietnamese money changer. US Treasury alleges he converted about US$2.5 million into crypto for North Koreans from mid-2023 to mid-2025, including Amnokgang IT workers\' earnings. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12']),
+      person('Vitold Viktorovich Obertas', '俄羅斯人。美國財政部指稱他 2025 年起為北韓官員兌換約 200 萬美元加密貨幣與至少 125 萬美元其他貨幣，包括為 Amnokgang 處理交易，2026 年遭制裁', 'Russian national. US Treasury alleges that since 2025 he has converted about US$2 million in crypto and at least US$1.25 million in other currencies for DPRK officials, including for Amnokgang. Sanctioned in 2026', 'sanctioned', ['ofac-2026-10-28'])
     ]
   });
 
@@ -405,7 +405,7 @@
     legal: [
       { kind: 'sanction', title: 'ROK independent sanctions on 14 overseas IT operatives of the 313 General Bureau', date: '2024-12-26', jurisdiction: 'ROK',
         sources: ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313'],
-        summary: P('南韓外交部說這 14 人屬「勞動黨軍需工業部下屬的 313 總局」，派駐海外以 IT 賺外匯。', 'South Korea\'s foreign ministry says the 14 belong to "the 313 General Bureau under the Party\'s Munitions Industry Department" and earn foreign currency through IT work abroad.') }
+        summary: P('南韓外交部指出，這 14 人隸屬「勞動黨軍需工業部下屬的 313 總局」，派駐海外以 IT 賺取外匯。', 'South Korea\'s foreign ministry says the 14 belong to "the 313 General Bureau under the Party\'s Munitions Industry Department" and earn foreign currency through IT work abroad.') }
     ],
     locations: [
       loc('中國瀋陽', 'Shenyang, China', '南韓 2024 年制裁名單上的 IT 代表團駐地之一。', 'One of the IT-delegation bases on South Korea\'s 2024 sanctions list.', ['other-rfa-2024-12-26-313']),
@@ -416,7 +416,7 @@
       loc('赤道幾內亞', 'Equatorial Guinea', '南韓 2024 年制裁名單上的 IT 代表團駐地之一。', 'One of the IT-delegation bases on South Korea\'s 2024 sanctions list.', ['other-rfa-2024-12-26-313'])
     ],
     people: [
-      person('김철민 (Kim Chol Min)', '313 總局駐丹東 IT 代表團團長。南韓說他冒充美國、加拿大公司員工，把大筆外匯匯回平壤，2024 年遭制裁', 'Head of the 313 General Bureau\'s Dandong IT delegation. South Korea says he posed as an employee of US and Canadian firms and sent large sums to Pyongyang. Sanctioned in 2024', 'sanctioned', ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313']),
+      person('김철민 (Kim Chol Min)', '313 總局駐丹東 IT 代表團團長。南韓指出，他冒充美國、加拿大公司員工，將大筆外匯匯回平壤，2024 年遭制裁', 'Head of the 313 General Bureau\'s Dandong IT delegation. South Korea says he posed as an employee of US and Canadian firms and sent large sums to Pyongyang. Sanctioned in 2024', 'sanctioned', ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313']),
       person('김류성 (Kim Ryu Song)', '313 總局駐延吉 IT 代表團團長（南韓），美國起訴書則稱他是延邊銀星「總裁」。美國 2024 年起訴、南韓 2024 年制裁', 'Head of the 313 General Bureau\'s Yanji IT delegation (ROK), while the US indictment calls him "President" of Yanbian Silverstar. Charged by the US and sanctioned by South Korea in 2024', 'both', ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313', 'doj-2024-12-11-silverstar'])
     ]
   });
@@ -457,14 +457,14 @@
 
   DPRK.addPatch('korea-sobaeksu', {
     locations: [
-      loc('越南', 'Vietnam', '美國財政部說 Sobaeksu 把 IT 工作者團派到越南等地，其代表 Kim Se Un 以越南公司僱用北韓 IT 工作者。', 'US Treasury says it sent IT-worker teams abroad, including to Vietnam, where its representative Kim Se Un used a Vietnam-based company to hire North Korean IT workers.', ['ofac-2025-07-24'])
+      loc('越南', 'Vietnam', '美國財政部指出，Sobaeksu 將 IT 工作者團派往越南等地，其代表 Kim Se Un 利用越南公司僱用北韓 IT 工作者。', 'US Treasury says it sent IT-worker teams abroad, including to Vietnam, where its representative Kim Se Un used a Vietnam-based company to hire North Korean IT workers.', ['ofac-2025-07-24'])
     ],
     people: [
       person('Kim Se Un', 'Sobaeksu 的北韓代表，2025 年遭美國制裁', 'North Korean representative of Sobaeksu, sanctioned by the US in 2025', 'sanctioned', ['ofac-2025-07-24']),
       person('Jo Kyong Hun', 'Sobaeksu 的 IT 團隊負責人，2025 年遭美國制裁', 'Sobaeksu IT team leader, sanctioned by the US in 2025', 'sanctioned', ['ofac-2025-07-24']),
-      person('Myong Chol Min', '多家北韓公司的貿易代表，美國財政部說他與 Kim Se Un 合作規避制裁，2025 年遭制裁', 'Trade representative of several DPRK companies who, US Treasury says, worked with Kim Se Un to evade sanctions. Sanctioned in 2025', 'sanctioned', ['ofac-2025-07-24']),
-      person('Do Phi Khanh', '美國財政部說他是 Kim Se Un 的代理人，很可能把自己的身分借給 Kim 開銀行帳戶，用來轉移北韓 IT 工作者的收入，2026 年遭制裁', 'US Treasury says he acts as a stand-in for Kim Se Un and likely lends him his identity to open bank accounts used to move North Korean IT workers\' earnings. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12']),
-      person('Hoang Van Nguyen', '美國財政部指稱他替 Kim Se Un 開銀行帳戶、處理加密貨幣交易，2026 年遭制裁', 'US Treasury alleges he opened bank accounts and enabled crypto transactions for Kim Se Un. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12'])
+      person('Myong Chol Min', '多家北韓公司的貿易代表，美國財政部指出他與 Kim Se Un 合作規避制裁，2025 年遭制裁', 'Trade representative of several DPRK companies who, US Treasury says, worked with Kim Se Un to evade sanctions. Sanctioned in 2025', 'sanctioned', ['ofac-2025-07-24']),
+      person('Do Phi Khanh', '美國財政部指出，他是 Kim Se Un 的代理人，很可能將自己的身分借予 Kim 開立銀行帳戶，用於轉移北韓 IT 工作者的收入，2026 年遭制裁', 'US Treasury says he acts as a stand-in for Kim Se Un and likely lends him his identity to open bank accounts used to move North Korean IT workers\' earnings. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12']),
+      person('Hoang Van Nguyen', '美國財政部指稱他為 Kim Se Un 開立銀行帳戶、處理加密貨幣交易，2026 年遭制裁', 'US Treasury alleges he opened bank accounts and enabled crypto transactions for Kim Se Un. Sanctioned in 2026', 'sanctioned', ['ofac-2026-03-12'])
     ]
   });
 
@@ -472,13 +472,13 @@
 
   DPRK.addPatch('kyonghung-it', {
     locations: [
-      loc('中國丹東', 'Dandong, China', '南韓國家情報院說約 15 人住在丹東一家成衣廠的宿舍。', 'South Korea\'s NIS says about 15 staff live in a garment-factory dormitory in Dandong.', ['other-joongang-2024-02-14-kyonghung', 'other-rfa-2024-02-15-kyonghung'])
+      loc('中國丹東', 'Dandong, China', '南韓國家情報院指出，約 15 人住在丹東一家成衣廠的宿舍。', 'South Korea\'s NIS says about 15 staff live in a garment-factory dormitory in Dandong.', ['other-joongang-2024-02-14-kyonghung', 'other-rfa-2024-02-15-kyonghung'])
     ]
   });
 
   DPRK.addPatch('pitb', {
     locations: [
-      loc('寮國', 'Laos', '駐寮國人員 2023 年移轉到國家保衛省。', 'Its staff in Laos were transferred to the Ministry of State Security in 2023.', [M('p. 18')])
+      loc('寮國', 'Laos', '駐寮國人員 2023 年移轉至國家保衛省。', 'Its staff in Laos were transferred to the Ministry of State Security in 2023.', [M('p. 18')])
     ]
   });
 })();

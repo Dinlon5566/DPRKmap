@@ -11,13 +11,13 @@
 
   var S = {
     appTitle: { zh: '北韓網路行動組織圖', en: 'DPRK Cyber Operations Org Chart' },
-    homeTitle: { zh: '回到首頁（簡介）', en: 'Back to the home page (introduction)' },
+    homeTitle: { zh: '返回首頁（簡介）', en: 'Back to the home page (introduction)' },
     eraTabsLabel: { zh: '選擇時代', en: 'Choose an era' },
     langToggle: { zh: 'English', en: '中文' },
     langToggleAria: { zh: '切換為英文介面', en: 'Switch interface to Chinese' },
     searchPlaceholder: { zh: '搜尋單位、事件、惡意程式…', en: 'Search units, incidents, malware…' },
     searchAria: { zh: '搜尋單位、事件或惡意程式', en: 'Search units, incidents or malware' },
-    searchNone: { zh: '沒有符合的結果', en: 'No matches' },
+    searchNone: { zh: '查無符合的結果', en: 'No matches' },
     // second line of a search result that matched on something other than the shown name
     'searchWhy.alias': { zh: '別名', en: 'Alias' },
     'searchWhy.op': { zh: '行動', en: 'Operation' },
@@ -28,13 +28,13 @@
     zoomOut: { zh: '縮小', en: 'Zoom out' },
     fit: { zh: '全圖', en: 'Fit' },
     fitAria: { zh: '縮放至全圖', en: 'Fit chart to view' },
-    about: { zh: '關於本圖', en: 'About this chart' },
+    about: { zh: '關於本站', en: 'About this chart' },
     close: { zh: '關閉', en: 'Close' },
     dismiss: { zh: '關閉提示', en: 'Dismiss' },
     chartAria: { zh: '{era} 組織圖：{n} 個單位、{m} 條關係。點擊單位查看詳細資料。', en: 'Org chart for {era}: {n} units, {m} links. Click a unit for details.' },
-    chartHint: { zh: '滾輪縮放 · 拖曳平移 · 點擊單位看詳情 · ←/→ 切換時代', en: 'Wheel to zoom · drag to pan · click a unit · ←/→ switch era' },
+    chartHint: { zh: '滾輪縮放 · 拖曳平移 · 點擊單位檢視詳情 · ←/→ 切換時代', en: 'Wheel to zoom · drag to pan · click a unit · ←/→ switch era' },
     // shown instead of chartHint while part of the chart lies outside the view
-    chartHintMore: { zh: '還有更多單位在畫面外：拖曳平移，或按「全圖」看全部', en: 'More units lie off screen: drag to pan, or press Fit to see them all' },
+    chartHintMore: { zh: '畫面外尚有其他單位：拖曳平移，或按「全圖」檢視全部', en: 'More units lie off screen: drag to pan, or press Fit to see them all' },
     panelToggle: { zh: '詳細資料', en: 'Details' },
     panelToggleHome: { zh: '簡介', en: 'Introduction' },
     panelAria: { zh: '詳細資料面板', en: 'Details panel' },
@@ -99,16 +99,16 @@
     dissolved: { zh: '撤銷', en: 'Dissolved' },
     inEras: { zh: '出現於', en: 'Appears in' },
     inErasHelp: { zh: '點選切換時代（保留選取）', en: 'Click to switch era (keeps selection)' },
-    notInThisEra: { zh: '本時代圖中沒有此單位', en: 'Not in this era\'s chart' },
+    notInThisEra: { zh: '本時代未列出此單位', en: 'Not in this era\'s chart' },
     thisEra: { zh: '本時代', en: 'In this era' },
     shownAs: { zh: '本時代標示為', en: 'Shown in this era as' },
     eraNodeConfidence: { zh: '本時代信心', en: 'Confidence in this era' },
     parents: { zh: '上級', en: 'Reports to' },
     children: { zh: '下轄', en: 'Oversees' },
     blockOf: { zh: '所屬區塊', en: 'Block' },
-    blockNoParent: { zh: '此單位在獨立區塊中，不掛在組織樹上（公開來源未說明其上級）。', en: 'This unit sits in a separate block, outside the org tree (public sources do not name a parent).' },
+    blockNoParent: { zh: '此單位位於獨立區塊，不在組織樹上（公開來源未說明其上級）。', en: 'This unit sits in a separate block, outside the org tree (public sources do not name a parent).' },
     blocks: { zh: '獨立區塊', en: 'Separate blocks' },
-    blocksHelp: { zh: '圖下方的方框：掛不上組織樹的單位（上級不明，或不是北韓機關）。', en: 'The framed boxes below the chart: units that cannot be placed in the org tree (no known parent, or not DPRK bodies).' },
+    blocksHelp: { zh: '圖下方的方框收錄無法歸入組織樹的單位（上級不明，或並非北韓機關）。', en: 'The framed boxes below the chart: units that cannot be placed in the org tree (no known parent, or not DPRK bodies).' },
     edgeKind: { zh: '關係', en: 'Link' },
     description: { zh: '說明', en: 'Description' },
     sanctions: { zh: '制裁', en: 'Sanctions' },
@@ -119,11 +119,11 @@
     legal: { zh: '起訴書與官方行動', en: 'Legal & official actions' },
     ttps: { zh: '攻擊手法', en: 'TTPs' },
     ttpsHelp: { zh: 'MITRE ATT&CK 技術編號', en: 'MITRE ATT&CK technique IDs' },
-    targets: { zh: '攻擊與活動對象', en: 'Who it targets' },
+    targets: { zh: '攻擊與活動對象', en: 'Targets' },
     'targetKind.sector': { zh: '產業與對象', en: 'Sectors' },
     'targetKind.region': { zh: '國家與地區', en: 'Countries / regions' },
     incidents: { zh: '重大行動與事件', en: 'Notable operations' },
-    locations: { zh: '活動地點', en: 'Where it operates' },
+    locations: { zh: '活動地點', en: 'Locations' },
     people: { zh: '相關人員', en: 'People' },
     peopleHelp: { zh: '僅列已被公開制裁、起訴或官方文件點名者', en: 'only people publicly sanctioned, indicted or named in official documents' },
     'personStatus.sanctioned': { zh: '已受制裁', en: 'sanctioned' },
@@ -131,7 +131,7 @@
     'personStatus.both': { zh: '已受制裁並被起訴', en: 'sanctioned and indicted' },
     'personStatus.official': { zh: '官方文件點名', en: 'named in official documents' },
     profiles: { zh: '威脅情資檔案', en: 'Threat-intel profiles' },
-    profilesHelp: { zh: '外部資料庫對這個單位的整理頁面，各家劃分群組的範圍不盡相同', en: 'External knowledge-base pages on this unit. Each one draws its group boundaries differently.' },
+    profilesHelp: { zh: '外部資料庫對此單位的整理頁面，各家劃分群組的範圍不盡相同', en: 'External knowledge-base pages on this unit. Each one draws its group boundaries differently.' },
     'profileKind.mitre': { zh: 'MITRE ATT&CK', en: 'MITRE ATT&CK' },
     'profileKind.malpedia': { zh: 'Malpedia', en: 'Malpedia' },
     'profileKind.etda': { zh: 'ETDA 威脅群組卡', en: 'ETDA threat group card' },
@@ -159,22 +159,22 @@
     backToEra: { zh: '← 時代總覽', en: '← Era overview' },
     backToEraAria: { zh: '取消選取，回到時代總覽', en: 'Clear selection and return to the era overview' },
     unitPage: { zh: '單位頁面', en: 'Unit page' },
-    unitPageHelp: { zh: '這個單位的獨立網頁，可以分享或加入書籤', en: 'A standalone page for this unit, to share or bookmark' },
+    unitPageHelp: { zh: '此單位的獨立網頁，可分享或加入書籤', en: 'A standalone page for this unit, to share or bookmark' },
 
     // era overview
     eraOverview: { zh: '時代總覽', en: 'Era overview' },
     dateRange: { zh: '期間', en: 'Period' },
     summary: { zh: '摘要', en: 'Summary' },
     caveats: { zh: '資料限制', en: 'Caveats' },
-    changes: { zh: '與前一時代相比的變化', en: 'Changes vs previous era' },
-    changesFirst: { zh: '這是第一個時代。', en: 'This is the first era.' },
+    changes: { zh: '與前一時代的差異', en: 'Changes vs previous era' },
+    changesFirst: { zh: '此為第一個時代。', en: 'This is the first era.' },
     changesAuthored: { zh: '整理', en: 'Curated' },
     changesAuto: { zh: '自動比對（{prev} → {cur}）', en: 'Automatic diff ({prev} → {cur})' },
     added: { zh: '新增', en: 'Added' },
     removed: { zh: '移除', en: 'Removed' },
-    reparented: { zh: '隸屬改變', en: 'Parent changed' },
-    relabelled: { zh: '改名／標示改變', en: 'Renamed / relabelled' },
-    noAutoChanges: { zh: '沒有偵測到節點或隸屬變化。', en: 'No node or parent changes detected.' },
+    reparented: { zh: '隸屬變更', en: 'Parent changed' },
+    relabelled: { zh: '名稱或標示變更', en: 'Renamed / relabelled' },
+    noAutoChanges: { zh: '未偵測到節點或隸屬變化。', en: 'No node or parent changes detected.' },
     counts: { zh: '{n} 個單位 · {m} 條關係', en: '{n} units · {m} links' },
     clickHint: { zh: '點擊圖中任何單位，查看名稱、隸屬、制裁、起訴書、攻擊手法與來源。', en: 'Click any unit in the chart to see its names, parents, sanctions, legal actions, TTPs and sources.' },
 
@@ -183,17 +183,17 @@
       zh: '無法載入排版程式庫 dagre（lib/dagre.min.js 與 CDN 備援都失敗），圖表無法顯示。請確認檔案存在或網路連線。',
       en: 'Could not load the dagre layout library (both lib/dagre.min.js and the CDN fallback failed), so the chart cannot be drawn. Check that the file exists or that you are online.'
     },
-    noEras: { zh: '沒有任何時代資料（data/era-*.js 未載入）。', en: 'No era data was loaded (data/era-*.js).' },
+    noEras: { zh: '未載入任何時代資料（data/era-*.js）。', en: 'No era data was loaded (data/era-*.js).' },
     dataProblems: { zh: '資料問題（開發用）：', en: 'Data problems (dev):' },
     renderError: { zh: '繪圖時發生錯誤：', en: 'Error while drawing the chart:' },
 
     // about dialog
-    aboutTitle: { zh: '關於這張圖', en: 'About this chart' },
+    aboutTitle: { zh: '關於本站', en: 'About this chart' },
     aboutBody: {
       zh: [
-        '這張圖整理北韓從事網路行動、派遣 IT 工作者的機關，以及這些機關之間的隸屬關係，並比較 2009 年以前、2009–2015、2016–2023 與 2025 年四個時代的變化。內容全部來自公開資料，包括聯合國安理會的決議、制裁名單與專家小組報告，2025 年的多邊制裁監督報告，美國司法部的起訴書、財政部的制裁公告、CISA 與 FBI 的警示，以及資安公司的研究和主要媒體的報導。',
-        '每個單位和每條關係都註明出處，並依證據強弱分級。有聯合國或美國司法部等官方文件確認的，不另外標示。只見於資安公司、媒體或南韓國家情報院的，標為「有報導」。來源彼此矛盾的標為「有爭議」，備註會寫出各方的說法。沒有直接證據、只是推論的，則標為「推測」。',
-        '北韓組織的公開資訊很少，各家說法常常對不上，連單位名稱的翻譯都不統一。這張圖是研究時的參考工具，不代表任何政府或機構的立場。內容和原始文件有出入時，請以原始文件為準。'
+        '這張圖整理北韓從事網路行動、派遣 IT 工作者的機關，以及這些機關之間的隸屬關係，並比較 2009 年以前、2009–2015、2016–2023 與 2025 年四個時代的變化。內容均來自公開資料，包括聯合國安理會的決議、制裁名單與專家小組報告，2025 年的多邊制裁監督報告，美國司法部的起訴書、財政部的制裁公告、CISA 與 FBI 的警示，以及資安公司的研究與主要媒體的報導。',
+        '每個單位與每條關係均註明出處，並依證據強弱分級。經聯合國或美國司法部等官方文件確認者，不另標示。僅見於資安公司、媒體或南韓國家情報院者，標為「有報導」。來源彼此矛盾者標為「有爭議」，並在備註列出各方說法。缺乏直接證據、僅屬推論者，則標為「推測」。',
+        '北韓組織的公開資訊有限，各家說法經常不一致，甚至單位名稱的譯法也不統一。這張圖是研究用的參考工具，不代表任何政府或機構的立場。內容與原始文件有出入時，請以原始文件為準。'
       ],
       en: [
         'This chart shows which North Korean bodies run cyber operations and send IT workers abroad, how they relate to one another, and how that changed across four eras: before 2009, 2009–2015, 2016–2023 and 2025. Everything comes from public sources: UN Security Council resolutions, sanctions lists and Panel of Experts reports, the 2025 multilateral sanctions-monitoring report, US Department of Justice indictments, Treasury sanctions notices, CISA and FBI advisories, security-company research and major media.',
@@ -203,7 +203,7 @@
     },
     aboutContact: { zh: '聯絡：', en: 'Contact: ' },
     aboutRepo: { zh: '原始碼：', en: 'Source code: ' },
-    keyboardHelp: { zh: '鍵盤操作：按 ← 或 → 切換時代，按 / 搜尋，按 Esc 取消選取。也可以用 Tab 移到單位上，再按 Enter 選取。', en: 'Keyboard: press ← or → to change era, / to search and Esc to clear the selection. You can also Tab to a unit and press Enter to select it.' }
+    keyboardHelp: { zh: '鍵盤操作：按 ← 或 → 切換時代，按 / 搜尋，按 Esc 取消選取。也可用 Tab 移至單位，再按 Enter 選取。', en: 'Keyboard: press ← or → to change era, / to search and Esc to clear the selection. You can also Tab to a unit and press Enter to select it.' }
   };
 
   // Language of the page as served (index.html is zh-Hant, en/index.html is en). Read once at load,

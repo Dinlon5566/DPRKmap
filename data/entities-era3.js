@@ -14,8 +14,8 @@
       aliases: ["APT38", "Bluenoroff", "BlueNoroff", "Stardust Chollima", "COPERNICIUM"],
       category: "apt",
       descriptions: {
-        zh: "以金融機構為主要目標、以牟利為目的的北韓國家支持駭客群集。FireEye／Mandiant 於 2018-10 正式命名 APT38，說它至少自 2014 年起入侵 13 國 16 個以上組織，多為銀行與 SWIFT 相關系統。業界另稱 Bluenoroff，Microsoft 則把 BlueNoroff 歸入 Sapphire Sleet，即 Microsoft 對 CryptoCore 的稱呼。\n\n美國財政部 OFAC 於 2019-09-13 將 Bluenoroff 列為 Lazarus Group 的子群並制裁，Lazarus Group 則隸屬偵察總局第 3 局 110 研究所。偵察總局在 2016–2017 年另組加密貨幣竊取團隊。2025 年的多邊制裁監督報告認為，過去統稱 APT38／Bluenoroff 的活動，其實是 TraderTraitor 與 CryptoCore 兩個 APT。",
-        en: "A financially motivated, North Korean state-sponsored cluster that mainly targets financial institutions. FireEye/Mandiant named it APT38 in October 2018, saying it had hit more than 16 organisations in at least 13 countries since at least 2014, largely banks and their SWIFT-connected systems. Other vendors call it Bluenoroff, and Microsoft folds BlueNoroff into Sapphire Sleet, its name for CryptoCore.\n\nOn 13 September 2019 Treasury's OFAC designated Bluenoroff as a sub-group of the Lazarus Group, which it placed under the 110th Research Center of the RGB's 3rd Bureau. In 2016–17 the RGB stood up dedicated cryptocurrency-theft teams. The 2025 multilateral sanctions-monitoring report concludes that activity once lumped together as APT38/Bluenoroff is better understood as two APTs: TraderTraitor and CryptoCore."
+        zh: "以金融機構為主要目標、以牟利為目的的北韓國家支持駭客群集。FireEye／Mandiant 於 2018-10 正式命名 APT38，指出該群集至少自 2014 年起入侵 13 國 16 個以上組織，多為銀行與 SWIFT 相關系統。業界另稱 Bluenoroff，Microsoft 則將 BlueNoroff 歸入 Sapphire Sleet，即 Microsoft 對 CryptoCore 的稱呼。\n\n美國財政部 OFAC 於 2019-09-13 將 Bluenoroff 列為 Lazarus Group 的子群並制裁，Lazarus Group 則隸屬偵察總局第 3 局 110 研究所。偵察總局在 2016–2017 年另組加密貨幣竊取團隊。2025 年的多邊制裁監督報告認為，過去統稱 APT38／Bluenoroff 的活動，實為 TraderTraitor 與 CryptoCore 兩個 APT。",
+        en: "A financially motivated, North Korean state-sponsored cluster that mainly targets financial institutions. FireEye/Mandiant named it APT38 in October 2018, saying it had hit more than 16 organisations in at least 13 countries since at least 2014, largely banks and their SWIFT-connected systems. Other vendors call it Bluenoroff, and Microsoft folds BlueNoroff into Sapphire Sleet, its name for CryptoCore.\n\nOn 13 September 2019 Treasury's OFAC designated Bluenoroff as a sub-group of the Lazarus Group, which it placed under the 110th Research Center of the RGB's 3rd Bureau. In 2016–17 the RGB stood up dedicated cryptocurrency-theft teams. The 2025 multilateral sanctions-monitoring report concludes that activity once grouped together as APT38/Bluenoroff is better understood as two APTs: TraderTraitor and CryptoCore."
       },
       sanctions: [
         { list: "OFAC", ref: "SDN (Bluenoroff)", date: "2019-09-13", basis: "Designated with Lazarus Group and Andariel as RGB-controlled malicious cyber groups (Treasury sm774)" }
@@ -69,7 +69,7 @@
       { kind: "sanction", title: "UNSCR 2270 / 1718 Committee listing KPe.031", date: "2016-03-02", jurisdiction: "UN", sources: ["unsc-res-2270", "unsc-1718-list"],
         summary: { zh: "名單說明：偵察總局從事常規武器貿易並控制 Green Pine。", en: "List entry: the RGB trades in conventional arms and controls Green Pine Associated Corporation." } },
       { kind: "complaint", title: "United States v. Park Jin Hyok (C.D. Cal.)", date: "2018-09-06", jurisdiction: "US", sources: ["doj-2018-park"],
-        summary: { zh: "刑事告訴於 2018-06-08 提出，指 Park 為 Chosun Expo 工作，參與 Sony、孟加拉央行、WannaCry 等行動。", en: "The criminal complaint, filed on 2018-06-08, alleges Park worked for Chosun Expo and took part in the Sony, Bangladesh Bank and WannaCry operations." } },
+        summary: { zh: "刑事告訴於 2018-06-08 提出，指 Park 任職於 Chosun Expo，參與 Sony、孟加拉央行、WannaCry 等行動。", en: "The criminal complaint, filed on 2018-06-08, alleges Park worked for Chosun Expo and took part in the Sony, Bangladesh Bank and WannaCry operations." } },
       { kind: "indictment", title: "United States v. Jon Chang Hyok, Kim Il, Park Jin Hyok (C.D. Cal.)", date: "2021-02-17", jurisdiction: "US", sources: ["doj-2021-02-17"],
         summary: { zh: "三名被告為偵察總局「各單位」成員，涉及 13 億美元以上的竊取與勒索。", en: "The three defendants were members of 'units of the RGB', accused of stealing or extorting over $1.3 billion." } },
       { kind: "sanction", title: "Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups", date: "2019-09-13", jurisdiction: "US", sources: ["ofac-2019-09-13"],
@@ -104,7 +104,7 @@
         summary: { zh: "技術偵察局轄下網路單位，曾對全球網路發動行動。", en: "Cyber unit subordinate to the Technical Reconnaissance Bureau that has conducted operations against networks worldwide." } }
     ],
     intel: [
-      { date: "2022-03-23", sources: ["mandiant-2022-not-so-lazarus"], summary: { zh: "Mandiant：Lab 110 可能是「121 局」擴編重組後的單位，TEMP.Hermit、APT38、Andariel 可能都隸屬其下。", en: "Mandiant: Lab 110 is likely an expanded, reorganised 'Bureau 121', and TEMP.Hermit, APT38 and Andariel are likely subordinate to it." } }
+      { date: "2022-03-23", sources: ["mandiant-2022-not-so-lazarus"], summary: { zh: "Mandiant：Lab 110 可能是「121 局」擴編重組後的單位，TEMP.Hermit、APT38、Andariel 可能均隸屬其下。", en: "Mandiant: Lab 110 is likely an expanded, reorganised 'Bureau 121', and TEMP.Hermit, APT38 and Andariel are likely subordinate to it." } }
     ]
   });
 
@@ -130,7 +130,7 @@
       { kind: "sanction", title: "Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups", date: "2019-09-13", jurisdiction: "US", sources: ["ofac-2019-09-13"],
         summary: { zh: "Andariel 被列為 Lazarus Group 的第二個子群。", en: "Andariel designated as the second Lazarus Group sub-group." } },
       { kind: "advisory", title: "Maui ransomware against the Healthcare and Public Health Sector (AA22-187A)", date: "2022-07-06", jurisdiction: "US", sources: ["other-cisa-aa22-187a"],
-        summary: { zh: "警示僅寫「北韓國家支持的網路行為者」。2024 年起訴書才將 Maui 攻擊連到 Andariel 成員 Rim Jong Hyok。", en: "The advisory says only 'North Korean state-sponsored cyber actors'. The 2024 indictment later tied the Maui attacks to Andariel member Rim Jong Hyok." } },
+        summary: { zh: "警示僅稱「北韓國家支持的網路行為者」。其後 2024 年起訴書將 Maui 攻擊連結至 Andariel 成員 Rim Jong Hyok。", en: "The advisory says only 'North Korean state-sponsored cyber actors'. The 2024 indictment later tied the Maui attacks to Andariel member Rim Jong Hyok." } },
       { kind: "indictment", title: "United States v. Rim Jong Hyok (D. Kan.)", date: "2024-07-25", jurisdiction: "US", sources: ["doj-2024-rim", "other-register-2024-07-26"],
         summary: { zh: "起訴書稱偵察總局經營的網路單位即 Andariel／Onyx Sleet／Silent Chollima，Mandiant 則稱之為 APT45。", en: "The indictment describes the RGB cyber unit as Andariel / Onyx Sleet / Silent Chollima, which Mandiant calls APT45." } }
     ],
@@ -164,7 +164,7 @@
       { id: "T1055", name: { zh: "行程注入", en: "Process Injection" }, sources: ["other-cisa-aa20-301a"] }
     ],
     intel: [
-      { date: "2022-03-23", sources: ["mandiant-2022-not-so-lazarus"], summary: { zh: "Mandiant 2022 年把 Kimsuky 放在偵察總局負責對南事務的第 5 局。2025 年的報告則把它放在 63 研究所下。", en: "Mandiant (2022) places Kimsuky under the RGB's 5th Bureau, which handles inter-Korean affairs. The 2025 report instead places it under the 63 Research Center." } },
+      { date: "2022-03-23", sources: ["mandiant-2022-not-so-lazarus"], summary: { zh: "Mandiant 2022 年將 Kimsuky 列於偵察總局負責對南事務的第 5 局之下。2025 年的報告則將其列於 63 研究所之下。", en: "Mandiant (2022) places Kimsuky under the RGB's 5th Bureau, which handles inter-Korean affairs. The 2025 report instead places it under the 63 Research Center." } },
       { date: "2023-03-28", sources: ["mandiant-2023-apt43"], summary: { zh: "Mandiant：APT43 蒐集重點符合偵察總局任務，並竊取加密貨幣、透過雲端挖礦洗錢，以支應基礎設施。", en: "Mandiant: APT43's collection priorities align with the RGB's mission. It steals crypto and launders it through cloud mining to fund its infrastructure." } }
     ]
   });
@@ -211,14 +211,14 @@
       { id: "T1543.004", name: { zh: "建立或修改系統行程：Launch Daemon", en: "Create or Modify System Process: Launch Daemon" }, sources: ["other-cisa-aa21-048a"] }
     ],
     intel: [
-      { sources: ["other-microsoft-naming"], summary: { zh: "Microsoft 將 AppleJeus、UNC4736、Labyrinth Chollima 對應到 Citrine Sleet。", en: "Microsoft maps AppleJeus, UNC4736 and Labyrinth Chollima to Citrine Sleet." } }
+      { sources: ["other-microsoft-naming"], summary: { zh: "Microsoft 將 AppleJeus、UNC4736、Labyrinth Chollima 對應至 Citrine Sleet。", en: "Microsoft maps AppleJeus, UNC4736 and Labyrinth Chollima to Citrine Sleet." } }
     ]
   });
 
   DPRK.addPatch("temp-hermit", {
     intel: [
       { date: "2018-10-03", sources: ["mandiant-2018-apt38"], summary: { zh: "Mandiant：TEMP.Hermit 與 APT38 目標與手法不同，但共用惡意程式開發資源。", en: "Mandiant: TEMP.Hermit and APT38 differ in targets and TTPs but share malware-development resources." } },
-      { date: "2022-03-23", sources: ["mandiant-2022-not-so-lazarus"], summary: { zh: "Mandiant：「Lazarus Group」最常指的就是 TEMP.Hermit，可能隸屬 Lab 110。", en: "Mandiant: 'Lazarus Group' most often refers to TEMP.Hermit, likely subordinate to Lab 110." } }
+      { date: "2022-03-23", sources: ["mandiant-2022-not-so-lazarus"], summary: { zh: "Mandiant：「Lazarus Group」最常指的即為 TEMP.Hermit，可能隸屬 Lab 110。", en: "Mandiant: 'Lazarus Group' most often refers to TEMP.Hermit, likely subordinate to Lab 110." } }
     ]
   });
 
@@ -247,7 +247,7 @@
     aliases: ["Ministry of the People's Armed Forces", "MPAF", "KPe.054"],
     timeline: [
       { date: "2017-12-22", zh: "UNSCR 2397 將人民武力省列入 1718 制裁名單（KPe.054）。", en: "UNSCR 2397 adds the Ministry of the People's Armed Forces to the 1718 list (KPe.054).", sources: ["unsc-res-2397", "unsc-1718-list"], confidence: "confirmed" },
-      { date: "2020", zh: "人民武力省改名國防省。UN 名單現以國防省為正名，人民武力省為舊名。", en: "The MPAF is renamed Ministry of National Defence. The UN list now uses MND, with MPAF as the former name.", sources: ["unsc-1718-list"], confidence: "reported" }
+      { date: "2020", zh: "人民武力省改名國防省。UN 名單目前以國防省為正名，人民武力省為舊名。", en: "The MPAF is renamed Ministry of National Defence. The UN list now uses MND, with MPAF as the former name.", sources: ["unsc-1718-list"], confidence: "reported" }
     ],
     legal: [
       { kind: "sanction", title: "UNSCR 2397 / 1718 Committee listing KPe.054", date: "2017-12-22", jurisdiction: "UN", sources: ["unsc-res-2397", "unsc-1718-list"],
@@ -308,12 +308,12 @@
   }
   DPRK.addPatch("yanbian-silverstar", {
     aliases: ["China Silver Star"],
-    legal: [ofac2018("美國財政部說延邊銀星名義上是中國 IT 公司，實際由北韓人管理，與軍需工業部有關。執行長 Jong Song Hwa 同日被制裁。",
+    legal: [ofac2018("美國財政部指出，延邊銀星名義上為中國 IT 公司，實際由北韓人管理，並與軍需工業部有關。執行長 Jong Song Hwa 同日遭到制裁。",
       "Treasury said Yanbian Silverstar is nominally Chinese but managed by North Koreans and associated with the MID. Its CEO, Jong Song Hwa, was designated the same day.")],
     timeline: [{ date: "2018-09-13", zh: "OFAC 制裁。", en: "Designated by OFAC.", sources: ["ofac-2018-09-13"], confidence: "confirmed" }]
   });
   DPRK.addPatch("volasys-silverstar", {
-    legal: [ofac2018("美國財政部說 Volasys Silver Star 是延邊銀星設在俄羅斯的掩護公司，與延邊銀星同日被制裁。",
+    legal: [ofac2018("美國財政部指出，Volasys Silver Star 為延邊銀星設於俄羅斯的掩護公司，兩者同日遭到制裁。",
       "Treasury said Volasys Silver Star is Yanbian Silverstar's front company in Russia. The two were designated the same day.")],
     timeline: [{ date: "2018-09-13", zh: "OFAC 以延邊銀星的俄羅斯掩護公司身分制裁。", en: "Designated by OFAC as Yanbian Silverstar's Russia-based front.", sources: ["ofac-2018-09-13"], confidence: "confirmed" }]
   });
@@ -321,17 +321,17 @@
   DPRK.addPatch("chinyong", {
     aliases: ["Jinyong IT Cooperation Company"],
     timeline: [
-      { date: "2023-05-23", zh: "OFAC 制裁 Chinyong，稱其與人民武力省有關，派 IT 工作者團至俄羅斯與寮國。", en: "OFAC designates Chinyong, associating it with the MPAF and its IT-worker delegations in Russia and Laos.", sources: ["ofac-2023-05-23", "ofac-2023-05-23-fr"], confidence: "confirmed" }
+      { date: "2023-05-23", zh: "OFAC 制裁 Chinyong，稱其與人民武力省有關，派遣 IT 工作者團至俄羅斯與寮國。", en: "OFAC designates Chinyong, associating it with the MPAF and its IT-worker delegations in Russia and Laos.", sources: ["ofac-2023-05-23", "ofac-2023-05-23-fr"], confidence: "confirmed" }
     ],
     legal: [
       { kind: "sanction", title: "OFAC SDN designation: Chinyong Information Technology Cooperation Company (E.O. 13687)", date: "2023-05-23", jurisdiction: "US", sources: ["ofac-2023-05-23", "ofac-2023-05-23-fr"],
-        summary: { zh: "財政部說 Chinyong 與人民武力省有關，透過所控公司在俄羅斯、寮國僱用北韓 IT 工作者團。其海參崴代表 Kim Sang Man 同時被制裁。", en: "Treasury says Chinyong is associated with the MPAF and employs DPRK IT-worker delegations in Russia and Laos via companies it controls. Its Vladivostok representative Kim Sang Man was also designated." } }
+        summary: { zh: "財政部指出 Chinyong 與人民武力省有關，透過所控公司在俄羅斯、寮國僱用北韓 IT 工作者團。其海參崴代表 Kim Sang Man 同時遭到制裁。", en: "Treasury says Chinyong is associated with the MPAF and employs DPRK IT-worker delegations in Russia and Laos via companies it controls. Its Vladivostok representative Kim Sang Man was also designated." } }
     ]
   });
 
   DPRK.addPatch("bureau-61", {
     intel: [
-      { date: "2023-05-23", sources: ["ofac-2023-05-23", { id: "msmt-2025-2", loc: "p.22" }], summary: { zh: "OFAC 2023 年的公告只說 Chinyong 與人民武力省有關，沒有提到 61 局。2025 年的報告則指出 61 局至少自 2021 年起經營 Chinyong 派遣團。", en: "OFAC's 2023 action only links Chinyong to the MPAF and does not name Bureau 61. The 2025 report says Bureau 61 has run Chinyong's delegations since at least 2021." } }
+      { date: "2023-05-23", sources: ["ofac-2023-05-23", { id: "msmt-2025-2", loc: "p.22" }], summary: { zh: "OFAC 2023 年的公告僅指出 Chinyong 與人民武力省有關，未提及 61 局。2025 年的報告則指出 61 局至少自 2021 年起經營 Chinyong 派遣團。", en: "OFAC's 2023 action only links Chinyong to the MPAF and does not name Bureau 61. The 2025 report says Bureau 61 has run Chinyong's delegations since at least 2021." } }
     ]
   });
 
@@ -373,7 +373,7 @@
         summary: { zh: "涵蓋 2014 年的 Sony 案、銀行竊盜、2017 年的 WannaCry 2.0、AppleJeus 加密貨幣程式等。", en: "Covers the 2014 Sony hack, bank heists, WannaCry 2.0 in 2017 and the AppleJeus crypto apps, among others." } }
     ],
     intel: [
-      { date: "2018-10-03", sources: ["mandiant-2018-apt38"], summary: { zh: "Mandiant：「Lazarus」是多個行動群組的總稱，靠共用惡意程式開發資源與國家支持連在一起。", en: "Mandiant: 'Lazarus' covers multiple operational groups linked mainly by shared malware development and state sponsorship." } },
+      { date: "2018-10-03", sources: ["mandiant-2018-apt38"], summary: { zh: "Mandiant：「Lazarus」是多個行動群組的總稱，藉由共用惡意程式開發資源與國家支持相互連結。", en: "Mandiant: 'Lazarus' covers multiple operational groups linked mainly by shared malware development and state sponsorship." } },
       { date: "2019-08-30", sources: [{ id: "poe-2019-691", loc: "¶60, fn.31" }], summary: { zh: "專家小組指出各國與廠商命名不一，列舉 Lazarus、APT37、APT38、Kimsuky、Lab 110、121 局等。", en: "Panel of Experts notes differing naming conventions, listing Lazarus, APT37, APT38, Kimsuky, Lab 110 and Bureau 121 among others." } }
     ]
   });
@@ -381,7 +381,7 @@
   DPRK.addPatch("mirim-college", {
     aliases: ["Pyongyang University of Automation", "Command Automation College of the Chosun People's Army", "Kim Il Military University", "Mirim University", "Military Camp 144 of the Korean People's Army"],
     timeline: [
-      { date: "2023-05-23", zh: "OFAC 以「平壤自動化大學」之名制裁，列出的別名包括美林大學、金日軍事大學。OFAC 寫「成立於 1981 年」，與 CSIS、HP 所說的 1986 年衝突。", en: "OFAC designates it as 'Pyongyang University of Automation', with aliases including Mirim College and Kim Il Military University. OFAC gives 'established 1981', which conflicts with the 1986 given by CSIS and HP.", sources: ["ofac-2023-05-23", "ofac-2023-05-23-fr"], confidence: "disputed" }
+      { date: "2023-05-23", zh: "OFAC 以「平壤自動化大學」之名制裁，列出的別名包括美林大學、金日軍事大學。OFAC 載明「成立於 1981 年」，與 CSIS、HP 所稱的 1986 年不一致。", en: "OFAC designates it as 'Pyongyang University of Automation', with aliases including Mirim College and Kim Il Military University. OFAC gives 'established 1981', which conflicts with the 1986 given by CSIS and HP.", sources: ["ofac-2023-05-23", "ofac-2023-05-23-fr"], confidence: "disputed" }
     ],
     legal: [
       { kind: "sanction", title: "OFAC SDN designation: Pyongyang University of Automation (E.O. 13687)", date: "2023-05-23", jurisdiction: "US", sources: ["ofac-2023-05-23", "ofac-2023-05-23-fr"],
@@ -391,7 +391,7 @@
 
   DPRK.addPatch("unit-180", {
     intel: [
-      { date: "2017-05-21", sources: ["reuters-2017-unit-180"], summary: { zh: "路透社引述脫北者金興光：偵察總局 180 部隊負責駭入金融機構牟利。文中坦言沒有確證，也未有起訴。", en: "Reuters, citing defector Kim Heung-kwang: RGB Unit 180 hacks financial institutions for cash. The article notes no conclusive proof or charges." } }
+      { date: "2017-05-21", sources: ["reuters-2017-unit-180"], summary: { zh: "路透社引述脫北者金興光：偵察總局 180 部隊負責駭入金融機構牟利。文中坦言並無確證，也未有起訴。", en: "Reuters, citing defector Kim Heung-kwang: RGB Unit 180 hacks financial institutions for cash. The article notes no conclusive proof or charges." } }
     ]
   });
 })();
