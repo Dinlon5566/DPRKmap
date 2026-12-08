@@ -2,6 +2,9 @@
 research_notes/
 reports/
 
+# Papers, think-tank reports and datasets collected for later research (local only, not redistributed)
+research_library/
+
 # Local tool settings
 .claude/
 
