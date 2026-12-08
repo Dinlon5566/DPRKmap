@@ -191,13 +191,13 @@
     aboutTitle: { zh: '關於本站', en: 'About this chart' },
     aboutBody: {
       zh: [
-        '這張圖整理北韓從事網路行動、派遣 IT 工作者的機關，以及這些機關之間的隸屬關係，並比較 2009 年以前、2009–2015、2016–2023 與 2025 年四個時代的變化。內容均來自公開資料，包括聯合國安理會的決議、制裁名單與專家小組報告，2025 年的多邊制裁監督報告，美國司法部的起訴書、財政部的制裁公告、CISA 與 FBI 的警示，以及資安公司的研究與主要媒體的報導。',
-        '每個單位與每條關係均註明出處，並依證據強弱分級。經聯合國或美國司法部等官方文件確認者，不另標示。僅見於資安公司、媒體或南韓國家情報院者，標為「有報導」。來源彼此矛盾者標為「有爭議」，並在備註列出各方說法。缺乏直接證據、僅屬推論者，則標為「推測」。',
+        'Hi 我是 Dinlon。',
+        '最近幾個月因為鑑識案做不少北韓相關的研究，不過在調查分析過程中遇到了很多組織間的混亂關係，因此透過 Claude Vibe 了這個網站。希望這樣的呈現方式能幫到你。',
         '北韓組織的公開資訊有限，各家說法經常不一致，甚至單位名稱的譯法也不統一。這張圖是研究用的參考工具，不代表任何政府或機構的立場。內容與原始文件有出入時，請以原始文件為準。'
       ],
       en: [
-        'This chart shows which North Korean bodies run cyber operations and send IT workers abroad, how they relate to one another, and how that changed across four eras: before 2009, 2009–2015, 2016–2023 and 2025. Everything comes from public sources: UN Security Council resolutions, sanctions lists and Panel of Experts reports, the 2025 multilateral sanctions-monitoring report, US Department of Justice indictments, Treasury sanctions notices, CISA and FBI advisories, security-company research and major media.',
-        'Every unit and every link cites its sources and is graded by the strength of the evidence. Anything confirmed by official documents, such as those of the UN or the US Department of Justice, carries no label. Items that rest on security companies, media or South Korea\'s National Intelligence Service are marked “Reported”. Where sources contradict each other, the item is marked “Disputed” and a note sets out who says what. Inferences without direct evidence are marked “Inferred”.',
+        'Hi, I\'m Dinlon.',
+        'Over the past few months I have done a fair amount of research on North Korea for forensic cases. Along the way I kept running into tangled relationships between organisations, so I vibe-coded this site with Claude. I hope presenting it this way helps you.',
         'Public information on North Korean organisations is thin, accounts often disagree, and even the names are translated in different ways. This chart is a research aid and does not represent the position of any government or organisation. Where it differs from an original document, trust the document.'
       ]
     },
