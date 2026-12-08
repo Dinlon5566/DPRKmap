@@ -1,0 +1,83 @@
+// content/methods.en.txt — text of the "Methods and limitations" page (en/methods.html). Format: see readContent in scripts/build-pages.js.
+description: How this site handles public attribution of North Korean cyber operations: levels of attribution, vendor code names versus state units, the four confidence levels, how attributions change, blind spots in the public record and how to check a claim.
+---
+This page explains where the site's material comes from, what it can show and the limits on its use.
+
+## Questions the site answers {#scope}
+
+The site compiles what public sources say about North Korean cyber operations and the units behind IT workers: which units exist, which organ each belongs to, how they were reorganised over time, and which incidents are attributed to which unit. Every entry carries its sources and a confidence level.
+
+The site is not an intelligence assessment, and it does not analyse malware or network records to identify attackers itself. Units and incidents that no public source mentions cannot appear here.
+
+## How public attribution is produced {#how}
+
+Public attribution comes mainly from two places. Security vendors group a series of activity into a "cluster" on the basis of shared malware, servers and techniques, and give it a name of their own, such as Lazarus, Kimsuky or APT37. Governments, through indictments, sanctions notices, joint advisories and diplomatic statements, attribute incidents or clusters to a state, and sometimes go further to name an organ or a person.
+
+The two often cite each other. Government notices frequently reuse the cluster names that vendors coined, and vendor reports often cite government findings as support. Several documents that agree are therefore not necessarily several independent sources of evidence. To protect intelligence sources and methods, governments usually do not publish all of their evidence.
+
+## Levels of attribution {#levels}
+
+An attribution can point to a piece of malware, an activity cluster, a group named by a vendor, a specific unit of a North Korean state organ, or the North Korean state itself. "North Korea carried out this attack", "this group belongs to the Reconnaissance General Bureau" and "this group belongs to a particular research centre under the Reconnaissance General Bureau" are three different claims.
+
+Rid and Buchanan (2015) argue that attribution is not a yes-or-no matter but one of degree. As analysis moves from the technical to the operational and strategic levels, conclusions sit further from the forensic evidence and contain more assumptions and judgement. Most reporting lines in this site's chart connect vendor-named groups to state units. That many of these groups are North Korean has been stated by several governments, but which organ each sits under is often mentioned in only one or two documents.
+
+## Vendor code names and state units {#codenames}
+
+A vendor code name is not a North Korean organisational unit. The same people often carry several names. Rid and Buchanan (2015) note that different companies and agencies may draw the boundaries of the same activity more widely or more narrowly. Lazarus began as a vendor label for a string of attacks from 2009 onwards and is now generally treated as an umbrella name covering several groups, not a single unit.
+
+Which organ a code name corresponds to is a separate judgement. How each vendor's names map to the units on this site is shown in the [vendor code-name table](codenames.html).
+
+## How confidence levels are assigned {#confidence}
+
+The site marks units, reporting lines and incidents with one of four levels:
+
+- Confirmed: a finding made in an official capacity by the United Nations or a government, such as an indictment, a sanctions listing or an official notice.
+- Reported: the account of a credible security vendor, a major news organisation or South Korea's National Intelligence Service that no government has yet adopted officially.
+- Disputed: public sources contradict each other. The note states who says what.
+- Inferred: there is no direct evidence and the point is only an inference, for example because the source puts it forward as one, or because it is drawn from related material.
+
+Confirmed is the default and carries no label on the pages. It means that an authority has made the finding in its own name, not that all of the evidence has been made public. Where an official text uses estimative language such as "highly likely", the site keeps the original wording in the text wherever possible.
+
+## Public attribution as a political act {#politics}
+
+Egloff (2020a) argues that a government's act of assigning blame is inherently political: when it goes public, and against whom, does not depend only on the evidence. Egloff and Smeets (2021) set out the goals that public attribution may serve: setting norms, coercion through deterrence or compellence, causing friction that makes the adversary spend time and resources, prevention and defence, and enhancing the legitimacy or credibility of those involved in attributing.
+
+Egloff (2020b) observes that when states cannot publish all of their intelligence, attributing jointly with other states can serve as a way to add credibility. WannaCry is one example: the UK led a diplomatic campaign, and all the Five Eyes countries, Denmark and Japan formally attributed the attack to North Korea. The UK National Cyber Security Centre judged it "highly likely" that the Lazarus Group was responsible. The 2025 multilateral sanctions monitoring report, issued by a team of 11 states, is likewise a joint statement by several governments. The site records these statements and does not judge why any state chose to make them.
+
+## How attributions change {#change}
+
+Attribution is not settled once and for all. The three cases below are all covered on this site.
+
+In the Sony Pictures case, the FBI concluded on 19 December 2014 that the North Korean government was responsible. Egloff (2020a) notes that the FBI offered no specific evidence at the time, saying only that its judgement rested in part on overlap with malware, infrastructure and tools used in earlier North Korean attacks, and that some security specialists questioned the attribution openly as a result. The US government reinforced the attribution several times afterwards, eventually bringing a detailed criminal complaint against a North Korean national, Park Jin Hyok, in 2018.
+
+Olympic Destroyer was the attack during the opening ceremony of the Pyeongchang Winter Olympics in February 2018. Some researchers first linked it to Lazarus because of development-environment traces in the files, and in March 2018 Kaspersky found that these traces had been forged to frame Lazarus. In October 2020 the US Justice Department charged six officers of Russia's GRU military intelligence, and the attacks in the charges include this one. The UK Foreign Office said the attack had been made to look like the work of Chinese or North Korean hackers. The case shows that technical traces can be forged and are not enough on their own to identify an attacker.
+
+DarkSeoul was the attack that crippled South Korean broadcasters and bank networks in March 2013. The South Korean government attributed it to the Reconnaissance General Bureau at the time, and HP, citing the South Korean government, said in 2014 that it came from the 110 Research Center. The 2025 multilateral sanctions monitoring report attributes it to Andariel. The site marks it as disputed and sets out each account.
+
+## Blind spots in the public record {#gaps}
+
+Public material covers only what has been discovered and made public. In their report for the Center for Strategic and International Studies (CSIS), Jun, LaFoy and Sohn (2015) list several limits of studying North Korea from open sources:
+
+- Disinformation: North Korea places weight on deception, and its organs often use cover designations. The Reconnaissance General Bureau, for example, has been reported to be also called KPA Unit 586. North Korea may also exaggerate some capabilities or disguise others on purpose.
+- Echo chamber effect: unverified claims, repeated by one outlet after another, come over time to be treated as fact. English-language reporting often relies on secondary translations from South Korean media, and information is not always updated after reorganisations.
+- Incentives of sources: organisations or individuals who share information may overstate or understate it for the sake of budgets, prestige, a political agenda or avoiding blame.
+- Information gaps: exchange is limited between English- and Korean-language research, between social-science and technical research, and between the public and private sectors.
+
+Egloff (2020a) adds that what security vendors can see is limited by their technology and the markets they serve, and that governments have their own political incentives in choosing which cases to make public. The incidents on this site are accordingly mostly cryptocurrency thefts and attacks on South Korean and Western targets. An incident missing from the site may still have happened. A unit that appears in more reports is not necessarily the most active one.
+
+## How to check a claim {#verify}
+
+Every unit page ends with its references, each marked with its source type. When checking a claim, it helps to look at the following:
+
+- Which organisation made the statement, and whether the document is the original or a report of it.
+- When the finding was made, and whether a different account has appeared since.
+- Which level the attribution reaches.
+- Whether several sources in fact rest on the same upstream source.
+
+## Further reading {#reading}
+
+- Rid, Thomas, and Ben Buchanan (2015). "Attributing Cyber Attacks." *Journal of Strategic Studies* 38(1–2): 4–37. [doi:10.1080/01402390.2014.977382](https://doi.org/10.1080/01402390.2014.977382)
+- Egloff, Florian J. (2020a). "Contested public attributions of cyber incidents and the role of academia." *Contemporary Security Policy* 41(1): 55–81. [doi:10.1080/13523260.2019.1677324](https://doi.org/10.1080/13523260.2019.1677324)
+- Egloff, Florian J. (2020b). "Public attribution of cyber intrusions." *Journal of Cybersecurity* 6(1): tyaa012. [doi:10.1093/cybsec/tyaa012](https://doi.org/10.1093/cybsec/tyaa012)
+- Egloff, Florian J., and Max Smeets (2021). "Publicly attributing cyber attacks: a framework." *Journal of Strategic Studies* 46(3): 502–533 (2023). [doi:10.1080/01402390.2021.1895117](https://doi.org/10.1080/01402390.2021.1895117)
+- Jun, Jenny, Scott LaFoy, and Ethan Sohn (2015). *North Korea's Cyber Operations: Strategy and Responses.* Washington, DC: Center for Strategic and International Studies. [PDF](https://csis-website-prod.s3.amazonaws.com/s3fs-public/legacy_files/files/publication/151216_Cha_NorthKoreasCyberOperations_Web.pdf)

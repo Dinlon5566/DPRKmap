@@ -12,13 +12,6 @@
       url: 'https://home.treasury.gov/news/press-releases/sm473',
       type: 'ofac'
     },
-    'ofac-2018-09-13-sm481': {
-      title: 'Treasury Targets North Korea-Controlled Information Technology Companies in China and Russia (sm481) — company locations and CEO',
-      publisher: 'U.S. Department of the Treasury',
-      date: '2018-09-13',
-      url: 'https://home.treasury.gov/news/press-releases/sm481',
-      type: 'ofac'
-    },
     'ofac-2023-04-24-jy1435': {
       title: 'Treasury Targets Actors Facilitating Illicit DPRK Financial Activity in Support of Weapons Programs (jy1435)',
       publisher: 'U.S. Department of the Treasury',

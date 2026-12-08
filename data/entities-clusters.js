@@ -80,7 +80,7 @@
     'holyghost': {
       names: { zh: 'H0lyGh0st（Storm-0530）', en: 'H0lyGh0st (Storm-0530)' },
       short: { zh: 'H0lyGh0st', en: 'H0lyGh0st' },
-      aliases: ['DEV-0530', 'Storm-0530', 'HolyGhost', 'Holy Ghost'],
+      aliases: ['DEV-0530', 'Storm-0530', 'HolyGhost'],
       category: 'apt',
       descriptions: {
         zh: 'Microsoft 追蹤的北韓勒索軟體集團，自稱 H0lyGh0st，2022 年 7 月公開時的代號是 DEV-0530，2023 年起改稱 Storm-0530。H0lyGh0st 自 2021 年 6 月起開發並使用同名勒索軟體，2021 年 9 月起入侵多國的中小企業，包括製造業、銀行、學校與活動籌辦公司。作案時先竊取資料再加密，威脅受害者若不支付 1.2 到 5 枚比特幣，即公開資料或通知受害者的客戶。\n\nMicrosoft 認為 H0lyGh0st 與 Andariel（Microsoft 稱 Onyx Sleet，舊稱 PLUTONIUM）「可能有部分重疊」：雙方有通訊往來、共用基礎設施，H0lyGh0st 並使用了僅見於 Andariel 的工具。但 Microsoft 也指出兩者為不同的群組，作業節奏、目標與手法都不一樣，並提到可能是成員私下兼差牟利。美國與南韓 2023 年的聯合警示將 H0lyGh0st 與 Maui 並列為北韓自行開發的勒索軟體。',

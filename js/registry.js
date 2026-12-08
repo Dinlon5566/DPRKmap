@@ -130,6 +130,53 @@
     return DPRK;
   };
 
+  /**
+   * DPRK.addCodenames('kimsuky', [{ name: 'Emerald Sleet', by: 'Microsoft', note?: {zh, en}, sources: [...] }, ...])
+   * Vendor code names for an entity, with the vendor that coined each one. Kept apart from `aliases`
+   * (which stay plain strings for search); finalize() also adds every code name to the entity's aliases.
+   */
+  DPRK.codenames = [];
+  DPRK.addCodenames = function (entityId, list) {
+    if (typeof entityId !== 'string' || !entityId) throw new Error('addCodenames expects an entity id string');
+    if (!Array.isArray(list)) throw new Error('addCodenames(' + entityId + ') expects an array');
+    list.forEach(function (c) {
+      if (!isObj(c) || typeof c.name !== 'string' || !c.name || typeof c.by !== 'string' || !c.by) {
+        throw new Error('addCodenames(' + entityId + '): each item needs name and by');
+      }
+      DPRK.codenames.push({ entityId: entityId, name: c.name, by: c.by, note: c.note, sources: Array.isArray(c.sources) ? c.sources.slice() : [] });
+    });
+    DPRK.addPatch(entityId, { aliases: list.map(function (c) { return c.name; }) });
+    DPRK.finalized = false;
+    return DPRK;
+  };
+
+  /**
+   * DPRK.codenameList(entityId?) — code names with duplicates merged: one item per entityId + name
+   * (name compared case-insensitively), in registration order. Returns
+   * [{ entityId, name, by: [vendor, ...], note, sources }]; `by` keeps every vendor that registered the
+   * name, the first `note` wins, `sources` are the union. With an entityId, only that entity's names.
+   * Items whose entity does not exist are left out (the validator reports them as E17).
+   */
+  DPRK.codenameList = function (entityId) {
+    var out = [], byKey = {};
+    DPRK.codenames.forEach(function (c) {
+      if (entityId && c.entityId !== entityId) return;
+      if (!hasOwn.call(DPRK.entities, c.entityId)) return;
+      var k = c.entityId + '|' + String(c.name).toLowerCase();
+      var item = byKey[k];
+      if (!item) {
+        item = byKey[k] = { entityId: c.entityId, name: c.name, by: [], note: c.note, sources: [] };
+        out.push(item);
+      }
+      if (item.by.indexOf(c.by) < 0) item.by.push(c.by);
+      if (!item.note && c.note) item.note = c.note;
+      var seen = {};
+      item.sources.forEach(function (s) { seen[key(s)] = true; });
+      (c.sources || []).forEach(function (s) { if (!seen[key(s)]) { seen[key(s)] = true; item.sources.push(s); } });
+    });
+    return out;
+  };
+
   /** DPRK.setKo({ id: '한글 이름', ... }) — supplies a Korean name for entities that have none (applied at finalize). */
   DPRK.koNames = {};
   DPRK.setKo = function (map) {

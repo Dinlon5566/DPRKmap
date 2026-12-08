@@ -56,3 +56,15 @@ DPRK.setKo({
   'komid': '조선광업개발무역회사',                     // MOFA-LIST ("강명철(Kang Myong Chol)(조선광업개발무역회사 총사장)"; 2024 row "주시리아 조선광업개발부역회사(KOMD) 대표" ties the name to KOMID)
   'kyonghung-it': '경흥정보기술교류사'                 // 국가정보원 발표 2024-02-14, via 경향신문 https://www.khan.co.kr/article/202402141141001
 });
+/* 2009–2015 時代新增的三個實體（data/background.js），checked 2026-12-08 against the PDF page images. */
+DPRK.setKo({
+  'gsd-operations-bureau': '총참모부 작전국',          // CSIS-2015 (Jun, LaFoy & Sohn) p. 46 heading "Operations Bureau (작전국)", under the GSD (총참모부, p. 45)
+  'rgb-7th-bureau': '후방지원국',                      // KINU-2023 p. 331 ("후방지원국(7국)")
+  'liaison-128': '128연락소'                           // CSIS-2015 p. 43 heading "414 Liaison Office and 128 Liaison Office" (Korean forms in parentheses)
+});
+/* 2025–2026 年的新名稱（checked 2026-12-08）。這三個實體已有 names.ko（舊名），setKo 不覆蓋既有值，
+ * 所以新名稱記為 aliases，並以時間軸說明改名經過，見 data/reorg.js 與 data/enrich.js：
+ *   rgb  정찰정보총국 — 통일부 대변인 2025-09-15, via 아주경제 https://www.ajunews.com/view/20250915112839695
+ *   mss  국가정보국   — 통일부 북한정보포털 권력기구도(政) https://nkinfo.unikorea.go.kr/nkp/pge/ps/jung.do?menuId=PO009
+ *   mps  사회안전성   — 같은 권력기구도 (내각 소속으로 표기)
+ */

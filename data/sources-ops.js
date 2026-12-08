@@ -40,6 +40,20 @@ DPRK.addSources({
     url: 'https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks',
     type: 'gov'
   },
+  'other-mofa-kr-2025-01-14-crypto-joint-statement': {
+    title: '북한 암호화폐 탈취 및 민관 협력에 대한 한미일 공동성명(1.14)',
+    publisher: 'Ministry of Foreign Affairs, Republic of Korea (joint statement of the ROK, the US and Japan)',
+    date: '2025-01-14',
+    url: 'https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=375801',
+    type: 'gov'
+  },
+  'other-fsa-jp-2022-10-14-lazarus': {
+    title: '北朝鮮当局の下部組織とされるラザルスと呼称されるサイバー攻撃グループによる暗号資産関連事業者等を標的としたサイバー攻撃について（注意喚起）',
+    publisher: 'Financial Services Agency, National Police Agency and National center of Incident readiness and Strategy for Cybersecurity (Japan)',
+    date: '2022-10-14',
+    url: 'https://www.fsa.go.jp/news/r4/sonota/20221014/20221014.pdf',
+    type: 'gov'
+  },
   'other-mirage-2025-01-15-joint-statement': {
     title: 'US Condemns North Korean Crypto Thefts, Urges Unity (reprint of the US–Japan–ROK joint statement of 14 January 2025)',
     publisher: 'Mirage News (republishing the US Department of State)',
@@ -211,5 +225,28 @@ DPRK.addSources({
     date: '2025-07-01',
     url: 'https://www.bleepingcomputer.com/news/security/us-disrupts-north-korean-it-worker-laptop-farm-scheme-in-16-states/',
     type: 'media'
+  },
+
+  /* ---------- FBI 原始聲明（2026-12-08 以瀏覽器開啟核對） ---------- */
+  'other-fbi-2023-01-23-harmony': {
+    title: 'FBI Confirms Lazarus Group Cyber Actors Responsible for Harmony\'s Horizon Bridge Currency Theft',
+    publisher: 'FBI National Press Office',
+    date: '2023-01-23',
+    url: 'https://www.fbi.gov/news/press-releases/fbi-confirms-lazarus-group-cyber-actors-responsible-for-harmonys-horizon-bridge-currency-theft',
+    type: 'gov'
+  },
+  'other-fbi-2023-08-22-tradertraitor-funds': {
+    title: 'FBI Identifies Cryptocurrency Funds Stolen by DPRK',
+    publisher: 'Federal Bureau of Investigation',
+    date: '2023-08-22',
+    url: 'https://www.fbi.gov/news/press-releases/fbi-identifies-cryptocurrency-funds-stolen-by-dprk',
+    type: 'gov'
+  },
+  'other-fbi-2023-09-06-stake': {
+    title: 'FBI Identifies Lazarus Group Cyber Actors as Responsible for Theft of $41 Million from Stake.com',
+    publisher: 'Federal Bureau of Investigation',
+    date: '2023-09-06',
+    url: 'https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom',
+    type: 'gov'
   }
 });

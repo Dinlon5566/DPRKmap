@@ -182,7 +182,7 @@
       loc('中國', 'China', '美國財政部指出，Park Jin Hyok 等人自北韓、中國等地發動攻擊。', 'US Treasury says Park Jin Hyok and his co-conspirators operated from North Korea, China and elsewhere.', ['ofac-2018-09-06-park'])
     ],
     people: [
-      person('Park Jin Hyok (박진혁)', '替朝鮮博覽會合資公司工作的程式設計師。美國 2018 年制裁並起訴，2021 年追加起訴，南韓 2023 年制裁', 'Programmer who worked for Chosun Expo. Sanctioned and charged by the US in 2018, charged again in 2021 and sanctioned by South Korea in 2023', 'both', ['ofac-2018-09-06-park', 'doj-2018-park', 'doj-2021-02-17', ROK2302])
+      person('Park Jin Hyok (박진혁)', '任職於朝鮮博覽會合資公司的程式設計師。美國 2018 年制裁並起訴，2021 年追加起訴，南韓 2023 年制裁，澳洲 2025 年制裁', 'Programmer who worked for Chosun Expo. Sanctioned and charged by the US in 2018, charged again in 2021, sanctioned by South Korea in 2023 and by Australia in 2025', 'both', ['ofac-2018-09-06-park', 'doj-2018-park', 'doj-2021-02-17', ROK2302, 'other-dfat-2025-11-06-listings'])
     ]
   });
 
@@ -194,7 +194,7 @@
         summary: P('美國財政部指稱，中國的場外交易商 Wu Huihui 為北韓網路行為者將竊得的加密貨幣兌換為法幣，香港的 Cheng Hung Man 則利用掩護公司協助其進入美國金融體系。', 'US Treasury alleges that China-based over-the-counter trader Wu Huihui converted stolen cryptocurrency into cash for DPRK cyber actors, and that Hong Kong-based Cheng Hung Man used front companies to help them reach the US financial system.') }
     ],
     people: [
-      person('Park Jin Hyok (박진혁)', '美國起訴書指稱的偵察總局網路單位成員，美國 2018 年、南韓 2023 年制裁', 'Alleged member of RGB cyber units in US indictments, sanctioned by the US in 2018 and South Korea in 2023', 'both', ['doj-2021-02-17', 'ofac-2018-09-06-park', ROK2302]),
+      person('Park Jin Hyok (박진혁)', '美國起訴書指稱的偵察總局網路單位成員，美國 2018 年、南韓 2023 年、澳洲 2025 年制裁', 'Alleged member of RGB cyber units in US indictments, sanctioned by the US in 2018, South Korea in 2023 and Australia in 2025', 'both', ['doj-2021-02-17', 'ofac-2018-09-06-park', ROK2302, 'other-dfat-2025-11-06-listings']),
       person('Jon Chang Hyok (전창혁)', '美國 2021 年起訴書指稱的偵察總局網路單位成員', 'Alleged member of RGB cyber units, charged by the US in 2021', 'indicted', ['doj-2021-02-17']),
       person('Kim Il (김일)', '美國 2021 年起訴書指稱的偵察總局網路單位成員', 'Alleged member of RGB cyber units, charged by the US in 2021', 'indicted', ['doj-2021-02-17']),
       person('Wu Huihui', '中國的場外加密貨幣交易商，美國 2023 年以支援 Lazarus 為由制裁', 'China-based over-the-counter crypto trader, sanctioned by the US in 2023 for supporting Lazarus', 'sanctioned', ['ofac-2023-04-24-jy1435']),
@@ -294,7 +294,7 @@
   DPRK.addPatch('junggongchon', {
     sources: [SEKOIA],
     locations: [
-      loc('坦尚尼亞', 'Tanzania', '2025 年的多邊制裁監督報告與 Sekoia 都說其 IT 團隊派駐當地，報告還說可能有其他非洲國家。', 'Both the 2025 multilateral sanctions-monitoring report and Sekoia place its IT team there, and the report adds possibly other African countries.', [M('p. 22'), SEKOIA])
+      loc('坦尚尼亞', 'Tanzania', '2025 年的多邊制裁監督報告指出其 IT 團隊派駐當地，並稱可能也派駐其他非洲國家。Sekoia 轉述該報告的這項說法。', 'The 2025 multilateral sanctions-monitoring report places its IT team there and adds that it may also operate in other African countries. Sekoia repeats this from the report.', [M('p. 22'), SEKOIA])
     ]
   });
 
@@ -422,18 +422,18 @@
   });
 
   DPRK.addPatch('yanbian-silverstar', {
-    sources: ['ofac-2018-09-13-sm481', 'doj-2024-12-11-silverstar', 'other-rok-2023-03-21-sanctions'],
+    sources: ['ofac-2018-09-13', 'doj-2024-12-11-silverstar', 'doj-2024-12-12-silverstar-pr', 'other-rok-2023-03-21-sanctions'],
     legal: [
       { kind: 'indictment', title: 'United States v. Jong Song Hwa et al. (E.D. Mo.): 14 Yanbian Silverstar and Volasys Silverstar personnel', date: '2024-12-11', jurisdiction: 'US (E.D. Mo.)',
-        sources: ['doj-2024-12-11-silverstar'],
-        summary: P('起訴書指稱，2017-04 到 2023-03 間，兩家公司的北韓 IT 工作者冒用美國人身分接案，並要求每人每月至少替北韓賺 1 萬美元。', 'The indictment alleges that from April 2017 to March 2023 the two companies\' North Korean IT workers used US persons\' identities to win work, each expected to earn at least US$10,000 a month for the DPRK.') },
+        sources: ['doj-2024-12-11-silverstar', 'doj-2024-12-12-silverstar-pr'],
+        summary: P('起訴書指稱，2017-04 至 2023-03 間，兩家公司的北韓 IT 工作者冒用美國人身分接案，兩家公司共僱用至少 130 名北韓 IT 工作者。起訴書並指稱，共謀者在約六年間賺取至少 8,800 萬美元，且每人每月須至少為北韓賺取 1 萬美元。美國司法部 2024-12-12 的新聞稿則稱部分共謀者受上級要求每月至少賺取 1 萬美元。', 'The indictment alleges that from April 2017 to March 2023 the two companies\' North Korean IT workers used US persons\' identities to win work, and that the two companies together employed at least 130 North Korean IT workers. It further alleges that the conspirators earned at least US$88 million over about six years and that each was expected to earn at least US$10,000 a month for the DPRK. The Justice Department release of 12 December 2024 says some of the conspirators were required by their superiors to earn at least US$10,000 a month.') },
       { kind: 'sanction', title: 'ROK independent sanctions: Yanbian Silverstar CEO Jong Song Hwa', date: '2023-03-21', jurisdiction: 'ROK', sources: ['other-rok-2023-03-21-sanctions'] }
     ],
     locations: [
-      loc('中國吉林', 'Jilin, China', '美國財政部 2018 年的公告寫它設在吉林。', 'The 2018 US Treasury release describes it as Jilin-based.', ['ofac-2018-09-13-sm481'])
+      loc('中國吉林', 'Jilin, China', '美國財政部 2018 年的公告載明該公司設於吉林。', 'The 2018 US Treasury release describes it as Jilin-based.', ['ofac-2018-09-13'])
     ],
     people: [
-      person('Jong Song Hwa (정성화)', '延邊銀星與 Volasys Silverstar 的「派遣團代表」（領導人）。美國 2018 年制裁、2024 年起訴，南韓 2023 年制裁', '"Mission Representative" (leader) of Yanbian Silverstar and Volasys Silverstar. Sanctioned by the US in 2018, charged in 2024, sanctioned by South Korea in 2023', 'both', ['ofac-2018-09-13-sm481', 'doj-2024-12-11-silverstar', 'other-rok-2023-03-21-sanctions']),
+      person('Jong Song Hwa (정성화)', '延邊銀星與 Volasys Silverstar 的「派遣團代表」（領導人）。美國 2018 年制裁、2024 年起訴，南韓 2023 年制裁', '"Mission Representative" (leader) of Yanbian Silverstar and Volasys Silverstar. Sanctioned by the US in 2018, charged in 2024, sanctioned by South Korea in 2023', 'both', ['ofac-2018-09-13', 'doj-2024-12-11-silverstar', 'other-rok-2023-03-21-sanctions']),
       person('Kim Ryu Song (김류성)', '美國起訴書稱他是延邊銀星「總裁」，美國 2024 年起訴，南韓 2024 年制裁', 'Named "President" of Yanbian Silverstar in the US indictment, charged by the US and sanctioned by South Korea in 2024', 'both', ['doj-2024-12-11-silverstar', 'other-rok-mofa-2024-12-26-it']),
       person('Rim Un Chol', '起訴書稱他是延邊銀星的「派遣團長」，管理中國境內至少 50 名 IT 工作者，2024 年遭美國起訴', 'Named in the indictment as a Yanbian Silverstar "Delegation Leader" managing at least 50 IT workers in China. Charged by the US in 2024', 'indicted', ['doj-2024-12-11-silverstar']),
       person('Kim Mu Rim', '起訴書稱他是延邊銀星的「派遣團長」，管理中國境內至少 50 名 IT 工作者，2024 年遭美國起訴', 'Named in the indictment as a Yanbian Silverstar "Delegation Leader" managing at least 50 IT workers in China. Charged by the US in 2024', 'indicted', ['doj-2024-12-11-silverstar'])
@@ -441,17 +441,17 @@
   });
 
   DPRK.addPatch('volasys-silverstar', {
-    sources: ['ofac-2018-09-13-sm481', 'doj-2024-12-11-silverstar'],
+    sources: ['ofac-2018-09-13', 'doj-2024-12-11-silverstar'],
     legal: [
       { kind: 'indictment', title: 'United States v. Jong Song Hwa et al. (E.D. Mo.): 14 Yanbian Silverstar and Volasys Silverstar personnel', date: '2024-12-11', jurisdiction: 'US (E.D. Mo.)',
         sources: ['doj-2024-12-11-silverstar'] }
     ],
     locations: [
-      loc('俄羅斯海參崴', 'Vladivostok, Russia', '美國財政部稱它是延邊銀星設在海參崴的姊妹公司。', 'US Treasury calls it Yanbian Silverstar\'s Vladivostok-based sister company.', ['ofac-2018-09-13-sm481'])
+      loc('俄羅斯海參崴', 'Vladivostok, Russia', '美國財政部稱該公司為延邊銀星設於海參崴的姊妹公司。', 'US Treasury calls it Yanbian Silverstar\'s Vladivostok-based sister company.', ['ofac-2018-09-13'])
     ],
     people: [
       person('Ri Kyong Sik', '美國起訴書稱他是 Volasys Silverstar「總裁」，2024 年遭美國起訴', 'Named "President" of Volasys Silverstar in the US indictment, charged by the US in 2024', 'indicted', ['doj-2024-12-11-silverstar']),
-      person('Jong Song Hwa (정성화)', '兩家公司共同的「派遣團代表」，詳見延邊銀星', 'Shared "Mission Representative" of both companies. See Yanbian Silverstar', 'both', ['doj-2024-12-11-silverstar', 'ofac-2018-09-13-sm481'])
+      person('Jong Song Hwa (정성화)', '兩家公司共同的「派遣團代表」，詳見延邊銀星', 'Shared "Mission Representative" of both companies. See Yanbian Silverstar', 'both', ['doj-2024-12-11-silverstar', 'ofac-2018-09-13'])
     ]
   });
 

@@ -11,7 +11,7 @@
     "apt38-bluenoroff": {
       names: { zh: "APT38 / Bluenoroff", en: "APT38 / Bluenoroff" },
       short: { zh: "APT38", en: "APT38" },
-      aliases: ["APT38", "Bluenoroff", "BlueNoroff", "Stardust Chollima", "COPERNICIUM"],
+      aliases: ["APT38", "Bluenoroff", "Stardust Chollima"],
       category: "apt",
       descriptions: {
         zh: "以金融機構為主要目標、以牟利為目的的北韓國家支持駭客群集。FireEye／Mandiant 於 2018-10 正式命名 APT38，指出該群集至少自 2014 年起入侵 13 國 16 個以上組織，多為銀行與 SWIFT 相關系統。業界另稱 Bluenoroff，Microsoft 則將 BlueNoroff 歸入 Sapphire Sleet，即 Microsoft 對 CryptoCore 的稱呼。\n\n美國財政部 OFAC 於 2019-09-13 將 Bluenoroff 列為 Lazarus Group 的子群並制裁，Lazarus Group 則隸屬偵察總局第 3 局 110 研究所。偵察總局在 2016–2017 年另組加密貨幣竊取團隊。2025 年的多邊制裁監督報告認為，過去統稱 APT38／Bluenoroff 的活動，實為 TraderTraitor 與 CryptoCore 兩個 APT。",
@@ -244,7 +244,6 @@
   });
 
   DPRK.addPatch("mnd", {
-    aliases: ["Ministry of the People's Armed Forces", "MPAF", "KPe.054"],
     timeline: [
       { date: "2017-12-22", zh: "UNSCR 2397 將人民武力省列入 1718 制裁名單（KPe.054）。", en: "UNSCR 2397 adds the Ministry of the People's Armed Forces to the 1718 list (KPe.054).", sources: ["unsc-res-2397", "unsc-1718-list"], confidence: "confirmed" },
       { date: "2020", zh: "人民武力省改名國防省。UN 名單目前以國防省為正名，人民武力省為舊名。", en: "The MPAF is renamed Ministry of National Defence. The UN list now uses MND, with MPAF as the former name.", sources: ["unsc-1718-list"], confidence: "reported" }
@@ -360,7 +359,7 @@
 
   /* 下列為 D 擁有的歷史 id（若 D 移除該 id，validator 會報 E14） */
   DPRK.addPatch("lazarus", {
-    aliases: ["Hidden Cobra"],
+    aliases: [],
     timeline: [
       { date: "2018-09-06", zh: "美國對 Park Jin Hyok 的刑事告訴稱其所屬駭客團隊即私部門所稱 Lazarus Group。", en: "The US complaint against Park Jin Hyok calls his team the 'Lazarus Group' known to the private sector.", sources: ["doj-2018-park"], confidence: "confirmed" },
       { date: "2019-09-13", zh: "OFAC 制裁 Lazarus Group，稱其隸屬偵察總局第 3 局 110 研究所。", en: "OFAC designates the Lazarus Group as subordinate to the 110th Research Center, 3rd Bureau of the RGB.", sources: ["ofac-2019-09-13"], confidence: "confirmed" },

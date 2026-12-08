@@ -385,7 +385,7 @@
 
     'apt37': {
       names: { zh: 'APT37', en: 'APT37' },
-      aliases: ['Scarcruft', 'ScarCruft', 'InkySquid', 'Reaper', 'Ricochet Chollima', 'TA-RedAnt'],
+      aliases: ['ScarCruft', 'InkySquid', 'Reaper', 'Ricochet Chollima', 'TA-RedAnt'],
       category: 'apt',
       descriptions: {
         zh: '國家保衛省轄下的 APT，報告寫作 Scarcruft。長期以間諜行動鎖定脫北者社群、人權組織與南韓政府，曾入侵廣告公司伺服器，並利用 IE 零時差漏洞鎖定國安官員與北韓相關 NGO。',
@@ -398,7 +398,7 @@
 
     'mnd': {
       names: { zh: '國防省', en: 'Ministry of National Defence' },
-      aliases: ['MND', 'Ministry of National Defense',"Ministry of the People's Armed Forces (MPAF, former name)", '人民武力省（舊稱）', 'KPe.054'],
+      aliases: ['MND', 'Ministry of National Defense', "Ministry of the People's Armed Forces", 'MPAF', '人民武力省（舊稱）', 'KPe.054'],
       category: 'organ',
       descriptions: {
         zh: '國務委員會下的機關，負責朝鮮人民軍的一般行政與後勤。參與國指認其底下有多個 IT 工作者組織，團隊在北韓境內，也派往坦尚尼亞、俄羅斯、寮國、中國等地：53 局以掩護公司經營 IT 團隊，61 局控制 Chinyong。\n\n2017-12-22 由 UNSCR 2397 列名，當時名稱為人民武力省。',
@@ -813,7 +813,7 @@
         zh: '同時從事 IT 工作與惡意網路活動、疑似隸屬軍需工業部的 IT 工作者單位。報告正文並無對應段落，亦未指明為何單位。\n\n產業界對北韓遠端 IT 工作者整體活動另有命名：Microsoft 稱之為 Jasper Sleet（舊稱 Storm-0287），至少自 2020 年初追蹤。這個名稱指的是橫跨各派遣機關的行為模式，並非單一機關：冒用或租用身分、假 LinkedIn／GitHub 檔案、AI 換臉與變聲、筆電農場、VPN 與遠端管理工具。美國司法部的「DPRK RevGen: Domestic Enabler Initiative」針對的正是這類活動與在美協助者，並在 2025-01 與 2025-06 分兩波展開起訴與搜索。下方的手法、起訴書與外部情資即來自這些跨機關的追蹤。',
         en: 'An IT-worker unit that also conducts malicious cyber activity and is suspected to belong to the Munitions Industry Department. The report text has no matching passage and does not say which unit this is.\n\nIndustry tracks the DPRK remote IT-worker activity as a whole under its own names: Microsoft calls it Jasper Sleet (formerly Storm-0287), tracked since at least early 2020. That is not one agency but a behaviour pattern shared by delegations across ministries: stolen or rented identities, fake LinkedIn and GitHub profiles, AI face-swapping and voice changing, laptop farms, VPNs and remote-management tools. The US Justice Department\'s "DPRK RevGen: Domestic Enabler Initiative" targets exactly this activity and its US-based enablers, with waves of indictments and searches in January and June 2025. The TTPs, legal actions and intel below come from that cross-agency tracking.'
       },
-      aliases: ['Jasper Sleet (Microsoft)', 'Storm-0287', 'DPRK remote IT workers'],
+      aliases: ['Storm-0287', 'DPRK remote IT workers'],
       sources: [M('p. 13'), 'other-microsoft-2025-jasper-sleet', 'doj-2025-06-30', 'doj-2025-01-23'],
       related: ['mid', 'korea-sobaeksu', 'korea-sinjin', 'chinyong'],
       notesRef: 's1 Figure 1 p.13 (no text counterpart)'
@@ -959,7 +959,7 @@
 
     'contagious-interview': {
       names: { zh: 'Contagious Interview', en: 'Contagious Interview' },
-      aliases: ['CL-STA-0240', 'DeceptiveDevelopment', 'Tenacious Pungsan', 'DEV#POPPER', 'PurpleBravo', 'Famous Chollima (partial)'],
+      aliases: ['CL-STA-0240', 'DeceptiveDevelopment', 'Tenacious Pungsan', 'DEV#POPPER', 'PurpleBravo'],
       category: 'apt',
       descriptions: {
         zh: '一系列假招募網路行動：行為者扮成招募人員，寄出夾帶惡意 npm 套件的假程式測驗，對象特別是加密貨幣產業的開發者，目的是創收。報告列為「隸屬未確認」。',
@@ -975,7 +975,7 @@
 
     'wagemole': {
       names: { zh: 'Wagemole', en: 'Wagemole' },
-      aliases: ['CL-STA-0241', 'Famous Chollima (partial)'],
+      aliases: ['CL-STA-0241'],
       category: 'mixed',
       descriptions: {
         zh: '可能由相關北韓 IT 工作者進行的行動，使用 Contagious Interview 的變體，製作假職缺廣告與技能測驗頁面。Wagemole 與 Contagious Interview 互為鏡像，一個扮招募方，一個扮求職方。駐俄的 Umnal 派遣團中有一名成員可能與該行動有關。',

@@ -143,6 +143,9 @@ SVG id 指編者依 MSMT/2025/2 報告 Figure 1 重繪之 SVG（未隨網站發�
 | `myongan-company` | Myongan Company | additions | 軍需工業部下屬，南韓 2024-05-24 制裁 |
 | `korea-kumjong` | Korea Kumjong Economic Information Technology Exchange Company | additions | 推測掛在 313 總局下（南韓 2024-12-26） |
 | `kpa-gpb` | 人民軍總政治局 KPA General Political Bureau | additions | Korea Sinjin 的上級（OFAC 2025-08-27） |
+| `gsd-operations-bureau` | 總參謀部作戰局 GSD Operations Bureau | background | 只在 2009–2015；CSIS 2014、2015 |
+| `rgb-7th-bureau` | 偵察總局第 7 局（後方支援局） | background | 只在 2009–2015；CSIS 2015、KINU 2023 |
+| `liaison-128` | 128 聯絡所 128 Liaison Office | background | 只在 2009–2015；上級各來源不同，disputed |
 
 ### 廠商獨立追蹤的群集（`data/entities-clusters.js`）
 
@@ -157,7 +160,7 @@ SVG id 指編者依 MSMT/2025/2 報告 Figure 1 重繪之 SVG（未隨網站發�
 
 - `finance`：`foreign-trade-bank`、`kkbc`、`first-credit-bank`、`ryujong-credit-bank`、`korea-daesong-bank`
 - `unplaced`：`komid`、`korea-songkwang`、`korea-saenal`、`fftdc`
-- `laundering`：`blender-io`、`tornado-cash`、`sinbad-io`、`otc-traders-china`、`huione-group`、`garantex`
+- `laundering`：`blender-io`、`tornado-cash`、`sinbad-io`、`otc-traders-china`、`huione-group`、`garantex`、`chipmixer`、`railgun`（後兩者定義於 `data/crypto-2026.js`，只在 2016–2023）
 - `foreign`：`us-laptop-farms`、`taggcar`、`asatryan-llc`、`fortuna-llc`、`quangvietdnbg`、`wang-shell-companies`
 - `partners`：`play-ransomware`、`qilin-ransomware`
 

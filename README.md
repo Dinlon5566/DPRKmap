@@ -44,6 +44,8 @@ index.html                  頁面與固定的 <script> 載入順序（順序是
 site.json                   首頁 <head> 的文字（站名、標題、描述）、baseUrl、作者、dateModified，以及 analyticsId（Google Analytics 評估 ID，留空就不加追蹤碼）
 en/index.html               組織圖的英文入口頁（由 index.html 產生）
 units.html、en/units.html   中英文單位索引（產生）
+methods.html、codenames.html、flow.html（及 en/）  方法與限制、廠商代號對照表、資金流向三個閱讀頁（產生）
+content/                    三個閱讀頁的內文（content/<頁>.<語言>.txt）與廠商命名慣例說明（codename-vendors.json）
 unit/、en/unit/             每個單位的中英文靜態頁面（產生）
 sitemap.xml                 只在 site.json 設了 baseUrl 時產生
 css/pages.css               靜態單位頁面與索引的樣式
@@ -82,6 +84,13 @@ data/corroboration.js       佐證補充：替原本只有單一來源的單位�
 data/ops.js                 重大行動與事件（含損失金額與歸因來源）、攻擊對象（產業、國家與地區）
 data/enrich.js              有爭議或歸因薄弱的事件（標示「有爭議／有報導」）與內容單薄機關的背景補充
 data/history-apt.js         替 Temp.Hermit、APT38、Andariel、APT37、Konni 補上 2009–2015 年的時間軸、行動與情資
+data/sources-reorg.js、data/reorg.js                   2025–2026 年的機關改名與改組（偵察情報總局、國家情報局）
+data/sources-crypto-2026.js、data/crypto-2026.js       2025–2026 年的加密貨幣竊案、洗錢服務與各家統計
+data/sources-official-2026.js、data/official-2026.js   2023–2026 年的起訴、沒收、制裁與 IT 工作者公告
+data/sources-vendor-2026.js、data/vendor-2026.js       2025–2026 年的資安廠商研究與群集歸屬的分歧
+data/sources-background.js、data/background.js         早期組織、戰略演變與人力估計的背景補充
+data/sources-codenames.js、data/codenames.js           廠商代號對照：每個代號由哪一家廠商命名（DPRK.addCodenames）
+data/sources-ops-history.js、data/ops-history.js       2009–2024 年補收的重大事件
 data/names-ko.js            韓文名稱補充（僅收可在官方韓文來源查證者）
 data/era-*.js               四個時代的節點、關係、變化與注意事項
 data/_fixture.js            開發用假資料（不載入；validator --fixture 用）

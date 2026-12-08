@@ -35,7 +35,7 @@
       "name": "DPRK Cyber Operations Org Chart",
       "url": "https://dinlon5566.com/DPRKmap/en/"
     },
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-08",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -92,7 +92,23 @@
 </header>
 <section class="sec sec-aliases" aria-labelledby="h-aliases">
 <h2 id="h-aliases">Aliases</h2>
-<ul class="alias-list"><li class="chip alias">AppleJeus</li><li class="chip alias">Gleaming Pisces</li><li class="chip alias">UNC4736</li><li class="chip alias">Golden Chollima</li><li class="chip alias">Storm-0139</li><li class="chip alias">Storm-1222</li><li class="chip alias">UNC1720</li></ul>
+<ul class="alias-list"><li class="chip alias">AppleJeus</li></ul>
+</section>
+<section class="sec sec-codenames" aria-labelledby="h-codenames">
+<h2 id="h-codenames">Vendor code names</h2>
+<p class="help">Names that security vendors give to activity linked to this unit. Each vendor draws its own boundaries.</p>
+<ul class="cn-list">
+<li><span class="cn-name">Golden Chollima</span> <span class="cn-by">CrowdStrike</span><span class="cn-note">CrowdStrike says it grew out of Labyrinth Chollima.</span></li>
+<li><span class="cn-name">UNC1720</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Mandiant wrote UNC1720 (AppleJeus) in 2023 and noted that its tools overlap with TEMP.Hermit.</span></li>
+<li><span class="cn-name">UNC4736</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Mandiant assesses with moderate confidence that it is related to AppleJeus activity. The 3CX and Trading Technologies supply-chain compromises are attributed to it.</span></li>
+<li><span class="cn-name">Citrine Sleet</span> <span class="cn-by">Microsoft</span></li>
+<li><span class="cn-name">DEV-0139</span> <span class="cn-by">Microsoft</span><span class="cn-note">Microsoft&#39;s 2022 provisional name, tracked as Citrine Sleet since April 2023.</span></li>
+<li><span class="cn-name">Storm-0139</span> <span class="cn-by">Microsoft</span><span class="cn-note">A temporary Microsoft number for a developing cluster, given in the other-names column of its naming table.</span></li>
+<li><span class="cn-name">Storm-1222</span> <span class="cn-by">Microsoft</span><span class="cn-note">A temporary Microsoft number for a developing cluster, given in the other-names column of its naming table.</span></li>
+<li><span class="cn-name">Gleaming Pisces</span> <span class="cn-by">Palo Alto Unit 42</span></li>
+<li><span class="cn-name">UTA0040</span> <span class="cn-by">Volexity</span><span class="cn-note">Volexity&#39;s provisional name for the actor behind the 2023 3CX supply-chain compromise, later updated to an attribution to Lazarus.</span></li>
+</ul>
+<p class="small"><a href="../codenames.html">All vendor code names</a></p>
 </section>
 <section class="sec sec-desc" aria-labelledby="h-desc">
 <h2 id="h-desc">Description</h2>
@@ -124,7 +140,8 @@
 <ul class="items">
 <li class="item"><div class="item-head"><span class="item-date">2023-03</span> <span class="item-title">3CX software supply-chain compromise</span> <span class="chip conf conf-reported" title="Credible vendor, media or ROK NIS">Reported</span></div><p class="item-body">A trojanised build of the 3CX desktop VoIP app was pushed to users. Mandiant traced the entry point to a tampered copy of Trading Technologies&#39; X_TRADER trading software installed at 3CX. It was the first software supply-chain attack seen to lead to another. Mandiant attributes it to UNC4736 and links that cluster to the AppleJeus operation with moderate confidence.</p></li>
 <li class="item"><div class="item-head"><span class="item-date">2024-08</span> <span class="item-title">Chromium zero-day exploitation (CVE-2024-7971)</span> <span class="chip conf conf-reported" title="Credible vendor, media or ROK NIS">Reported</span></div><p class="item-body">On 19 August 2024 Microsoft found Citrine Sleet exploiting CVE-2024-7971, a zero-day in Chromium&#39;s V8 engine, chained with a Windows kernel flaw to escape the sandbox. The attacks chiefly targeted the cryptocurrency sector and people managing crypto assets. Microsoft has medium confidence it was Citrine Sleet and high confidence it was a North Korean actor.</p></li>
-<li class="item"><div class="item-head"><span class="item-date">2024-10</span> <span class="item-title">Radiant Capital theft</span> <span class="chip loss">about US$50 million</span></div><p class="item-body">Posing on Telegram as a former contractor, attackers sent a developer a zipped PDF carrying a backdoor. Infected machines then signed fraudulent transactions during a multi-signature process, and on 16 October 2024 the lending platform Radiant Capital lost about US$50 million. Mandiant attributes it with high confidence to UNC4736 (Citrine Sleet), and the US and South Korea formally attributed it to the DPRK in January 2025.</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2024-10</span> <span class="item-title">Radiant Capital theft</span> <span class="chip loss">about US$50 million</span></div><p class="item-body">Posing on Telegram as a former contractor, attackers sent a developer a zipped PDF carrying a backdoor. Infected machines then signed fraudulent transactions during a multi-signature process, and on 16 October 2024 the lending platform Radiant Capital lost about US$50 million. Mandiant attributes it with high confidence to UNC4736 (Citrine Sleet). In the joint US–Japan–ROK statement of 14 January 2025, South Korea and the US, citing detailed industry analysis, formally attributed it to the DPRK without naming the group responsible.</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2026-04</span> <span class="item-title">Drift Protocol theft</span> <span class="chip loss">about US$280–286 million (estimates vary)</span> <span class="chip conf conf-reported" title="Credible vendor, media or ROK NIS">Reported</span></div><p class="item-body">On 1 April 2026 about US$280 million was drained from Drift Protocol, a trading platform on Solana, in about 12 minutes. From autumn 2025 the attackers posed as a quantitative trading firm and met Drift contributors at industry events in several countries. After about six months they got Security Council multisig members to pre-sign transactions that looked routine but carried hidden admin authorisations, then used Solana&#39;s durable-nonce feature to execute them later. Drift and the security team SEAL 911 assessed with medium-high confidence that the same North Korean actors behind the 2024 Radiant Capital theft were responsible, a case Mandiant attributes to UNC4736, also known as Citrine Sleet. TRM Labs assessed the perpetrators as a North Korean subgroup distinct from TraderTraitor, with the specific subgroup still under investigation. Elliptic linked the theft to North Korea without naming a subgroup. According to The Block, Mandiant had not made a formal attribution, and no government has publicly attributed it.</p></li>
 </ul>
 </section>
 <section class="sec sec-legal" aria-labelledby="h-legal">
@@ -188,6 +205,7 @@
 <li class="item"><span class="item-date">2024-08-30</span> <span class="item-body">Microsoft: Citrine Sleet exploited a Chromium zero-day. Other vendors call it AppleJeus, Labyrinth Chollima, UNC4736.</span></li>
 <li class="item"><span class="item-date">2024-12-06</span> <span class="item-body">Radiant Capital post-mortem: three developers&#39; devices were compromised. Signers saw normal transactions while malicious ones were signed, and about US$50 million was lost.</span></li>
 <li class="item"><span class="item-date">2026-01-29</span> <span class="item-body">Golden Chollima, which CrowdStrike splits off from Labyrinth Chollima, uses malware descended from the 2018 Jeus and its macOS version AppleJeus. It targets crypto and fintech firms in the US, Canada, South Korea, India and Western Europe with smaller thefts at a steadier tempo. It has also used Chromium zero-days and shares FudModule with the core Labyrinth Chollima. ATT&amp;CK maps the AppleJeus group to Citrine Sleet, so Golden Chollima corresponds to Citrine Sleet.</span></li>
+<li class="item"><span class="item-date">2026-05-14</span> <span class="item-body">CrowdStrike&#39;s 2026 financial-services report: GOLDEN CHOLLIMA used recruitment-themed lures to divert crypto assets and gained access to the cloud environments of fintech firms in Southeast Asia and Canada.</span></li>
 <li class="item"><span class="item-date">2026-11-18</span> <span class="item-body">Microsoft&#39;s naming table lists Storm-0139 and Storm-1222 among Citrine Sleet&#39;s other names.</span></li>
 </ul>
 </section>
@@ -213,16 +231,27 @@
 <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise; Suspected North Korean Actor Responsible</a><span class="ref-meta"> · Mandiant (Google Cloud Threat Intelligence) · 2023-04-20</span> <span class="chip stype">Vendor</span></li>
 <li><a href="https://www.microsoft.com/en-us/security/blog/2024/08/30/north-korean-threat-actor-citrine-sleet-exploiting-chromium-zero-day/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">North Korean threat actor Citrine Sleet exploiting Chromium zero-day</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2024-08-30</span> <span class="chip stype">Vendor</span></li>
 <li><a href="https://www.securityweek.com/radiant-capital-50-million-heist-blamed-on-north-korean-hackers/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">$50 Million Radiant Capital Heist Blamed on North Korean Hackers</a><span class="ref-meta"> · SecurityWeek · 2024-12-10</span> <span class="chip stype">Media</span></li>
+<li><a href="https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=375801" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">북한 암호화폐 탈취 및 민관 협력에 대한 한미일 공동성명(1.14)</a><span class="ref-meta"> · Ministry of Foreign Affairs, Republic of Korea (joint statement of the ROK, the US and Japan) · 2025-01-14</span> <span class="chip stype">Government</span></li>
 <li><a href="https://www.miragenews.com/us-condemns-north-korean-crypto-thefts-urges-1390549/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">US Condemns North Korean Crypto Thefts, Urges Unity (reprint of the US–Japan–ROK joint statement of 14 January 2025)</a><span class="ref-meta"> · Mirage News (republishing the US Department of State) · 2025-01-15</span> <span class="chip stype">Media</span></li>
+<li><a href="https://www.theblock.co/post/396361/drift-links-280-million-exploit-to-six-month-social-engineering-op-run-by-suspected-north-korean-actors" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Drift links $280 million exploit to six-month social engineering op run by suspected North Korean actors</a><span class="ref-meta"> · The Block (Zack Abrams) · 2026-04-05</span> <span class="chip stype">Media</span></li>
+<li><a href="https://www.trmlabs.com/resources/blog/north-korean-hackers-attack-drift-protocol-in-285-million-heist" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">North Korean Hackers Attack Drift Protocol In USD 285 Million Heist</a><span class="ref-meta"> · TRM Labs · 2026-04</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://www.trmlabs.com/resources/blog/north-korea-stole-76-of-all-crypto-hack-value-in-2026-with-just-two-attacks" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">North Korea Stole 76% of All Crypto Hack Value in 2026 — With Just Two Attacks</a><span class="ref-meta"> · TRM Labs · 2026-04-30</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://www.elliptic.co/insights/drift-protocol-exploited-for-286-million-in-suspected-dprk-linked-attack/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Drift Protocol exploited for $286 million in suspected DPRK-linked attack</a><span class="ref-meta"> · Elliptic · 2026-04-02</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://www.crowdstrike.com/adversaries/golden-chollima/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Golden Chollima Adversary Profile</a><span class="ref-meta"> · CrowdStrike · 2026-12-08</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Assessed Cyber Structure and Alignments of North Korea in 2023</a><span class="ref-meta"> · Mandiant (Google Cloud) · 2023-10-10</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2022/12/06/dev-0139-launches-targeted-attacks-against-the-cryptocurrency-industry/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">DEV-0139 launches targeted attacks against the cryptocurrency industry</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2022-12-06</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://unit42.paloaltonetworks.com/threat-assessment-north-korean-threat-groups-2024/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Threat Assessment: North Korean Threat Groups</a><span class="ref-meta"> · Palo Alto Networks Unit 42 · 2024-09-09</span> <span class="chip stype">Vendor</span></li>
+<li><a href="https://www.volexity.com/blog/2023/03/30/3cx-supply-chain-compromise-leads-to-iconic-incident/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">3CX Supply Chain Compromise Leads to ICONIC Incident</a><span class="ref-meta"> · Volexity · 2023-03-30</span> <span class="chip stype">Vendor</span></li>
 <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-048a" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">AppleJeus: Analysis of North Korea&#39;s Cryptocurrency Malware (AA21-048A)</a><span class="ref-meta"> · FBI, CISA, U.S. Department of the Treasury · 2021-02-17</span> <span class="chip stype">Government</span></li>
 <li><a href="https://medium.com/@RadiantCapital/radiant-capital-incident-update-e56d8c23829e" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Radiant Capital Incident Update</a><span class="ref-meta"> · Radiant Capital · 2024-12-06</span> <span class="chip stype">Media</span></li>
 <li><a href="https://attack.mitre.org/groups/G0032" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">Lazarus Group (G0032)</a><span class="ref-meta"> · MITRE ATT&amp;CK · 2025</span> <span class="chip stype">Academic</span></li>
+<li><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-2026-financial-services-threat-landscape-report/" target="_blank" rel="noopener noreferrer" title="Open source (new tab)">CrowdStrike 2026 Financial Services Threat Landscape Report: North Korean Adversaries Steal Billions in Digital Assets</a><span class="ref-meta"> · CrowdStrike · 2026-05-14</span> <span class="chip stype">Vendor</span></li>
 </ol>
 </section>
 </article>
 </main>
 <footer class="site-foot">
-<p><a href="../index.html">Open the interactive chart</a> · <a href="../units.html">Unit index</a></p>
+<nav class="foot-nav" aria-label="Site navigation"><ul><li><a href="../index.html">Open the interactive chart</a></li><li><a href="../units.html">Unit index</a></li><li><a href="../methods.html">Methods and limitations</a></li><li><a href="../codenames.html">Vendor code names</a></li><li><a href="../flow.html">Flow of funds</a></li></ul></nav>
 </footer>
 </body>
 </html>

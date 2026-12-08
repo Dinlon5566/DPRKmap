@@ -88,10 +88,10 @@
         T('約 9,100 萬美元（Chainalysis）', 'about US$91 million (Chainalysis)')),
       inc('2022-10',
         T('日本金融廳與警察廳點名 Lazarus 攻擊日本加密資產業者', 'Japan\'s police name Lazarus over attacks on Japanese crypto firms'),
-        T('日本警察廳與金融廳 2022-10-14 發布聯合警示，公開點名北韓的 Lazarus 多年來攻擊日本加密資產業者。手法是冒充公司高層寄送釣魚信，或透過社群網站接觸員工，誘使對方下載惡意程式後入侵網路。警察廳證實已有數起攻擊成功，但沒有公布受害公司與金額。',
-          'On 14 October 2022 Japan\'s National Police Agency and Financial Services Agency issued a joint alert publicly naming North Korea\'s Lazarus as behind years of attacks on Japanese crypto-asset businesses. The attackers sent phishing emails posing as company executives, or approached staff over social media, to get them to download malware and break into networks. The police confirmed several attacks had succeeded but named no victims or amounts.'),
+        T('日本金融廳、警察廳與內閣網路安全中心 2022-10-14 聯合發布警示，指出一個被稱為 Lazarus、據稱為北韓當局下屬組織的網路攻擊團體，以加密資產業者為目標。警示指出同類攻擊亦針對日本的加密資產交換業者，並稱「強烈推斷」日本相關業者多年來已成為該團體的攻擊目標。手法包括冒充目標企業高層寄送釣魚信，或以假帳號透過社群網站接觸員工，誘使對方下載惡意程式後入侵網路。警示未公布受害公司與金額。',
+          'On 14 October 2022 Japan\'s Financial Services Agency, National Police Agency and National center of Incident readiness and Strategy for Cybersecurity issued a joint alert about a cyberattack group called Lazarus, said to be under North Korean authorities, that targets crypto-asset businesses. The alert said similar attacks had been made on Japanese crypto-asset exchanges and that it was "strongly inferred" that Japanese businesses had been the group\'s targets for several years. The methods include phishing emails posing as executives of the target company and approaches to staff through fake social-media accounts, to get them to download malware and then break into the network. The alert named no victims or amounts.'),
         'confirmed',
-        ['other-cointelegraph-2022-10-17-npa']),
+        ['other-fsa-jp-2022-10-14-lazarus', 'other-cointelegraph-2022-10-17-npa']),
       inc('2023-11',
         T('Poloniex 交易所熱錢包竊案', 'Poloniex exchange hot-wallet theft'),
         T('2023-11，加密貨幣交易所 Poloniex 的熱錢包私鑰外洩，被盜約 1.26 億美元。區塊鏈研究者與資安公司 Halborn 認為此案像 Lazarus 所為，依據是竊取私鑰掏空熱錢包的手法，以及每種代幣各用一個地址的鏈上行為。這僅是業界分析，並無政府公開歸因。',
@@ -122,7 +122,7 @@
     ],
     legal: [
       lg('advisory', 'Japan FSA / NPA / NISC joint alert on Lazarus attacks against crypto-asset businesses', '2022-10-14', 'Japan',
-        ['other-cointelegraph-2022-10-17-npa'],
+        ['other-fsa-jp-2022-10-14-lazarus', 'other-cointelegraph-2022-10-17-npa'],
         T('日本金融廳、警察廳與內閣網路安全中心公開點名 Lazarus 攻擊日本加密資產業者，呼籲離線保管私鑰、勿隨意開啟附件。', 'Japan\'s Financial Services Agency, National Police Agency and National center of Incident readiness and Strategy for Cybersecurity publicly named Lazarus as attacking Japanese crypto-asset firms and urged them to keep private keys offline and not open attachments carelessly.'))
     ]
   });
@@ -170,9 +170,9 @@
   /* ---------- State Affairs Commission ---------- */
   DPRK.addFacts('sac', {
     founded: '2016-06',
-    more: T('國務委員會是 2016-06-29 最高人民會議修憲後設立的最高國家指導機關。它取代原本以軍事為主的國防委員會，管轄範圍擴及所有國務。金正恩任委員長，下設分管軍事、黨務與政府的副委員長。聯合國制裁名單形容國務委員會指導軍事、國防與安全事務，包括採購。委員會本身不直接進行網路行動，但國家保衛省、國防省、原子能工業省等派出 IT 工作者或駭客的機關都在其下。美國財政部 2017-06 把國務委員會認定為北韓政府的一部分。',
-      'The State Affairs Commission is the supreme state guidance body created by the Supreme People\'s Assembly on 29 June 2016. It replaced the military-centred National Defence Commission and covers all state affairs. Kim Jong Un chairs it, with vice-chairmen for military, party and government business. The UN sanctions list describes it as directing military, defence and security affairs, including procurement. It does not run cyber operations itself. But several ministries under it send out IT workers or hackers, among them State Security, National Defence and Atomic Energy Industry. In June 2017 the US Treasury identified it as part of the North Korean government.'),
-    sources: ['other-spacewar-2016-06-30-sac', 'other-columbia-kls-sac', 'unsc-1718-list', 'ofac-2017-06-01-sm0099']
+    more: T('國務委員會是 2016-06-29 最高人民會議修憲後設立的最高國家指導機關。它取代原本以軍事為主的國防委員會，管轄範圍擴及所有國務。金正恩任委員長，下設分管軍事、黨務與政府的副委員長。聯合國制裁名單形容國務委員會指導軍事、國防與安全事務，包括採購。委員會本身不直接進行網路行動，但國家保衛省、國防省等派出 IT 工作者或駭客的機關隸屬其下。2025 年的多邊制裁監督報告的組織圖亦將原子能工業省列於其下，南韓統一部 2026 年的北韓權力機構圖則將原子能工業省列於內閣之下。美國財政部 2017-06 將國務委員會認定為北韓政府的一部分。',
+      'The State Affairs Commission is the supreme state guidance body created by the Supreme People\'s Assembly on 29 June 2016. It replaced the military-centred National Defence Commission and covers all state affairs. Kim Jong Un chairs it, with vice-chairmen for military, party and government business. The UN sanctions list describes it as directing military, defence and security affairs, including procurement. It does not run cyber operations itself. But ministries under it, among them State Security and National Defence, send out IT workers or hackers. The organisation chart in the 2025 multilateral sanctions-monitoring report also places the Ministry of Atomic Energy Industry under it, while South Korea\'s Unification Ministry chart of North Korean power structures for 2026 places that ministry under the Cabinet. In June 2017 the US Treasury identified it as part of the North Korean government.'),
+    sources: ['other-spacewar-2016-06-30-sac', 'other-columbia-kls-sac', 'unsc-1718-list', 'ofac-2017-06-01-sm0099', 'msmt-2025-2', 'other-unikorea-2026-power-chart']
   });
   P('sac', {
     timeline: [
@@ -204,9 +204,9 @@
       tl('2020-05-28', '朝鮮中央電視台首次出現「社會安全省」新名稱。Daily NK 認為改名是為了與國家保衛省分工：前者監視一般居民，後者負責反間諜。',
         'The new name "Ministry of Social Security" is first seen on North Korean state TV. Daily NK reads it as separating roles from the Ministry of State Security: watching the general population versus counter-espionage.',
         'reported', ['other-nknews-2020-06-03-mps', 'dailynk-2020-06-16-mps-rename']),
-      tl('2026-03-22', '最高人民會議把社會安全省從國務委員會直屬改為內閣機關，並宣布導入「警察制度」。',
-        'The Supreme People\'s Assembly moves the Ministry of Social Security from the State Affairs Commission to the Cabinet and announces a new "police system".',
-        'reported', ['other-newsis-2026-03-24-spa'])
+      tl('2026-03-22', '第 15 屆最高人民會議第 1 次會議首日，將社會安全省由國務委員會直屬改為內閣機關。金正恩在施政演說中表示將導入「警察制度」，並將社會安全省轄下的社會安全軍改編為警察武力。南韓統一部 2026 年的北韓權力機構圖已將社會安全省列於內閣之下。',
+        'On the first day of the first session of the 15th Supreme People\'s Assembly, the Ministry of Social Security is moved from direct subordination to the State Affairs Commission into the Cabinet. In his policy speech Kim Jong Un says a "police system" will be introduced and the ministry\'s Social Security Forces will be turned into a police force. South Korea\'s Unification Ministry chart of North Korean power structures for 2026 lists the ministry under the Cabinet.',
+        'confirmed', ['other-newsis-2026-03-24-spa', 'other-unikorea-2026-power-chart'])
     ],
     legal: [
       lg('sanction', 'OFAC designation of the Ministry of People\'s Security and its Correctional Bureau (E.O. 13722, human rights)', '2016-07-06', 'US',
@@ -231,9 +231,9 @@
   P('mss', {
     timeline: [
       tl('2016-07-06', '美國財政部以人權侵害為由制裁國家保衛省及其監獄局。', 'The US Treasury sanctions the ministry and its Prisons Bureau over human-rights abuses.', 'confirmed', ['ofac-2016-07-06-jl0506']),
-      tl('2026-03', '改名為「國家情報局」，英文譯名不一。各道「保衛部」改稱「情報部」。改名時點說法不一：Daily NK 說在 2026-02 的第 9 次黨代會宣布，Newsis 說在 2026-03 的最高人民會議。',
-        'Renamed as a "national intelligence" agency, though English renderings of the name vary. Provincial security departments become information departments. Accounts differ on timing: Daily NK says it was announced at the 9th Party Congress in February 2026, Newsis says at the March 2026 Supreme People\'s Assembly.',
-        'disputed', ['dailynk-2026-04-06-nia', 'other-newsis-2026-03-24-spa', 'other-koreaherald-2026-07-22-nia'])
+      tl('2026-03', '國家保衛省改名為「國家情報局」（국가정보국），英文譯名不一。南韓統一部的北韓權力機構圖將國家情報局列於國務委員會之下，局長為李昌大，圖上已無國家保衛省。該圖註明反映 2026-03-22～23 最高人民會議與 2026-06 勞動黨中央全體會議的結果，但未載改名日期。日本 2026 年版防衛白書亦提及「国家情報局」，同樣未註明改名的日期。改名的時點有兩種說法。YTN 2026-03-24 與 Daily NK 2026-03-31 的報導指出，改名是在 2026-03 的第 15 屆最高人民會議第 1 次會議期間。Daily NK 2026-04-06 的另一篇報導則稱是在 2026-02 的第 9 次黨代會。該篇報導另引述咸鏡北道的匿名消息來源指出，各道、市、郡的「保衛部」亦改稱「情報部」。',
+        'The Ministry of State Security is renamed as a "national intelligence" agency (국가정보국), though English renderings vary. South Korea\'s Unification Ministry chart of North Korean power structures lists the National Intelligence Agency under the State Affairs Commission, with Ri Chang Dae as its head, and no longer shows the Ministry of State Security. The chart says it reflects the Supreme People\'s Assembly session of 22–23 March 2026 and the party Central Committee plenary meeting of June 2026, but gives no date for the change. Japan\'s 2026 defence white paper also refers to the agency by its new name, likewise without a date. There are two accounts of when it was made. YTN on 24 March 2026 and a Daily NK report of 31 March 2026 say it came during the first session of the 15th Supreme People\'s Assembly in March 2026. Another Daily NK report, of 6 April 2026, says it came at the 9th Party Congress in February 2026. That report also cites an anonymous source in North Hamgyong province as saying the provincial, city and county security departments have been renamed information departments.',
+        'confirmed', ['other-unikorea-2026-power-chart', { id: 'other-mod-japan-2026-dwp', loc: 'p. 217' }, 'other-ytn-2026-03-24-nia', 'dailynk-2026-03-31-nia', 'dailynk-2026-04-06-nia', 'other-newsis-2026-03-24-spa', 'other-koreaherald-2026-07-22-nia'])
     ],
     legal: [
       lg('sanction', 'OFAC designation of the Ministry of State Security and its Prisons Bureau (E.O. 13722, human rights)', '2016-07-06', 'US',
@@ -248,7 +248,8 @@
       person('Jo Yong Chol', T('國家保衛省官員（聯合國 KPi.034）', 'Ministry of State Security official (UN KPi.034)'), 'sanctioned', ['unsc-1718-list'])
     ],
     intel: [
-      intel('2026-07', T('KINU 研究員洪珉對《韓國先驅報》表示，改名後的情報局將負責防禦性情報，包括反間諜與國內情報。', 'KINU researcher Hong Min told the Korea Herald the renamed agency will handle defensive intelligence, including counter-intelligence and domestic intelligence.'), ['other-koreaherald-2026-07-22-nia'])
+      { date: '2026-07', sources: ['other-koreaherald-2026-07-22-nia'], see: 'rgb',
+        summary: T('據《韓國先驅報》轉述，KINU 研究員洪珉的報告指出，改名後的國家情報局負責反間諜與國內情報等防禦性情報，攻勢情報則由偵察情報總局負責。', 'According to the Korea Herald, a report by KINU researcher Hong Min says the renamed agency handles defensive intelligence such as counter-intelligence and domestic intelligence, while offensive intelligence falls to the General Reconnaissance Information Bureau.') }
     ]
   });
 

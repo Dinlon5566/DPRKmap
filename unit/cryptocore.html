@@ -35,7 +35,7 @@
       "name": "北韓網路行動組織圖",
       "url": "https://dinlon5566.com/DPRKmap/"
     },
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-08",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -92,7 +92,21 @@
 </header>
 <section class="sec sec-aliases" aria-labelledby="h-aliases">
 <h2 id="h-aliases">別名</h2>
-<ul class="alias-list"><li class="chip alias">Sapphire Sleet</li><li class="chip alias">Alluring Pisces</li><li class="chip alias">Dangerous Password</li><li class="chip alias">CryptoMimic</li><li class="chip alias">Leery Turtle</li><li class="chip alias">APT38 / Bluenoroff (partial, legacy)</li><li class="chip alias">UNC1069</li><li class="chip alias">MASAN</li><li class="chip alias">TAG-71</li><li class="chip alias">SnatchCrypto</li></ul>
+<ul class="alias-list"><li class="chip alias">Dangerous Password</li><li class="chip alias">CryptoMimic</li><li class="chip alias">Leery Turtle</li><li class="chip alias">APT38 / Bluenoroff (partial, legacy)</li><li class="chip alias">SnatchCrypto</li><li class="chip alias">FaceStealer</li></ul>
+</section>
+<section class="sec sec-codenames" aria-labelledby="h-codenames">
+<h2 id="h-codenames">廠商代號</h2>
+<p class="help">資安廠商對本單位相關活動的命名，各家劃定的範圍未必相同。</p>
+<ul class="cn-list">
+<li><span class="cn-name">MASAN</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Google 威脅情報小組 2026 年將 UNC1069 與 MASAN 列為 MIDNIGHT NEPTUNE 先前使用的名稱。</span></li>
+<li><span class="cn-name">MIDNIGHT NEPTUNE</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Google 威脅情報小組 2026 年 7 月起使用的新名稱，NEPTUNE 表示北韓。</span></li>
+<li><span class="cn-name">UNC1069</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Mandiant 2023 年寫作 UNC1069（CryptoCore），認為其中可能包括先前歸為 APT38 的人員。</span></li>
+<li><span class="cn-name">COPERNICIUM</span> <span class="cn-by">Microsoft</span><span class="cn-note">Microsoft 改用天氣命名法前使用的元素名稱，命名對照表列於 Sapphire Sleet 之下。Proofpoint 與 CrowdStrike 則將其與 APT38 並列為重疊的名稱。</span></li>
+<li><span class="cn-name">Sapphire Sleet</span> <span class="cn-by">Microsoft</span><span class="cn-note">Microsoft 命名對照表將 COPERNICIUM、UNC1069、STARDUST CHOLLIMA、BlueNoroff、CryptoCore 等列為其他名稱。</span></li>
+<li><span class="cn-name">Alluring Pisces</span> <span class="cn-by">Palo Alto Unit 42</span><span class="cn-note">Unit 42 列其對應名稱為 APT38、Bluenoroff、Sapphire Sleet。</span></li>
+<li><span class="cn-name">TAG-71</span> <span class="cn-by">Recorded Future</span><span class="cn-note">Recorded Future 稱其與 APT38 大幅重疊，其 2022 年的基礎設施亦與 CryptoCore 行動相連。</span></li>
+</ul>
+<p class="small"><a href="../codenames.html">各家代號的完整對照</a></p>
 </section>
 <section class="sec sec-desc" aria-labelledby="h-desc">
 <h2 id="h-desc">說明</h2>
@@ -115,14 +129,26 @@
 </section>
 <section class="sec sec-targets" aria-labelledby="h-targets">
 <h2 id="h-targets">攻擊與活動對象</h2>
-<p class="target-row"><span class="muted small">產業與對象：</span><span class="chip">加密貨幣新創公司</span> <span class="chip">區塊鏈、DeFi 與金融科技業</span> <span class="chip">創投公司（被冒名）</span> <span class="chip">持有加密貨幣的個人</span></p>
+<p class="target-row"><span class="muted small">產業與對象：</span><span class="chip">加密貨幣新創公司</span> <span class="chip">區塊鏈、DeFi 與金融科技業</span> <span class="chip">創投公司（被冒名）</span> <span class="chip">持有加密貨幣的個人</span> <span class="chip">科技公司與創投的高層</span> <span class="chip">Web3 開發者與工程師</span> <span class="chip">使用開源 JavaScript 套件的開發者與企業（軟體供應鏈）</span></p>
 <p class="target-row"><span class="muted small">國家與地區：</span><span class="chip">俄羅斯</span> <span class="chip">波蘭</span> <span class="chip">斯洛維尼亞</span> <span class="chip">烏克蘭</span> <span class="chip">美國</span> <span class="chip">中國</span> <span class="chip">印度</span> <span class="chip">新加坡</span></p>
 </section>
 <section class="sec sec-incidents" aria-labelledby="h-incidents">
 <h2 id="h-incidents">重大行動與事件</h2>
 <ul class="items">
 <li class="item"><div class="item-head"><span class="item-date">2022-01</span> <span class="item-title">SnatchCrypto 行動</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Kaspersky 2022-01 揭露 BlueNoroff 的 SnatchCrypto 行動。攻擊者先研究加密貨幣新創公司的人際關係，再假冒同事或創投寄出誘餌。最後竄改受害者瀏覽器裡的 MetaMask 擴充套件，在轉帳時暗中更換收款人與金額，即使使用硬體錢包也無法防範。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2023</span> <span class="item-title">GhostCall 行動</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Kaspersky 2025-10 揭露：行為者至少自 2023 年中起以 Telegram 冒充投資人，接觸科技公司與創投的高層，邀請對方進入仿冒 Zoom 或 Teams 的會議頁面，播放先前受害者遭偷錄的網路攝影機影像充當與會者，再以「SDK 更新」為由誘使對方執行惡意腳本。主要針對 macOS。Kaspersky 將其列為 BlueNoroff 的 SnatchCrypto 行動之一。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2023</span> <span class="item-title">GhostHire 行動</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Kaspersky 指出，行為者冒充招募人員，經 Telegram 機器人傳送 GitHub 專案或壓縮檔作為 30 分鐘的「技能測驗」，鎖定 Web3 開發者與工程師。此行動與 GhostCall 共用基礎設施，同樣自 2023 年中前後開始。</p></li>
 <li class="item"><div class="item-head"><span class="item-date">2024</span> <span class="item-title">半年內竊取逾 1,000 萬美元</span> <span class="chip loss">逾 1,000 萬美元</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Microsoft 2024-11 指出 Sapphire Sleet 在六個月內從多家公司竊取逾 1,000 萬美元的加密貨幣，手法為假扮創投邀約假會議，或在 LinkedIn 假扮招募人員送出夾帶惡意程式的技能測驗。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2025</span> <span class="item-title">FaceStealer 視訊會議社交工程行動</span> <span class="chip loss">逾 4 億美元（18 個月累計）</span></div><p class="item-body">美國司法部 2026-11-12 公布 FaceStealer 行動。駭客以先前盜得的帳號發出會議邀請並偷錄目標的視訊畫面，再於會議中播放過去受害者的錄影與知名業界人士的深偽影片，假扮成可信的與會者。接著謊稱技術故障，誘使目標安裝所謂的修復程式，實為惡意程式，之後竊取加密貨幣或劫持通訊帳號，再藉由聯絡人擴大目標。司法部稱此行動在過去 18 個月內造成逾 4 億美元被竊，且越來越鎖定維護開源軟體的開發者，似以軟體供應鏈攻擊為目的。司法部列出的行為者名稱為 Sapphire Sleet、UNC1069、Dangerous Password、CryptoCore、APT38、BlueNoroff 與 Stardust Chollima。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2025-06</span> <span class="item-title">加密貨幣基金會員工遭假 Zoom 會議入侵</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Huntress 於 2025-06-11 接獲通報後指出，攻擊者以 Telegram 聯繫一家加密貨幣基金會的員工，經 Calendly 連結導向假 Zoom 網域。會議中出現該公司高層的深偽影像，並要求受害者安裝「Zoom 擴充功能」，實為 AppleScript，之後植入多個 macOS 後門、鍵盤側錄程式與竊取加密錢包資料的程式。Huntress 以高度信心歸因於 TA444（BlueNoroff）。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2026-01</span> <span class="item-title">北美 Web3 公司遭假視訊會議入侵</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Arctic Wolf 指出，2026-01-23 攻擊者冒充一家國際顧問與法律事務所的法務主管寄送 Calendly 邀請，再以仿冒 Zoom 或 Teams 的頁面播放偷錄的網路攝影機影像、AI 生成的大頭照與深偽合成影片充當與會者，並以 ClickFix 手法誘使 Windows 使用者執行 PowerShell 指令。攻擊者在受害公司內維持存取 66 天。另有 100 名人士的影像被用作誘餌，多為加密貨幣與金融業的高層。Arctic Wolf 以高度信心歸因於 BlueNoroff。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2026-03</span> <span class="item-title">axios npm 套件供應鏈入侵</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">2026-03-31，攻擊者奪取廣泛使用的 JavaScript 套件 axios 維護者的帳號，發布兩個加入惡意相依套件的版本，安裝時會自動執行下載器，依作業系統投遞 Windows、macOS 或 Linux 版的後門。惡意版本約三小時後下架。Google 威脅情報小組歸因於 UNC1069，依據為後門由 UNC1069 先前使用的 WAVESHAPER 演化而來，以及兩者共用的基礎設施。Microsoft 歸因於 Sapphire Sleet，並稱建立惡意相依套件的帳號與 Sapphire Sleet 的基礎設施相關。ESET 則稱此事件源自 Lazarus 的 DangerousPassword 行動。三家使用的名稱皆列於 CryptoCore 之下。</p></li>
+</ul>
+</section>
+<section class="sec sec-legal" aria-labelledby="h-legal">
+<h2 id="h-legal">起訴書與官方行動</h2>
+<ul class="items">
+<li class="item"><div class="item-head"><span class="chip lk lk-court">法院</span> <span class="item-date">2026-11-12</span> <span class="chip juris">US (C.D. Cal.)</span></div><p class="item-title">Disruption of FaceStealer cloud infrastructure and seizure of victim videos under federal warrant</p><p class="item-body">加州中區聯邦檢察官辦公室宣布瓦解 FaceStealer 使用的雲端基礎設施。FBI 依聯邦搜索令查扣逾 900 段受害者的視訊錄影。</p></li>
 </ul>
 </section>
 <section class="sec sec-ttps" aria-labelledby="h-ttps">
@@ -141,6 +167,8 @@
 <li class="item"><div class="item-head"><a class="chip mitre" href="https://attack.mitre.org/techniques/T1059/002/" target="_blank" rel="noopener noreferrer" title="MITRE ATT&amp;CK T1059.002">T1059.002</a> <span class="item-title">命令與指令碼直譯器：AppleScript</span></div><p class="item-body">在 macOS 以 AppleScript 下載並執行後續程式，假會議的「修復」腳本也是 .scpt。</p></li>
 <li class="item"><div class="item-head"><a class="chip mitre" href="https://attack.mitre.org/techniques/T1684/001/" target="_blank" rel="noopener noreferrer" title="MITRE ATT&amp;CK T1684.001">T1684.001</a> <span class="item-title">社交工程：冒充</span></div><p class="item-body">盜用知名創投的名稱與標誌冒充創投，或冒充招募人員，以投資或職缺為餌。</p></li>
 <li class="item"><div class="item-head"><a class="chip mitre" href="https://attack.mitre.org/techniques/T1657/" target="_blank" rel="noopener noreferrer" title="MITRE ATT&amp;CK T1657">T1657</a> <span class="item-title">財務竊取</span></div><p class="item-body">Microsoft 指出 Sapphire Sleet 在六個月內從多家公司竊取逾 1,000 萬美元加密貨幣。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">奪取 npm 套件維護者帳號，發布含惡意相依套件的版本</span></div></li>
+<li class="item"><div class="item-head"><span class="item-title">假視訊會議與假軟體更新腳本</span></div><p class="item-body">Kaspersky、Microsoft、Huntress 與 Arctic Wolf 均描述此手法。</p></li>
 </ul>
 </section>
 <section class="sec sec-profiles" aria-labelledby="h-profiles">
@@ -166,6 +194,16 @@
 <li class="item"><div class="item-head"><span class="item-title">Tampered MetaMask extension</span> <span class="chip juris">其他</span></div><p class="item-body">被竄改的 MetaMask 錢包擴充功能，會暗中竄改轉帳的收款地址與金額，連使用硬體錢包的使用者也會受害。</p></li>
 <li class="item"><div class="item-head"><span class="item-title">&quot;Connection fix&quot; scripts</span> <span class="chip juris">下載器</span></div><p class="item-body">假冒創投召開視訊會議時故意讓畫面出錯，再傳送 .scpt（Mac）或 .vbs（Windows）「修復」腳本，實際下載惡意程式。</p></li>
 <li class="item"><div class="item-head"><span class="item-title">DangerousPassword droppers (LNK/CHM/OneNote/VHD/MSI)</span> <span class="chip juris">下載器</span></div><p class="item-body">以捷徑檔、說明檔（CHM）、OneNote、虛擬硬碟或 MSI 安裝檔包裝的第一階段下載器。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">SILKBELL</span> <span class="chip juris">下載器</span></div><p class="item-body">axios 事件中由惡意相依套件安裝時執行的 JavaScript 投放器，依作業系統下載後續酬載，執行後自我刪除並還原設定檔以掩蓋痕跡。名稱為 Google 威脅情報小組所取。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">WAVESHAPER.V2</span> <span class="chip juris">後門</span></div><p class="item-body">WAVESHAPER 後門的新版，macOS 版以 C++ 寫成，另有 PowerShell 與 Python 版本，可蒐集系統資訊、列舉目錄並執行後續酬載。名稱為 Google 威脅情報小組所取。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">ZoomClutch</span> <span class="chip juris">竊資程式</span></div><p class="muted small">別名：TeamsClutch</p><p class="item-body">偽裝成 Zoom 或 Teams 的 Swift 程式，騙取 macOS 使用者密碼。用於 GhostCall 行動。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">DownTroy</span> <span class="chip juris">下載器</span></div><p class="item-body">AppleScript 寫成的下載器，自指揮伺服器取得後續腳本。Kaspersky 命名，有 v1、v2 兩版。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">CosmicDoor</span> <span class="chip juris">後門</span></div><p class="item-body">有 Nim、Rust、Python、Go 等版本的後門，經 WebSocket 接收指令。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">RooTroy</span> <span class="chip juris">後門</span></div><p class="muted small">別名：Root Troy</p><p class="item-body">Go 語言後門，可執行指令並部署鍵盤側錄、竊密等後續工具。Huntress 2025-06 的事件中亦出現其第 4 版。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">RealTimeTroy</span> <span class="chip juris">後門</span></div><p class="item-body">Go 語言後門，經 WebSocket 通訊，可注入酬載。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">SneakMain</span> <span class="chip juris">後門</span></div><p class="item-body">Nim（早期為 Rust）寫成的後門，回報指揮伺服器並執行 AppleScript 指令。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">SilentSiphon</span> <span class="chip juris">竊資程式</span></div><p class="item-body">以 Bash 寫成的竊密套件，蒐集瀏覽器資料、鑰匙圈、各類密鑰與 Telegram 資料。</p></li>
+<li class="item"><div class="item-head"><span class="item-title">SysPhon</span> <span class="chip juris">下載器</span></div><p class="item-body">C++ 下載器（另有 Go 版本），為 RustBucket 的輕量變種，會回傳系統偵察資料。Kaspersky 僅以中低信心將其連結至同一行動。</p></li>
 </ul>
 </section>
 <section class="sec sec-intel" aria-labelledby="h-intel">
@@ -177,7 +215,11 @@
 <li class="item"><span class="item-date">2023-06</span> <span class="item-body">Recorded Future：TAG-71 在 2022 年 9 月至 2023 年 3 月間建立 74 個網域，冒充日本、越南與美國的金融機構和創投公司。TAG-71 與 APT38 有大量重疊，伺服器也用於 CryptoCore 行動。</span></li>
 <li class="item"><span class="item-date">2023-10-10</span> <span class="item-body">Mandiant：UNC1069（即 CryptoCore）以加密貨幣為主，可能包含過去歸為 APT38 的人員。UNC1069 與 APT43 有少量重疊，但 Mandiant 認為兩者為不同群組，且 UNC1069 牟利規模比 APT38 小得多。</span></li>
 <li class="item"><span class="item-date">2024-11-22</span> <span class="item-body">Microsoft：Sapphire Sleet 冒充創投安排視訊會議，假裝連線失敗再傳「修復」腳本。Sapphire Sleet 也冒充 LinkedIn 招募者送出假技能測驗。</span></li>
+<li class="item"><span class="item-date">2025-10-28</span> <span class="item-body">假視訊會議中的「與會者」為何，各家說法不同。Huntress（2025-06）稱為受害公司高層的深偽影像。Kaspersky（2025-10）指出 GhostCall 播放的是先前受害者遭偷錄的真實影像，許多受害者誤以為是深偽，並以中高信心認為攻擊者以 GPT-4o 修飾假與會者的大頭照。Arctic Wolf（2026-04）稱攻擊者同時使用偷錄的影像、AI 生成的大頭照與深偽合成影片。</span></li>
 <li class="item"><span class="item-date">2026-02-10</span> <span class="item-body">Mandiant：UNC1069 自 2018 年起被追蹤，2023 年起從傳統金融轉向 Web3，目標包括交易所、金融機構的軟體開發者、高科技公司與創投。最近一案中，攻擊者先用被盜的加密貨幣公司主管 Telegram 帳號取得信任，再邀對方參加假 Zoom 會議。受害者在會中看到疑似深偽的另一家公司執行長影像，接著被要求執行「修復音訊」指令，電腦因此被植入七種惡意程式。Mandiant 指出 UNC1069 與 Kaspersky 所稱的 BlueNoroff 有重疊。</span></li>
+<li class="item"><span class="item-date">2026-04-01</span> <span class="item-body">各家對 BlueNoroff 與 Sapphire Sleet 關係的對應不同。 <a class="elink" href="apt38-bluenoroff.html"><span class="swatch sw-apt" aria-hidden="true"></span>APT38 / Bluenoroff</a></span></li>
+<li class="item"><span class="item-date">2026-04-16</span> <span class="item-body">Microsoft：Sapphire Sleet 至少自 2020 年起活躍，鎖定加密貨幣、創投與區塊鏈機構。2026 年的 macOS 行動以假冒 Zoom SDK 更新的 AppleScript 為誘餌，後續植入多個後門、以假密碼視窗騙取密碼，並竊取瀏覽器資料、鑰匙圈與加密錢包。Microsoft 通報後，Apple 以 XProtect 簽章與 Safari 安全瀏覽封鎖相關惡意程式與基礎設施。</span></li>
+<li class="item"><span class="item-date">2026-11-12</span> <span class="item-body">美國司法部將 FaceStealer 的行為者同時稱為 Sapphire Sleet、UNC1069、Dangerous Password、CryptoCore，以及 APT38、BlueNoroff、Stardust Chollima。FBI 同日的 FLASH 警示（AC-111226-MS）使用同一組名稱。前四個名稱均為 CryptoCore 的常見別名，後三者則是涵蓋範圍較廣的舊名稱，現多分屬 CryptoCore 與 TraderTraitor。</span></li>
 <li class="item"><span class="item-date">2026-11-18</span> <span class="item-body">Microsoft 的命名對照表將 UNC1069 與 CryptoCore、BlueNoroff 一併列為 Sapphire Sleet 的其他名稱。</span></li>
 </ul>
 </section>
@@ -185,6 +227,9 @@
 <h2 id="h-timeline">時間軸</h2>
 <ol class="timeline">
 <li class="tl-item conf-confirmed"><span class="tl-date">2016</span><span class="tl-body">2016–2017 年間成立，專責竊取加密貨幣。</span></li>
+<li class="tl-item conf-reported"><span class="tl-date">2025-10-28</span><span class="tl-body">Kaspersky 揭露 BlueNoroff 的 GhostCall 與 GhostHire 行動。 <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></span></li>
+<li class="tl-item conf-reported"><span class="tl-date">2026-03-31</span><span class="tl-body">axios npm 套件遭植入惡意相依套件，Google 與 Microsoft 分別歸因於 UNC1069 與 Sapphire Sleet。 <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></span></li>
+<li class="tl-item conf-reported"><span class="tl-date">2026-04-16</span><span class="tl-body">Microsoft 發表 Sapphire Sleet 的 macOS 入侵分析。 <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></span></li>
 </ol>
 </section>
 <section class="sec sec-related" aria-labelledby="h-related">
@@ -206,14 +251,28 @@
 <li><a href="https://securelist.com/the-bluenoroff-cryptocurrency-hunt-is-still-on/105488/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">The BlueNoroff cryptocurrency hunt is still on</a><span class="ref-meta"> · Kaspersky GReAT (Securelist) · 2022-01-13</span> <span class="chip stype">資安廠商</span></li>
 <li><a href="https://blogs.jpcert.or.jp/en/2023/05/dangerouspassword.html" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Attack Trends Related to DangerousPassword</a><span class="ref-meta"> · JPCERT/CC · 2023-05-12</span> <span class="chip stype">資安廠商</span></li>
 <li><a href="https://www.microsoft.com/en-us/security/blog/2024/11/22/microsoft-shares-latest-intelligence-on-north-korean-and-chinese-threat-actors-at-cyberwarcon/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Microsoft shares latest intelligence on North Korean and Chinese threat actors at CYBERWARCON</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2024-11-22</span> <span class="chip stype">資安廠商</span></li>
-<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/mapping-dprk-groups-to-government" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Not So Lazarus: Mapping DPRK Cyber Threat Groups to Government Organizations</a><span class="ref-meta"> · Mandiant (Google Cloud Threat Intelligence) · 2022-03-23</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Justice Department Announces Actions to Disrupt North Korea&#39;s Massive Theft of Cryptocurrency</a><span class="ref-meta"> · U.S. Department of Justice, Office of Public Affairs (Press Release 26-1356) · 2026-11-12</span> <span class="chip stype">美國司法部</span></li>
+<li><a href="https://www.ic3.gov/CSA/2026/261112.pdf" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">North Korean Hackers Use Secretly Recorded Webcam Library of 900+ Tech Workers in $400M &quot;FaceStealer&quot; Crypto Theft Scheme (FLASH AC-111226-MS)</a><span class="ref-meta"> · Federal Bureau of Investigation · 2026-11-12</span> <span class="chip stype">政府</span></li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Updated Cyber Threat Actor Naming System</a><span class="ref-meta"> · Google Threat Intelligence Group · 2026-07-25</span> <span class="chip stype">資安廠商</span></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">How Microsoft names threat actors (threat actor name table)</a><span class="ref-meta"> · Microsoft Learn (Microsoft Defender XDR documentation) · 2026-11-18</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2023/04/18/microsoft-shifts-to-a-new-threat-actor-naming-taxonomy/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Microsoft shifts to a new threat actor naming taxonomy</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2023-04-18</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.proofpoint.com/us/blog/threat-insight/ta444-apt-startup-aimed-at-your-funds" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">TA444: The APT Startup Aimed at Acquisition (of Your Funds)</a><span class="ref-meta"> · Proofpoint · 2023-01</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.crowdstrike.com/adversaries/stardust-chollima/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Stardust Chollima Adversary Profile</a><span class="ref-meta"> · CrowdStrike · 2026-12-08</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://unit42.paloaltonetworks.com/threat-assessment-north-korean-threat-groups-2024/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Threat Assessment: North Korean Threat Groups</a><span class="ref-meta"> · Palo Alto Networks Unit 42 · 2024-09-09</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/mapping-dprk-groups-to-government" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Not So Lazarus: Mapping DPRK Cyber Threat Groups to Government Organizations</a><span class="ref-meta"> · Mandiant (Google Cloud Threat Intelligence) · 2022-03-23</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://securelist.com/bluenoroff-apt-campaigns-ghostcall-and-ghosthire/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Crypto wasted: BlueNoroff&#39;s ghost mirage of funding and jobs</a><span class="ref-meta"> · Kaspersky GReAT (Securelist) · 2025-10-28</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://arcticwolf.com/resources/blog/bluenoroff-uses-clickfix-fileless-powershell-and-ai-generated-zoom-meetings-to-target-web3-sector/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">BlueNoroff Uses ClickFix, Fileless PowerShell, and AI-Generated Fake Zoom Meetings to Target Web3 Sector</a><span class="ref-meta"> · Arctic Wolf Labs · 2026-04-27</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">North Korea-Nexus Threat Actor Compromises Widely Used Axios NPM Package in Supply Chain Attack</a><span class="ref-meta"> · Google Threat Intelligence Group · 2026-04-01</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Mitigating the Axios npm supply chain compromise</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2026-04-01</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.huntress.com/blog/inside-bluenoroff-web3-intrusion-analysis" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Feeling Blue(Noroff): Inside a Sophisticated DPRK Web3 Intrusion</a><span class="ref-meta"> · Huntress · 2025-06-18</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.eset.com/blog/en/research/eset-apt-activity-report-q4-2025-q1-2026" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">ESET APT Activity Report Q4 2025–Q1 2026</a><span class="ref-meta"> · ESET Research · 2026-05-28</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Dissecting Sapphire Sleet&#39;s macOS intrusion from lure to compromise</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2026-04-16</span> <span class="chip stype">資安廠商</span></li>
 </ol>
 </section>
 </article>
 </main>
 <footer class="site-foot">
-<p><a href="../index.html">開啟互動式組織圖</a> · <a href="../units.html">單位索引</a></p>
+<nav class="foot-nav" aria-label="網站導覽"><ul><li><a href="../index.html">開啟互動式組織圖</a></li><li><a href="../units.html">單位索引</a></li><li><a href="../methods.html">方法與限制</a></li><li><a href="../codenames.html">廠商代號對照表</a></li><li><a href="../flow.html">資金流向</a></li></ul></nav>
 </footer>
 </body>
 </html>

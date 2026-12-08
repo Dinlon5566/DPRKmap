@@ -6,17 +6,24 @@
 
 ## 0. 總則
 
-1. **資料檔是普通 script**：用裸識別字 `DPRK`（**不要**寫 `window.DPRK`），只呼叫 `DPRK.addSources / addEntities / addEra / addPatch / addTimeline`。
+1. **資料檔是普通 script**：用裸識別字 `DPRK`（**不要**寫 `window.DPRK`），只呼叫 `DPRK.addSources / addEntities / addEra / addPatch / addTimeline / addFacts / addCodenames / setKo`。
    同一檔在 node 中先設 `global.DPRK = require('./js/registry.js')` 後即可 `require`。
 2. **禁止**：`fetch`、`import`、`export`、`require(`、`module.exports`、`type="module"`、以 `/` 開頭的絕對路徑（validator E15）。網站必須能從 `file://` 雙擊開啟。
 3. 可以用 IIFE `(function(){ ... })();` 包住區域變數；不要建立其他全域變數。
 4. **依擁有者拆檔、執行期合併**：只寫自己擁有的檔。重複的 entity / source / era id 會讓 registry `throw Error('duplicate entity id: X')`（validator E11）。
    要替別人的實體補資料，用 `DPRK.addPatch(id, {...})`（或 `DPRK.addTimeline(id, [...])`），不要改別人的檔。
-5. 載入順序（`index.html` 與 validator 相同，為契約）：
-   `lib/dagre.min.js` → `js/registry.js` → `data/sources-msmt.js` → `data/sources-historical.js` → `data/sources-era3.js` →
-   `data/entities-core.js` → `data/entities-historical.js` → `data/entities-era3.js` →
+5. 載入順序（`index.html` 的 `data/` 部分與 `scripts/validate.js` 的 `DATA_FILES` 相同，為契約，validator E13 會比對）：
+   `lib/dagre.min.js` → `js/registry.js` →
+   `data/sources-msmt.js` → `data/sources-historical.js` → `data/sources-era3.js` →
+   `data/entities-core.js` → `data/entities-historical.js` → `data/entities-era3.js` → `data/entities-additions.js` → `data/entities-groups.js` → `data/entities-clusters.js` →
+   `data/sources-intel.js` → `data/sources-corroboration.js` → `data/sources-ops.js` → `data/sources-additions.js` → `data/sources-groups.js` → `data/sources-enrich.js` → `data/sources-clusters.js` → `data/sources-history-apt.js` →
+   `data/intel-apt.js` → `data/corroboration.js` → `data/ops.js` → `data/enrich.js` → `data/history-apt.js` →
+   `data/sources-reorg.js` → `data/reorg.js` → `data/sources-crypto-2026.js` → `data/crypto-2026.js` → `data/sources-official-2026.js` → `data/official-2026.js` →
+   `data/sources-vendor-2026.js` → `data/vendor-2026.js` → `data/sources-background.js` → `data/background.js` → `data/sources-codenames.js` → `data/codenames.js` →
+   `data/sources-ops-history.js` → `data/ops-history.js` → `data/names-ko.js` →
    `data/era-1-pre2009.js` → `data/era-2-2009-2015.js` → `data/era-3-2016-2023.js` → `data/era-4-2025.js` →
    `js/i18n.js` → `js/layout.js` → `js/render.js` → `js/panel.js` → `js/app.js`（DOMContentLoaded 時呼叫 `DPRK.finalize()`）。
+   新增資料檔時，同時加進 `index.html` 與 `scripts/validate.js` 的 `DATA_FILES`，兩邊順序一致。
 6. **雙語**：所有顯示文字都是 `{zh, en}` 物件，兩者皆必填、非空。中文用繁體；英文由作者撰寫（非機翻）。APT 名稱維持英文（`names.zh` 也寫英文）。
 7. **日期**一律字串 `"YYYY"`、`"YYYY-MM"` 或 `"YYYY-MM-DD"`（可字典序排序）。
 8. **id**：實體 id 見 `data/_ids.md`（小寫 kebab-case）；era id 一律**字串**（`"2025"` 不是 `2025`）。
@@ -290,8 +297,9 @@ DPRK.addPatch('rgb', {
 
 ## 9. Validator 代碼
 
-錯誤：E00 載入失敗／零檔；E01 names/descriptions 缺 zh/en；E02 列舉值、sanctions 缺 ref/date；E03 來源（空、id 不存在、來源缺欄位）、timeline 缺 date/zh/en、日期格式；E04 era 必填欄位、branches ⊄ nodes、root ∉ nodes、order 重複、雙語欄位不完整；E05 實體 id 不在目錄、時代內重複；E06 邊端點／kind／重複邊；E07 孤兒、root 非 control 入邊；E08 環；E09 sources/confidence 規則；E10 changesFromPrevious；E11 跨檔重複 id；E12 ttps/legal/intel 結構與來源；E13 index.html script 清單不符；E14 addPatch 目標不存在；E15 禁用語法。
-警告：W00 資料檔尚未存在；W01 實體未被任何時代使用；W02 缺 `names.ko`；W03 edge note 無 confidence；W04 disputed 無 note；W05 apt 無 ttps；W06 非 extra 節點只掛在 extra 節點下；W07 timeline 事件缺 sources/confidence；W08 來源 id 前綴不在清單。
+錯誤：E00 載入失敗／零檔；E01 names/descriptions 缺 zh/en；E02 列舉值、sanctions 缺 ref/date；E03 來源（空、id 不存在、來源缺欄位）、timeline 缺 date/zh/en、日期格式；E04 era 必填欄位、branches ⊄ nodes、root ∉ nodes、order 重複、雙語欄位不完整；E05 實體 id 不在目錄、時代內重複；E06 邊端點／kind／重複邊；E07 孤兒、root 非 control 入邊；E08 環；E09 sources/confidence 規則；E10 changesFromPrevious；E11 跨檔重複 id；E12 ttps/legal/intel/profiles/malware/incidents/targets/locations/people 結構與來源；E13 index.html script 清單不符；E14 addPatch／addFacts 目標不存在；E15 禁用語法；E16 獨立區塊（§12）結構、邊跨越區塊、區塊節點缺 sources/confidence；E17 `addCodenames` 的目標實體不存在、`sources` 為空或含不存在的來源 id、`note` 缺 zh/en（§14）。
+警告：W00 資料檔尚未存在；W01 實體未被任何時代使用；W02 缺 `names.ko`；W03 edge note 無 confidence；W04 disputed 無 note；W05 apt 無 ttps；W06 非 extra 節點只掛在 extra 節點下；W07 timeline 事件缺 sources/confidence；W08 來源 id 前綴不在清單；W09 apt 無 profiles；W10 區塊沒有任何節點；W11 跨時代信心升級：同一條 `from→to` 的邊，較晚時代的信心高於它上一次出現時（排序 `inferred` ＜ `disputed` ＜ `reported` ＜ `confirmed`，`"2025"` 時代未寫 confidence 視為 `confirmed`），而較晚時代的那條邊沒有自己的 `sources`；W12 已確認的事件（`incidents` 的 confidence 為 `confirmed` 或未寫，未寫即預設已確認）引用的來源中沒有任何 `un`／`doj`／`ofac`／`gov` 類型；W13 同一實體的同一代號（不分大小寫）被不同的 `by` 登錄。
+W11、W12 是給維護者的提醒，不一定要改到零：升級若有理由，就在較晚時代那條邊附上支持升級的來源；事件若只有媒體轉述官方說法，就找出官方原文補進 `sources`，找不到時改標 `reported`。
 
 ## 10. 威脅情資擴充欄位（2026-12-06 新增）
 
@@ -345,3 +353,60 @@ DPRK.addEra({
 **背景補充 API**：`DPRK.addFacts(id, { founded?, dissolved?, more?: {zh,en}, sources?: [...] })` — 替別的檔案擁有的實體補成立／解散年份（只補空缺）並在描述後追加一段背景（`more`）。用於內容單薄的機關。
 
 **新檔**：`data/sources-groups.js` + `data/entities-groups.js`（獨立區塊的實體）、`data/sources-enrich.js` + `data/enrich.js`（有爭議事件與單薄機關的補充；只用 addSources / addPatch / addFacts）。
+
+## 13. 歸因檢核清單（2026-12-08 新增）
+
+新增或修改任何「X 是北韓的」「X 隸屬 Y」「事件 Z 是 X 所為」這類資料時，逐項自問：
+
+1. 層級：這句話說的是國家、機關單位、廠商群集，還是惡意程式？來源支持的是哪一層？是否只寫了來源支持的那一層？
+2. 誰的認定：作出歸因的是哪個機關或公司、哪一天？（不是轉述的媒體。）媒體轉述官方說法時，是否已找到官方原文並列入 `sources`？
+3. 依據：來源是否交代了依據（技術痕跡、人員身分、法律文件），還是只有結論？只有結論時，文字是否寫成「某機關認定」，而非寫成事實？
+4. 原話：來源使用「極可能」「中度信心」等估計用語時，文字是否保留了原話，而未壓成「確認」？
+5. 獨立性：新加的佐證是否引用了原有的來源，或兩者都引用同一個上游（廠商報告、專家小組報告）？不獨立的來源，是否避免稱為佐證？
+6. 衝突：是否有其他來源指向不同的單位或不同的國家？有的話，是否標為 `disputed`，並寫明誰說什麼？
+7. 偽旗與共用：證據是否僅有程式碼相似、共用基礎設施、語言或作息？這些痕跡容易偽造，也常被多個群組共用，是否避免單憑這些就標為 `confirmed`？
+8. 跨時代：同一條關係在其他時代如何標示？較晚時代的信心較高時，是否附上支持升級的新來源（validator W11）？
+9. 傘狀名稱：Lazarus、Kimsuky 這類名稱各家定義不同，是否寫明採用哪一家的定義？
+10. 被推翻的歸因：過去曾被提出、後來被推翻的歸因（例如 Olympic Destroyer），是否照樣收錄，並寫明誰先歸因、誰推翻、根據什麼？
+
+事件的 `confidence` 為 `confirmed`（或未寫）時，`sources` 至少要有一份 `un`／`doj`／`ofac`／`gov` 類的官方文件，否則 validator 報 W12。
+
+## 14. 廠商代號、閱讀頁面與 2026-12 的資料檔（2026-12-08 新增）
+
+**`DPRK.addCodenames(entityId, [{ name, by, note?, sources }])`** — 登錄資安廠商替某單位相關活動取的代號，以及命名的廠商。
+
+```js
+DPRK.addCodenames('kimsuky', [
+  { name: 'Emerald Sleet', by: 'Microsoft', sources: ['...'] },
+  { name: 'APT43', by: 'Mandiant', note: { zh: '...', en: '...' }, sources: ['...'] }
+]);
+```
+
+- `name`、`by` 必填（缺少時 registry 直接 throw）。`by` 寫廠商的通用名稱，同一廠商全站寫法一致（`Microsoft`、`Mandiant`、`CrowdStrike`…），代號對照表依此分組。
+- `sources` 至少一個，每個 id 都必須存在；目標實體必須存在（E17）。`note` 選填，必須有 zh 與 en（E17），用於說明範圍不同、已改名等情形。
+- 每個代號同時以 `addPatch` 加進該實體的 `aliases`（供搜尋）。靜態單位頁把這些名稱從一般別名中移出，另列「廠商代號」區段。
+- 同一實體的同一名稱（不分大小寫）可以被登錄兩次，頁面以 `entityId + name` 去重（`DPRK.codenameList()`：`by` 取聯集、第一個 `note` 優先、`sources` 取聯集）。被不同的 `by` 登錄時 validator 報 W13，請確認是否真的兩家都用同一個名稱。
+
+**閱讀頁面**（`scripts/build-pages.js` 產生，中英各一，不含 JavaScript，列入 sitemap）：
+
+| 頁面 | 內文 | 資料 |
+|---|---|---|
+| `methods.html`（方法與限制） | `content/methods.<lang>.txt` | 無；文字中提到的案例須與 `data/` 現有內容一致 |
+| `codenames.html`（廠商代號對照表） | `content/codenames.<lang>.txt`（開頭說明） | `DPRK.codenames`（依單位、依廠商兩個表）；各廠商命名慣例的說明在 `content/codename-vendors.json`：`{ "<by>": { "zh": "...", "en": "..." } }`，沒有條目或該語言為空字串就不顯示 |
+| `flow.html`（資金流向） | `content/flow.<lang>.txt`（各階段說明） | `scripts/build-pages.js` 的 `FLOW_MAP`（實體 id → 階段）；不存在的 id 略過。獨立區塊 `laundering`、`finance` 中未列入 `FLOW_MAP` 的實體，自動列在頁尾「其他相關單位」 |
+
+`content/*.txt` 的格式：開頭幾行 `description: ...`，接一行 `---`，之後是內文。`## 標題 {#id}`、`### 標題 {#id}` 為章節，空行分段，每行以 `- ` 開頭的段落為清單，`[文字](網址)` 為連結（相對路徑從頁面所在資料夾算起），`*文字*` 為斜體，`//` 開頭的行是註解。產生階段的單位清單會掛在同 id 的標題之下。新增洗錢服務或金融管道實體時，在 `FLOW_MAP` 指定階段；未指定者會出現在「其他相關單位」。
+
+**2026-12 新增的資料檔**（成對載入，`sources-*.js` 只宣告新的來源 id）：
+
+| 檔案 | 用途 |
+|---|---|
+| `data/sources-reorg.js` + `data/reorg.js` | 2025–2026 年的機關改名與改組（偵察情報總局、國家情報局等） |
+| `data/sources-crypto-2026.js` + `data/crypto-2026.js` | 2025–2026 年的加密貨幣竊案、洗錢服務與各家統計 |
+| `data/sources-official-2026.js` + `data/official-2026.js` | 2023–2026 年的官方行動：起訴、沒收、制裁、警示，以及 IT 工作者相關公告 |
+| `data/sources-vendor-2026.js` + `data/vendor-2026.js` | 2025–2026 年的資安廠商研究：惡意程式、行動與群集歸屬的分歧 |
+| `data/sources-background.js` + `data/background.js` | 早期組織、戰略演變與人力估計的背景補充 |
+| `data/sources-codenames.js` + `data/codenames.js` | 廠商代號對照：每個代號由哪一家廠商命名（`addCodenames`） |
+| `data/sources-ops-history.js` + `data/ops-history.js` | 2009–2024 年尚未收錄的重大事件 |
+
+這些檔只用 `addSources`、`addPatch`、`addFacts`、`addEntities`、`addCodenames`、`setKo`，不改別人的檔。

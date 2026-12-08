@@ -25,6 +25,8 @@
  *   E13 index.html 的 data/*.js script 清單與本檔 DATA_FILES 不一致
  *   E14 addPatch / addTimeline 指向不存在的實體
  *   E15 資料檔含禁用語法（window.DPRK、fetch(、import、export、require(）
+ *   E16 獨立區塊（era.groups）結構錯誤、邊跨越區塊與組織樹、區塊節點缺 sources／confidence
+ *   E17 addCodenames：目標實體不存在、sources 為空或引用不存在的來源 id、note 缺 zh/en
  * 警告：
  *   W00 資料檔尚不存在（略過）
  *   W01 目錄中的實體未被任何時代使用
@@ -35,6 +37,12 @@
  *   W06 非 extra 節點的版面父節點全是 extra 節點（關閉 extras 時會變孤兒）
  *   W07 timeline 事件缺 sources 或 confidence
  *   W08 來源 id 前綴不在清單
+ *   W09 apt 類實體沒有威脅情資檔案（profiles）
+ *   W10 era.groups 定義的區塊沒有任何節點
+ *   W11 跨時代信心升級：同一條 from→to 的邊，較晚時代的信心高於上一次出現時，
+ *       而較晚時代的那條邊沒有自己的 sources（"2025" 時代未寫 confidence 視為 confirmed）
+ *   W12 已確認的事件（confidence 為 confirmed 或未寫）沒有任何 un／doj／ofac／gov 類來源
+ *   W13 同一實體的同一廠商代號被不同的 by 登錄
  */
 'use strict';
 
@@ -68,6 +76,20 @@ const DATA_FILES = [
   'data/ops.js',
   'data/enrich.js',
   'data/history-apt.js',
+  'data/sources-reorg.js',
+  'data/reorg.js',
+  'data/sources-crypto-2026.js',
+  'data/crypto-2026.js',
+  'data/sources-official-2026.js',
+  'data/official-2026.js',
+  'data/sources-vendor-2026.js',
+  'data/vendor-2026.js',
+  'data/sources-background.js',
+  'data/background.js',
+  'data/sources-codenames.js',
+  'data/codenames.js',
+  'data/sources-ops-history.js',
+  'data/ops-history.js',
   'data/names-ko.js',
   'data/era-1-pre2009.js',
   'data/era-2-2009-2015.js',
@@ -442,6 +464,58 @@ eras.forEach((era, eraIdx) => {
 });
 
 for (const id of Object.keys(DPRK.entities)) if (!usedIds.has(id)) warn('W01', 'entity ' + id + ' is not used by any era');
+
+// ---------- 第 13 節：跨時代信心升級（W11） ----------
+// 同一條 from→to 的邊，較晚時代的信心高於它上一次出現時的信心，而較晚時代的那條邊沒有自己的 sources。
+// "2025" 時代未寫 confidence 的節點與邊預設為 confirmed（Figure 1 的預設來源）。
+const CONF_RANK = { inferred: 0, disputed: 1, reported: 2, confirmed: 3 };
+const edgeConf = (era, ed) => ed.confidence || (era.id === '2025' ? 'confirmed' : null);
+const lastSeen = new Map();   // 'from→to' → { era, conf }
+for (const era of eras) {
+  for (const ed of era.edges || []) {
+    if (!ed || !nonEmptyStr(ed.from) || !nonEmptyStr(ed.to)) continue;
+    const k = ed.from + '→' + ed.to;
+    const conf = edgeConf(era, ed);
+    const prev = lastSeen.get(k);
+    if (prev && conf && prev.conf && CONF_RANK[conf] > CONF_RANK[prev.conf] && !(Array.isArray(ed.sources) && ed.sources.length)) {
+      warn('W11', 'era ' + era.id + ' edge ' + k + ': confidence rises from ' + prev.conf + ' (era ' + prev.era + ') to ' + conf + (ed.confidence ? '' : ' (2025 default)') + ' without sources of its own');
+    }
+    if (conf) lastSeen.set(k, { era: era.id, conf });
+  }
+}
+
+// ---------- 第 13 節：官方來源不足的已確認事件（W12） ----------
+// incidents 未寫 confidence 即視為 confirmed（與介面一致：confirmed 不加標籤）。
+const OFFICIAL_TYPES = ['un', 'doj', 'ofac', 'gov'];
+for (const id of Object.keys(DPRK.entities)) {
+  for (const x of DPRK.entities[id].incidents || []) {
+    if (!x || (x.confidence !== undefined && x.confidence !== 'confirmed')) continue;
+    const types = (Array.isArray(x.sources) ? x.sources : []).map(s => { const src = DPRK.source(srcId(s)); return src && src.type; });
+    if (!types.some(t => OFFICIAL_TYPES.includes(t))) {
+      warn('W12', 'entity ' + id + ' incident ' + (x.date || '?') + ' "' + ((x.name && x.name.en) || '') + '": confirmed' + (x.confidence ? '' : ' (default)') +
+        ' but no un/doj/ofac/gov source (types: ' + (types.filter(Boolean).join(', ') || 'none') + ')');
+    }
+  }
+}
+
+// ---------- 第 14 節：廠商代號（E17、W13） ----------
+const cnBy = new Map();   // entityId + '|' + name.toLowerCase() → { label, by: Set }
+for (const [i, c] of (DPRK.codenames || []).entries()) {
+  const cw = 'codename[' + i + '] ' + (c && c.entityId) + ' "' + (c && c.name) + '"';
+  if (!c || !has(DPRK.entities, c.entityId)) { err('E17', cw + ': target entity not in catalog'); continue; }
+  if (!Array.isArray(c.sources) || c.sources.length === 0) err('E17', cw + ': sources required (at least one)');
+  else for (const s of c.sources) {
+    const sid = srcId(s);
+    if (!nonEmptyStr(sid) || !has(DPRK.sources, sid)) err('E17', cw + ': unknown source id "' + sid + '"');
+  }
+  if (c.note !== undefined && !bilingual(c.note)) err('E17', cw + ': note must have zh and en');
+  const k = c.entityId + '|' + String(c.name).toLowerCase();
+  if (!cnBy.has(k)) cnBy.set(k, { label: c.entityId + ' "' + c.name + '"', by: new Set() });
+  cnBy.get(k).by.add(c.by);
+}
+for (const v of cnBy.values()) {
+  if (v.by.size > 1) warn('W13', 'codename ' + v.label + ': registered by different vendors (' + [...v.by].join(', ') + ')');
+}
 
 // ---------- 輸出 ----------
 const pad = (s, n) => { s = String(s); return s + ' '.repeat(Math.max(0, n - s.length)); };

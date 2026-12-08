@@ -9,6 +9,8 @@
   var ATP = 'army-atp-7-100-2-2020';
   var DOD12 = 'other-dod-2012-dprk';
   var DOD13 = 'other-dod-2013-dprk';
+  var FEAKIN = 'other-feakin-2013-ijkus';
+  var KINU23 = 'other-kinu-2023-cyber-strategy';
   var C = 'confirmed', R = 'reported', D = 'disputed', I = 'inferred';
 
   DPRK.addEra({
@@ -31,8 +33,8 @@
       { id: 'gsd', sources: [{ id: DOD13, loc: 'p.13' }, { id: CSIS, loc: 'p.45' }], confidence: C },
       { id: 'kpa-recon-bureau', sources: [{ id: CSIS, loc: 'pp.35–39' }], confidence: R,
         note: { zh: 'CSIS 稱之為「人民武力部偵察局」，HP 則將其後身偵察總局列於總參謀部之下。', en: 'CSIS calls it the "MPAF Reconnaissance Bureau", while HP draws its successor, the RGB, under the GSD.' } },
-      { id: 'unit-121', label: { zh: '121 部隊', en: 'Unit 121' }, sources: [{ id: HP, loc: 'pp.22–23, 47' }, 'other-defensetech-2007-unit-121', { id: CSIS, loc: 'p.42 n.36' }], confidence: D,
-        note: { zh: '成立時間只有一篇部落格提到，稱 1998 年。HP 引述 2006 年 7 月入侵美韓軍方系統一事。CSIS 指 121 部隊曾別稱「技術偵察部隊」，與當時稱為 Lab 110 的 110 研究所關係不明。121 部隊隸屬偵察局一事，是依 121 部隊 2009 年後併入偵察總局而推論。', en: 'Only a blog dates it to 1998. HP cites a July 2006 breach of US/ROK military systems. CSIS notes Unit 121 was once also called the "Technical Reconnaissance Unit", and its relation to Lab 110 is unclear. Placement under the Recon. Bureau is inferred from its post-2009 position in the RGB.' } },
+      { id: 'unit-121', label: { zh: '121 部隊', en: 'Unit 121' }, sources: [{ id: HP, loc: 'pp.22–23, 47' }, 'other-defensetech-2007-unit-121', { id: CSIS, loc: 'p.42 n.36' }, { id: FEAKIN, loc: 'pp.71, 73' }, { id: KINU23, loc: 'p.330' }], confidence: D,
+        note: { zh: '成立時間的說法不一。Defense Tech 部落格與韓國《統一政策研究》2023 年刊載的論文均稱 1998 年。Feakin 2013 年的文獻回顧則稱 121 部隊於 1990 年代末成立於總參謀部偵察局內，2008 年升格為局內的獨立部門。HP 引述 2006 年 7 月入侵美韓軍方系統一事。CSIS 指 121 部隊曾別稱「技術偵察部隊」，與當時稱為 Lab 110 的 110 研究所關係不明。', en: 'Accounts of its founding differ. The Defense Tech blog and a 2023 paper in KINU\'s journal Unification Policy Studies both give 1998. Feakin\'s 2013 literature review says it was set up in the late 1990s inside the General Staff\'s Reconnaissance Bureau and became a department of its own within the bureau in 2008. HP cites a July 2006 breach of US and South Korean military systems. CSIS notes Unit 121 was once also called the "Technical Reconnaissance Unit", and its relation to Lab 110 is unclear.' } },
       { id: 'command-automation-bureau', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
       { id: 'unit-31', sources: [{ id: CSIS, loc: 'p.47' }], confidence: I,
         note: { zh: '見於 2009 年韓國統一研究院報告。成立年不詳，2009 年前是否存在屬推論。', en: 'Described in a 2009 KINU report. Its founding date is unknown, so existence before 2009 is inferred.' } },
@@ -80,8 +82,8 @@
         note: { zh: 'CSIS 指出，金正日將總參謀部置於最高司令官直接控制下，實質上不受人民武力部節制。', en: 'CSIS: Kim Jong Il placed the GSD under the supreme commander\'s direct control, largely free of MPAF control.' } },
       { from: 'gsd', to: 'kpa-recon-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'pp.35–39' }, { id: HP, loc: 'p.22' }], confidence: D,
         note: { zh: '多稱「人民武力部偵察局」，實際指揮線屬總參謀部或人民武力部說法不一。', en: 'Usually called the "MPAF Reconnaissance Bureau". Sources differ on whether its command line ran through the GSD or the MPAF.' } },
-      { from: 'kpa-recon-bureau', to: 'unit-121', kind: 'inferred', sources: [{ id: HP, loc: 'pp.22–23' }, { id: CSIS, loc: 'pp.39–41' }], confidence: D,
-        note: { zh: '2009 年前 121 部隊的上級沒有直接來源。這條隸屬是推論而來：121 部隊後來屬偵察總局，CSIS 也稱偵察局的技術單位併入了偵察總局。', en: 'No direct source gives Unit 121\'s pre-2009 parent. The link is inferred from its later place in the RGB and from CSIS\'s account of the Recon. Bureau\'s technical unit moving into the RGB.' } },
+      { from: 'kpa-recon-bureau', to: 'unit-121', kind: 'inferred', sources: [{ id: FEAKIN, loc: 'pp.71, 73' }, { id: HP, loc: 'pp.22–23' }, { id: CSIS, loc: 'pp.39–41' }], confidence: R,
+        note: { zh: 'Feakin 2013 年的文獻回顧指出，121 部隊於 1990 年代末成立於總參謀部偵察局內，2008 年升格為局內的獨立部門。此說僅見於這份二手文獻，其依據是 Duk-Ki Kim 2012 年的論文。CSIS 另指出，偵察局的技術單位其後併入偵察總局。', en: 'Feakin\'s 2013 literature review says Unit 121 was set up in the late 1990s inside the General Staff\'s Reconnaissance Bureau and became a department of its own within the bureau in 2008. The claim appears only in this secondary review, which relies on a 2012 article by Duk-Ki Kim. CSIS adds that the bureau\'s technical unit later moved into the RGB.' } },
       { from: 'gsd', to: 'command-automation-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }, { id: ATP, loc: 'para. E-3' }], confidence: R },
       { from: 'command-automation-bureau', to: 'unit-31', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }], confidence: I },
       { from: 'command-automation-bureau', to: 'unit-32', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }], confidence: I },

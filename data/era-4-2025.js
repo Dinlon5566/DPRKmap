@@ -56,7 +56,8 @@
       /* 左：人民軍 → 偵察總局 */
       n('kpa-supreme-command'),
       n('gsd'),
-      n('rgb'),
+      n('rgb', { sources: [F1, 'other-ajunews-2025-09-15-grib', { id: 'other-mod-japan-2026-dwp', loc: 'p. 217' }],
+        note: { zh: '2025 年 9 月，北韓官方媒體首次出現「偵察情報總局」的名稱。南韓統一部推定這是偵察總局擴大改編而成，日本 2026 年版防衛白書亦採用新名稱。2025 年的多邊制裁監督報告仍使用舊名。', en: 'In September 2025 the name "General Reconnaissance Information Bureau" first appeared in North Korean state media. South Korea\'s Unification Ministry presumes it is an expanded reorganisation of the RGB, and Japan\'s 2026 defence white paper also uses the new name. The 2025 multilateral sanctions-monitoring report still uses the old name.' } }),
       n('moranbong'),
       n('third-bureau'),
       n('rc-110', { label: { zh: '110 研究所', en: '110 Research Center' },
@@ -94,7 +95,8 @@
       n('alias-llc'),
       n('shenyang-geumpungri'),
       n('pioneer-bencont'),
-      n('maei'),
+      n('maei', { sources: [F1, 'other-unikorea-2026-power-chart'],
+        note: { zh: '2025 年的多邊制裁監督報告組織圖將原子能工業省列於國務委員會之下。南韓統一部 2026 年的北韓權力機構圖則將其列為內閣所屬的部會。', en: 'The organisation chart in the 2025 multilateral sanctions-monitoring report places the ministry under the State Affairs Commission. South Korea\'s Unification Ministry chart of North Korean power structures for 2026 lists it as a Cabinet ministry.' } }),
       n('office-607'),
       n('kmctc'),
       n('mps', { label: { zh: '社會安全省（原人民保安省）', en: 'Ministry of Social Security (formerly People\'s Security)', ko: '사회안전성' },
@@ -151,7 +153,7 @@
       { id: 'myongan-company', extra: true, sources: ['other-rok-mofa-2024-05-24'], confidence: C,
         note: { zh: '南韓 2024 年 5 月 24 日制裁該公司在海參崴的 5 名 IT 人員，並指出該公司屬軍需工業部。', en: 'South Korea sanctioned five of its IT workers in Vladivostok on 24 May 2024, saying the company belongs to the Munitions Industry Department.' } },
       { id: 'korea-kumjong', extra: true, sources: ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313'], confidence: C,
-        note: { zh: '南韓 2024 年 12 月 26 日制裁。公告沒寫上級，推測隸屬 313 總局，唯一依據是同一次行動制裁的其他人都屬 313 總局。', en: 'Sanctioned by South Korea on 26 December 2024. The announcement gives no parent. It is presumed to belong to the 313 General Bureau only because everyone else in the same action belongs to that bureau.' } },
+        note: { zh: '南韓 2024 年 12 月 26 日制裁。公告未載明上級。推測其隸屬 313 總局，唯一依據是同一次行動中受制裁的其他對象均屬 313 總局。', en: 'Sanctioned by South Korea on 26 December 2024. The announcement gives no parent. It is presumed to belong to the 313 General Bureau only because everyone else in the same action belongs to that bureau.' } },
       { id: 'mirim-college', extra: true, label: { zh: '平壤自動化大學（美林大學）', en: 'Pyongyang University of Automation (Mirim College)' }, category: 'university',
         sources: ['ofac-2023-05-23', 'other-rok-2023-02-10-cyber-sanctions', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
         note: { zh: '美國與南韓 2023 年的制裁仍有效。美國財政部指出該校畢業生多進入偵察總局的網路單位。2024–2025 年未見新的官方文件提及該校。', en: 'The 2023 US and South Korean designations still stand. US Treasury says many of its graduates join RGB cyber units. No new official document mentions it in 2024–25.' } },
@@ -222,7 +224,10 @@
       e('third-bureau', 'rc-63', C, { confidence: D, sources: [F1, M('p. 14'), M('p. 16')],
         note: { zh: '2025 年的多邊制裁監督報告其中一處將 63 研究所列於第 3 局之下。同一份報告另一處則指出 63 研究所 2015 年起直屬偵察總局。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report instead says the 63 Research Center has reported directly to the RGB since 2015.' } }), // bus @810
       e('third-bureau', 'office-970'),                                      // bus @1041
-      e('third-bureau', 'liaison-414'),                                     // bus @1257
+      e('third-bureau', 'liaison-414', C, { confidence: D,                  // bus @1257
+        sources: [F1, { id: 'other-csis-2015-nk-cyber-ops', loc: 'pp. 43–44' }, { id: 'other-hrnk-2026-rgb', loc: 'p. 10' }],
+        note: { zh: '2025 年的多邊制裁監督報告組織圖將 414 聯絡所列於第 3 局之下。CSIS 2015 年的研究則將 414 聯絡所列於偵察總局第 1 局（作戰局）之下。HRNK 2026 年的報告同樣將 414 聯絡所列為第 1 局轄下的聯絡所之一。公開資料不足以判斷這是改隸，或是各來源的認定不同。',
+                en: 'The organisation chart in the 2025 multilateral sanctions-monitoring report places the 414 Liaison Office under the Third Bureau. A 2015 CSIS study instead places it under the RGB\'s 1st (Operations) Bureau, and a 2026 HRNK report likewise lists it among the 1st Bureau\'s liaison stations. Public information is not enough to tell whether the office was moved or the sources simply disagree.' } }),
       e('rc-110', 'chosun-expo'),                                           // M227 690 H282
       e('liaison-722', 'chosun-expo'),                                      // M486 690 H456
       e('rc-110', 'moonstone-sleet', 'inferred', { sources: [F1, M('p. 23')],
@@ -251,12 +256,14 @@
       /* 中支 */
       e('sac', 'mss'),                                                      // M675 133 V150 H550 V165
       e('sac', 'mnd'),                                                      // M675 150 H863 V165
-      e('sac', 'maei'),                                                     // M675 150 V279 H348 V300
+      e('sac', 'maei', C, { confidence: R,                                  // M675 150 V279 H348 V300
+        sources: [F1, 'other-unikorea-2026-power-chart'],
+        note: { zh: '2025 年的多邊制裁監督報告僅在組織圖中將原子能工業省列於國務委員會之下，正文未說明其上級機關。南韓統一部 2026 年的北韓權力機構圖則將原子能工業省列為內閣所屬的部會。多邊報告的組織圖並未列出內閣，兩份圖表的年份亦不同，公開資料不足以判斷原子能工業省是否曾經改隸。', en: 'The 2025 multilateral sanctions-monitoring report places the ministry under the State Affairs Commission only in its organisation chart, and its text does not name the ministry\'s parent. South Korea\'s Unification Ministry chart of North Korean power structures for 2026 lists it as a Cabinet ministry. The multilateral report\'s chart does not show the Cabinet at all, and the two charts date from different years, so public information is not enough to tell whether the ministry was ever moved.' } }),
       e('sac', 'mps'),                                                      // M579 279 V300
       e('mss', 'apt37', C, { confidence: R,                                 // M461 200 V229 H499
-        sources: [F1, 'mandiant-2022-not-so-lazarus', 'mandiant-2023-structure'],
-        note: { zh: 'Mandiant 2022 年與 2023 年評估，APT37 的活動最符合國家保衛省的需求，但未指稱 APT37 即為該省的單位，也表示無法確定 APT37 是否仍以該省的任務為主。2025 年的多邊制裁監督報告在論及國家保衛省的段落中提到 APT37，但未列出依據。目前未見任何政府以本國名義說明 APT37 的上級機關。',
-                en: 'Mandiant assessed in 2022 and 2023 that APT37\'s activity aligns most closely with the needs of the Ministry of State Security, without saying it is a ministry unit, and said it was unclear whether the group still serves those needs. The 2025 multilateral sanctions-monitoring report discusses APT37 in its section on the ministry but cites no source for the link. No government has named APT37\'s parent body in its own name.' } }),
+        sources: [F1, 'mandiant-2022-not-so-lazarus', 'mandiant-2023-structure', { id: 'other-mod-japan-2026-dwp', loc: 'p. 217' }],
+        note: { zh: 'Mandiant 2022 年與 2023 年評估，APT37 的活動最符合國家保衛省的需求，但未指稱 APT37 即為該省的單位，也表示無法確定 APT37 是否仍以該省的任務為主。2025 年的多邊制裁監督報告在論及國家保衛省的段落中提到 APT37，但未列出依據。日本 2026 年版防衛白書的表格將國家保衛省列為與 APT37 有關的機關，出處註明為該份多邊報告。目前未見任何政府以本國的獨立調查說明 APT37 的上級機關。',
+                en: 'Mandiant assessed in 2022 and 2023 that APT37\'s activity aligns most closely with the needs of the Ministry of State Security, without saying it is a ministry unit, and said it was unclear whether the group still serves those needs. The 2025 multilateral sanctions-monitoring report discusses APT37 in its section on the ministry but cites no source for the link. A table in Japan\'s 2026 defence white paper lists the ministry as the body linked to APT37, citing that multilateral report. No government has named APT37\'s parent body on the basis of its own findings.' } }),
       e('maei', 'office-607'),                                              // M348 355 V369
       e('office-607', 'kmctc'),                                             // M260 404 V440 H282
       e('mps', 'amnokgang'),                                                // M482 336 V375 H500
@@ -320,16 +327,16 @@
       { from: 'mid', to: 'myongan-company', kind: C, sources: ['other-rok-mofa-2024-05-24'], confidence: C,
         note: { zh: '南韓外交部指出該公司屬軍需工業部。', en: 'South Korea\'s foreign ministry: it belongs to the Munitions Industry Department.' } },
       { from: 'gb-313', to: 'korea-kumjong', kind: 'inferred', sources: ['other-rok-mofa-2024-12-26-it', 'other-rfa-2024-12-26-313'], confidence: I,
-        note: { zh: '推測：與 14 名 313 總局人員在同一次行動中被制裁，但公告沒寫 Kumjong 的上級。', en: 'Inference: sanctioned in the same action as 14 operatives of the 313 General Bureau, but the announcement does not name its parent.' } },
+        note: { zh: '此為推測。Kumjong 與 14 名 313 總局人員在同一次行動中受制裁，但公告未載明 Kumjong 的上級。', en: 'Inference: sanctioned in the same action as 14 operatives of the 313 General Bureau, but the announcement does not name its parent.' } },
       { from: 'mirim-college', to: 'rgb', kind: C, layoutReverse: true, sources: ['ofac-2023-05-23'], confidence: R,
         label: { zh: '輸送畢業生', en: 'feeds graduates to' },
         note: { zh: '美國財政部 2023 年指出，畢業生多進入偵察總局的網路單位。', en: 'US Treasury said in 2023 that many graduates join RGB cyber units.' } },
-      { from: 'kim-il-sung-univ', to: 'rgb', kind: 'inferred', layoutReverse: true, sources: ['other-sekoia-2026-beyond-lazarus'], confidence: R,
+      { from: 'kim-il-sung-univ', to: 'rgb', kind: 'inferred', layoutReverse: true, sources: ['other-sekoia-2026-beyond-lazarus', { id: 'other-hrnk-2026-rgb', loc: 'p. 51' }], confidence: R,
         label: { zh: '輸送畢業生', en: 'feeds graduates to' },
-        note: { zh: 'Sekoia 與 Kudelski 2026 年的報告指出，頂尖學生會被分派到偵察總局，或軍需工業部、國防省的 IT 單位。', en: 'Sekoia and Kudelski reported in 2026 that top students are commissioned into the RGB or placed in IT units of the Munitions Industry Department or the defence ministry.' } },
-      { from: 'kim-chaek-univ', to: 'rgb', kind: 'inferred', layoutReverse: true, sources: ['other-sekoia-2026-beyond-lazarus'], confidence: R,
+        note: { zh: '去向不只偵察總局一處。Sekoia 與 Kudelski 2026 年的報告指出，大學的頂尖學生會被編入偵察總局，或分派至軍需工業部、國防省的 IT 單位，並以 HRNK 2026 年的偵察總局報告為依據。HRNK 報告僅將金日成綜合大學列為錦星中學資優生的升學去處之一，未提及軍需工業部或國防省。', en: 'Graduates do not go only to the RGB. Sekoia and Kudelski reported in 2026 that top university students are commissioned into the RGB or placed in IT units of the Munitions Industry Department or the defence ministry, citing a 2026 HRNK report on the RGB. The HRNK report itself lists Kim Il Sung University only as one of the places gifted Kumsong pupils go on to, and does not mention the Munitions Industry Department or the defence ministry.' } },
+      { from: 'kim-chaek-univ', to: 'rgb', kind: 'inferred', layoutReverse: true, sources: ['other-sekoia-2026-beyond-lazarus', { id: 'other-hrnk-2026-rgb', loc: 'pp. 51–52' }], confidence: R,
         label: { zh: '輸送畢業生', en: 'feeds graduates to' },
-        note: { zh: '同金日成綜合大學。', en: 'As for Kim Il Sung University.' } },
+        note: { zh: '去向不只偵察總局一處。Sekoia 與 Kudelski 2026 年的報告指出，大學的頂尖學生會被編入偵察總局，或分派至軍需工業部、國防省的 IT 單位，並以 HRNK 2026 年的偵察總局報告為依據。HRNK 報告指出金策工業綜合大學與美林大學培養偵察總局駭客所需的大部分技能，但未提及軍需工業部或國防省。', en: 'Graduates do not go only to the RGB. Sekoia and Kudelski reported in 2026 that top university students are commissioned into the RGB or placed in IT units of the Munitions Industry Department or the defence ministry, citing a 2026 HRNK report on the RGB. The HRNK report says Kim Chaek University of Technology and Mirim College develop most of the skills an RGB hacker needs, but does not mention the Munitions Industry Department or the defence ministry.' } },
       { from: 'kumsong-academy', to: 'kim-il-sung-univ', kind: 'inferred', layoutReverse: true, sources: ['other-2022-05-16-it-advisory', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
         label: { zh: '升學', en: 'students move on to' } },
       { from: 'kumsong-academy', to: 'kim-chaek-univ', kind: 'inferred', layoutReverse: true, sources: ['other-2022-05-16-it-advisory', 'other-sekoia-2026-beyond-lazarus'], confidence: R,
@@ -369,13 +376,17 @@
       { zh: '廠商另行追蹤的北韓群集持續活動。2024 年，UNC2970 改以植入木馬的 PDF 閱讀器鎖定能源與航太業資深員工，UNC3782 則轉向 Solana 使用者。Microsoft 2025 年將 Storm-1877 列為與 IT 工作者活動不同的詐騙求職群集，之後正式命名為 Coral Sleet。',
         en: 'Clusters that vendors track separately stay active. In 2024 UNC2970 used a trojanised PDF reader against senior staff in energy and aerospace, and UNC3782 turned to Solana users. In 2025 Microsoft listed Storm-1877 as a fraudulent-employment cluster separate from the IT-worker activity, and later gave it the full name Coral Sleet.',
         entities: ['unc2970', 'unc3782', 'coral-sleet'],
-        sources: ['mandiant-2024-09-18-unc2970', 'mandiant-2025-04-m-trends', 'other-microsoft-2025-jasper-sleet', 'other-microsoft-naming'], confidence: R }
+        sources: ['mandiant-2024-09-18-unc2970', 'mandiant-2025-04-m-trends', 'other-microsoft-2025-jasper-sleet', 'other-microsoft-naming'], confidence: R },
+      { zh: '2025 年 9 月，北韓官方媒體首次出現「偵察情報總局」的名稱。據韓國媒體轉述，南韓統一部隨即表示首次確認這個機關，並推定由偵察總局擴大改編而成。日本 2026 年版防衛白書亦採用新名稱。',
+        en: 'In September 2025 the name "General Reconnaissance Information Bureau" first appeared in North Korean state media. South Korea\'s Unification Ministry, as relayed by South Korean media, said it had identified the body for the first time and presumed it to be an expanded reorganisation of the RGB. Japan\'s 2026 defence white paper also uses the new name.',
+        entities: ['rgb'], sources: ['other-ajunews-2025-09-15-grib', 'other-koreatimes-2025-09-15-grib', { id: 'other-mod-japan-2026-dwp', loc: 'p. 217' }], confidence: R }
     ],
 
     caveats: [
-      { zh: '63 研究所的位置互相矛盾：2025 年的多邊制裁監督報告一處寫 2015 年起直屬偵察總局，另一處則放在第 3 局下。本時代採用後者，並標為有爭議。', en: 'The 63 Research Center\'s placement is contradictory: the 2025 multilateral sanctions-monitoring report says in one place that it has reported directly to the RGB since 2015, and in another places it under the Third Bureau. This era follows the latter and flags it as disputed.' },
-      { zh: '報告只在指 110 研究所的四個 APT 時使用「Lazarus Group」，即 Temp.Hermit、Citrine Sleet、TraderTraitor 與 CryptoCore，不泛指整個北韓網路計畫。', en: 'The report uses "Lazarus Group" only for the 110 Research Center\'s four APTs, Temp.Hermit, Citrine Sleet, TraderTraitor and CryptoCore, not for the DPRK cyber programme as a whole.' },
-      { zh: '報告大量論斷的來源只寫「參與國資訊」，外界無法獨立查核。', en: 'Many of the report\'s claims are sourced only to "Participating State information" and cannot be independently verified.' }
+      { zh: '2025 年的多邊制裁監督報告對 63 研究所的隸屬前後不一。報告一處指出 63 研究所 2015 年起直屬偵察總局，另一處與其組織圖則將 63 研究所列於第 3 局之下。', en: 'The 2025 multilateral sanctions-monitoring report is inconsistent about the 63 Research Center\'s placement. One passage says it has reported directly to the RGB since 2015, while another passage and the report\'s organisation chart place it under the Third Bureau.' },
+      { zh: '報告僅在指 110 研究所的四個 APT 時使用「Lazarus Group」，即 Temp.Hermit、Citrine Sleet、TraderTraitor 與 CryptoCore，不泛指整個北韓網路計畫。', en: 'The report uses "Lazarus Group" only for the 110 Research Center\'s four APTs, Temp.Hermit, Citrine Sleet, TraderTraitor and CryptoCore, not for the DPRK cyber programme as a whole.' },
+      { zh: '報告大量論斷的來源僅寫「參與國資訊」，外界無法獨立查核。', en: 'Many of the report\'s claims are sourced only to "Participating State information" and cannot be independently verified.' },
+      { zh: '組織圖沿用 2025 年的多邊制裁監督報告所用的舊名。2025 年 9 月，北韓官方媒體首次出現「偵察情報總局」的新名稱，南韓統一部推定由偵察總局擴大改編而成。2026 年初，國家保衛省改名為「國家情報局」，南韓統一部 2026 年的權力機構圖已將其列於國務委員會之下。2026 年 3 月，社會安全省改隸內閣。這些改名與改組都發生在報告發表前後，局級以下的結構並無新的公開資料，因此各局、各研究所與 APT 的位置仍依 2025 年的資料繪製。', en: 'The chart keeps the old names used in the 2025 multilateral sanctions-monitoring report. In September 2025 a new name, General Reconnaissance Information Bureau, first appeared in North Korean state media. South Korea\'s Unification Ministry presumes the bureau is an expanded reorganisation of the RGB. In early 2026 the Ministry of State Security was renamed as a "national intelligence" agency, which the Unification Ministry\'s 2026 chart lists under the State Affairs Commission, and in March 2026 the Ministry of Social Security was moved under the Cabinet. These changes came around the time of the report\'s release or later, and there is no new public information on the structure below bureau level, so bureaus, research centres and APTs are still drawn as of 2025.' }
     ]
   });
 })();

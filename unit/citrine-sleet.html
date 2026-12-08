@@ -35,7 +35,7 @@
       "name": "北韓網路行動組織圖",
       "url": "https://dinlon5566.com/DPRKmap/"
     },
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-08",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -92,7 +92,23 @@
 </header>
 <section class="sec sec-aliases" aria-labelledby="h-aliases">
 <h2 id="h-aliases">別名</h2>
-<ul class="alias-list"><li class="chip alias">AppleJeus</li><li class="chip alias">Gleaming Pisces</li><li class="chip alias">UNC4736</li><li class="chip alias">Golden Chollima</li><li class="chip alias">Storm-0139</li><li class="chip alias">Storm-1222</li><li class="chip alias">UNC1720</li></ul>
+<ul class="alias-list"><li class="chip alias">AppleJeus</li></ul>
+</section>
+<section class="sec sec-codenames" aria-labelledby="h-codenames">
+<h2 id="h-codenames">廠商代號</h2>
+<p class="help">資安廠商對本單位相關活動的命名，各家劃定的範圍未必相同。</p>
+<ul class="cn-list">
+<li><span class="cn-name">Golden Chollima</span> <span class="cn-by">CrowdStrike</span><span class="cn-note">CrowdStrike 稱其由 Labyrinth Chollima 分出。</span></li>
+<li><span class="cn-name">UNC1720</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Mandiant 2023 年寫作 UNC1720（AppleJeus），並指出其工具與 TEMP.Hermit 重疊。</span></li>
+<li><span class="cn-name">UNC4736</span> <span class="cn-by">Google / Mandiant</span><span class="cn-note">Mandiant 以中度信心評估其與 AppleJeus 活動有關。3CX 與 Trading Technologies 的供應鏈入侵即歸於此群集。</span></li>
+<li><span class="cn-name">Citrine Sleet</span> <span class="cn-by">Microsoft</span></li>
+<li><span class="cn-name">DEV-0139</span> <span class="cn-by">Microsoft</span><span class="cn-note">Microsoft 2022 年的暫名，2023 年 4 月起改稱 Citrine Sleet。</span></li>
+<li><span class="cn-name">Storm-0139</span> <span class="cn-by">Microsoft</span><span class="cn-note">Microsoft 對尚在發展中之群集的暫用編號，命名對照表列於其他名稱欄。</span></li>
+<li><span class="cn-name">Storm-1222</span> <span class="cn-by">Microsoft</span><span class="cn-note">Microsoft 對尚在發展中之群集的暫用編號，命名對照表列於其他名稱欄。</span></li>
+<li><span class="cn-name">Gleaming Pisces</span> <span class="cn-by">Palo Alto Unit 42</span></li>
+<li><span class="cn-name">UTA0040</span> <span class="cn-by">Volexity</span><span class="cn-note">Volexity 對 2023 年 3CX 供應鏈入侵行為者的暫名，其後更新為歸於 Lazarus。</span></li>
+</ul>
+<p class="small"><a href="../codenames.html">各家代號的完整對照</a></p>
 </section>
 <section class="sec sec-desc" aria-labelledby="h-desc">
 <h2 id="h-desc">說明</h2>
@@ -124,7 +140,8 @@
 <ul class="items">
 <li class="item"><div class="item-head"><span class="item-date">2023-03</span> <span class="item-title">3CX 軟體供應鏈攻擊</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">網路電話軟體 3CX 的桌面版被植入木馬後散布給用戶。Mandiant 查出入口為 3CX 員工安裝了遭竄改的 Trading Technologies 交易軟體 X_TRADER，為首次觀察到「一起供應鏈攻擊引發另一起」。Mandiant 歸因於 UNC4736，並以中度信心認為該群集與 AppleJeus 行動有關。</p></li>
 <li class="item"><div class="item-head"><span class="item-date">2024-08</span> <span class="item-title">Chromium 零時差漏洞攻擊（CVE-2024-7971）</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">Microsoft 2024-08-19 發現 Citrine Sleet 利用 Chromium V8 引擎的零時差漏洞 CVE-2024-7971，再搭配 Windows 核心漏洞跳出沙箱。攻擊主要鎖定加密貨幣業者與管理加密資產的個人。Microsoft 對歸因於 Citrine Sleet 為中度信心、對北韓所為為高度信心。</p></li>
-<li class="item"><div class="item-head"><span class="item-date">2024-10</span> <span class="item-title">Radiant Capital 竊案</span> <span class="chip loss">約 5,000 萬美元</span></div><p class="item-body">攻擊者在 Telegram 上假扮前合作承包商，傳給開發人員一個夾帶後門的 PDF 壓縮檔。受感染的電腦在多重簽章流程中簽下詐騙交易，借貸平台 Radiant Capital 因此在 2024-10-16 損失約 5,000 萬美元。Mandiant 以高度信心歸因於 UNC4736（Citrine Sleet），美國與南韓 2025-01 也正式把此案歸給北韓。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2024-10</span> <span class="item-title">Radiant Capital 竊案</span> <span class="chip loss">約 5,000 萬美元</span></div><p class="item-body">攻擊者在 Telegram 上假扮前合作承包商，傳給開發人員一個夾帶後門的 PDF 壓縮檔。受感染的電腦在多重簽章流程中簽下詐騙交易，借貸平台 Radiant Capital 因此在 2024-10-16 損失約 5,000 萬美元。Mandiant 以高度信心歸因於 UNC4736（Citrine Sleet）。在 2025-01-14 美日韓的聯合聲明中，南韓與美國依業界的詳細分析，正式將此案歸於北韓，但未點名執行的群集。</p></li>
+<li class="item"><div class="item-head"><span class="item-date">2026-04</span> <span class="item-title">Drift Protocol 竊案</span> <span class="chip loss">約 2.8 億至 2.86 億美元（各方估計不一）</span> <span class="chip conf conf-reported" title="可信廠商、媒體或南韓國情院">有報導</span></div><p class="item-body">2026-04-01，Solana 上的交易平台 Drift Protocol 在約 12 分鐘內被提走約 2.8 億美元。攻擊者自 2025 年秋起假扮量化交易公司，在多國的業界活動中接觸 Drift 的貢獻者，經營約半年後，誘使安全委員會的多簽成員預先簽署看似例行、實則夾帶管理權限的交易，再利用 Solana 的 durable nonce 功能延後執行。Drift 與資安團隊 SEAL 911 以中高信心評估此案與 2024 年 Radiant Capital 竊案出自同一批北韓行為者，Mandiant 將後者歸於 UNC4736，即 Citrine Sleet。TRM Labs 認為執行者是有別於 TraderTraitor 的北韓子群，具體為何子群仍在調查。Elliptic 認為此案與北韓有關，但未指明子群。據 The Block 報導，Mandiant 尚未正式歸因，亦無政府公開歸因。</p></li>
 </ul>
 </section>
 <section class="sec sec-legal" aria-labelledby="h-legal">
@@ -188,6 +205,7 @@
 <li class="item"><span class="item-date">2024-08-30</span> <span class="item-body">Microsoft：Citrine Sleet 利用 Chromium 零時差漏洞。其他廠商稱之為 AppleJeus、Labyrinth Chollima、UNC4736。</span></li>
 <li class="item"><span class="item-date">2024-12-06</span> <span class="item-body">Radiant Capital 事後報告：3 名開發者裝置遭入侵，簽署畫面顯示正常交易，實際卻簽下惡意交易，損失約 5,000 萬美元。</span></li>
 <li class="item"><span class="item-date">2026-01-29</span> <span class="item-body">Golden Chollima 是 CrowdStrike 從 Labyrinth Chollima 拆出的一群，惡意程式源自 2018 年的 Jeus 與其 macOS 版 AppleJeus。目標是美國、加拿大、南韓、印度與西歐的加密貨幣與金融科技業者，以較小金額、較穩定的節奏竊取。Golden Chollima 也曾使用 Chromium 零時差漏洞，並與核心 Labyrinth Chollima 共用 FudModule。ATT&amp;CK 將 AppleJeus 群組對應至 Citrine Sleet，因此 Golden Chollima 對應的即為 Citrine Sleet。</span></li>
+<li class="item"><span class="item-date">2026-05-14</span> <span class="item-body">CrowdStrike 2026 年金融業報告：GOLDEN CHOLLIMA 以招聘主題的誘餌轉走加密資產，並進入東南亞與加拿大金融科技公司的雲端環境。</span></li>
 <li class="item"><span class="item-date">2026-11-18</span> <span class="item-body">Microsoft 的命名對照表將 Storm-0139、Storm-1222 列為 Citrine Sleet 的其他名稱。</span></li>
 </ul>
 </section>
@@ -213,16 +231,27 @@
 <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise; Suspected North Korean Actor Responsible</a><span class="ref-meta"> · Mandiant (Google Cloud Threat Intelligence) · 2023-04-20</span> <span class="chip stype">資安廠商</span></li>
 <li><a href="https://www.microsoft.com/en-us/security/blog/2024/08/30/north-korean-threat-actor-citrine-sleet-exploiting-chromium-zero-day/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">North Korean threat actor Citrine Sleet exploiting Chromium zero-day</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2024-08-30</span> <span class="chip stype">資安廠商</span></li>
 <li><a href="https://www.securityweek.com/radiant-capital-50-million-heist-blamed-on-north-korean-hackers/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">$50 Million Radiant Capital Heist Blamed on North Korean Hackers</a><span class="ref-meta"> · SecurityWeek · 2024-12-10</span> <span class="chip stype">媒體</span></li>
+<li><a href="https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=375801" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">북한 암호화폐 탈취 및 민관 협력에 대한 한미일 공동성명(1.14)</a><span class="ref-meta"> · Ministry of Foreign Affairs, Republic of Korea (joint statement of the ROK, the US and Japan) · 2025-01-14</span> <span class="chip stype">政府</span></li>
 <li><a href="https://www.miragenews.com/us-condemns-north-korean-crypto-thefts-urges-1390549/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">US Condemns North Korean Crypto Thefts, Urges Unity (reprint of the US–Japan–ROK joint statement of 14 January 2025)</a><span class="ref-meta"> · Mirage News (republishing the US Department of State) · 2025-01-15</span> <span class="chip stype">媒體</span></li>
+<li><a href="https://www.theblock.co/post/396361/drift-links-280-million-exploit-to-six-month-social-engineering-op-run-by-suspected-north-korean-actors" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Drift links $280 million exploit to six-month social engineering op run by suspected North Korean actors</a><span class="ref-meta"> · The Block (Zack Abrams) · 2026-04-05</span> <span class="chip stype">媒體</span></li>
+<li><a href="https://www.trmlabs.com/resources/blog/north-korean-hackers-attack-drift-protocol-in-285-million-heist" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">North Korean Hackers Attack Drift Protocol In USD 285 Million Heist</a><span class="ref-meta"> · TRM Labs · 2026-04</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.trmlabs.com/resources/blog/north-korea-stole-76-of-all-crypto-hack-value-in-2026-with-just-two-attacks" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">North Korea Stole 76% of All Crypto Hack Value in 2026 — With Just Two Attacks</a><span class="ref-meta"> · TRM Labs · 2026-04-30</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.elliptic.co/insights/drift-protocol-exploited-for-286-million-in-suspected-dprk-linked-attack/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Drift Protocol exploited for $286 million in suspected DPRK-linked attack</a><span class="ref-meta"> · Elliptic · 2026-04-02</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.crowdstrike.com/adversaries/golden-chollima/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Golden Chollima Adversary Profile</a><span class="ref-meta"> · CrowdStrike · 2026-12-08</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Assessed Cyber Structure and Alignments of North Korea in 2023</a><span class="ref-meta"> · Mandiant (Google Cloud) · 2023-10-10</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2022/12/06/dev-0139-launches-targeted-attacks-against-the-cryptocurrency-industry/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">DEV-0139 launches targeted attacks against the cryptocurrency industry</a><span class="ref-meta"> · Microsoft Threat Intelligence · 2022-12-06</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://unit42.paloaltonetworks.com/threat-assessment-north-korean-threat-groups-2024/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Threat Assessment: North Korean Threat Groups</a><span class="ref-meta"> · Palo Alto Networks Unit 42 · 2024-09-09</span> <span class="chip stype">資安廠商</span></li>
+<li><a href="https://www.volexity.com/blog/2023/03/30/3cx-supply-chain-compromise-leads-to-iconic-incident/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">3CX Supply Chain Compromise Leads to ICONIC Incident</a><span class="ref-meta"> · Volexity · 2023-03-30</span> <span class="chip stype">資安廠商</span></li>
 <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-048a" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">AppleJeus: Analysis of North Korea&#39;s Cryptocurrency Malware (AA21-048A)</a><span class="ref-meta"> · FBI, CISA, U.S. Department of the Treasury · 2021-02-17</span> <span class="chip stype">政府</span></li>
 <li><a href="https://medium.com/@RadiantCapital/radiant-capital-incident-update-e56d8c23829e" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Radiant Capital Incident Update</a><span class="ref-meta"> · Radiant Capital · 2024-12-06</span> <span class="chip stype">媒體</span></li>
 <li><a href="https://attack.mitre.org/groups/G0032" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">Lazarus Group (G0032)</a><span class="ref-meta"> · MITRE ATT&amp;CK · 2025</span> <span class="chip stype">學術</span></li>
+<li><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-2026-financial-services-threat-landscape-report/" target="_blank" rel="noopener noreferrer" title="開啟來源（新分頁）">CrowdStrike 2026 Financial Services Threat Landscape Report: North Korean Adversaries Steal Billions in Digital Assets</a><span class="ref-meta"> · CrowdStrike · 2026-05-14</span> <span class="chip stype">資安廠商</span></li>
 </ol>
 </section>
 </article>
 </main>
 <footer class="site-foot">
-<p><a href="../index.html">開啟互動式組織圖</a> · <a href="../units.html">單位索引</a></p>
+<nav class="foot-nav" aria-label="網站導覽"><ul><li><a href="../index.html">開啟互動式組織圖</a></li><li><a href="../units.html">單位索引</a></li><li><a href="../methods.html">方法與限制</a></li><li><a href="../codenames.html">廠商代號對照表</a></li><li><a href="../flow.html">資金流向</a></li></ul></nav>
 </footer>
 </body>
 </html>

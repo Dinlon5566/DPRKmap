@@ -12,12 +12,16 @@
  *                            and every asset path prefixed with ../
  *   units.html, en/units.html            unit index per language, grouped by category
  *   unit/<id>.html, en/unit/<id>.html    one page per unit and language (no app JavaScript)
+ *   methods.html, codenames.html, flow.html (and en/…)   reading pages: methods and limitations, vendor
+ *                            code names (from DPRK.codenames), flow of funds (stage map FLOW_MAP below);
+ *                            their prose comes from content/<page>.<lang>.txt (format: see readContent)
  *   sitemap.xml              only when site.json has a baseUrl (deleted otherwise)
  *
  * Texts for the home page head live in site.json. Absolute-URL tags (canonical, hreflang, og:url,
  * og:image, summary_large_image) and sitemap.xml are emitted only when site.json "baseUrl" is set.
  * The data are loaded exactly as scripts/validate.js does (registry + data/*.js, then finalize()).
  * UI labels come from js/i18n.js; only page-specific wording lives in PAGE_STRINGS below.
+ * Relative links in every generated page except the two app entry pages are checked; a broken one stops the build.
  * Output is deterministic (no timestamps), UTF-8 with LF line endings.
  */
 'use strict';
@@ -84,7 +88,28 @@ var PAGE_STRINGS = {
   category: { zh: '類別', en: 'Category' },
   profilesHelp: { zh: '外部資料庫對這個單位的整理頁面，分群範圍不一定相同。', en: 'External knowledge-base pages on this unit. Their group boundaries may differ.' },
   indexLead: { zh: '全部 {n} 個單位，依類別排列。點名稱可看單位說明、各時代的位置與來源。', en: 'All {n} units, grouped by category. Select a name to see the unit\'s description, its place in each era and its sources.' },
-  categories: { zh: '類別', en: 'Categories' }
+  categories: { zh: '類別', en: 'Categories' },
+  siteNav: { zh: '網站導覽', en: 'Site navigation' },
+  // the three reading pages (titles double as link labels)
+  pageMethods: { zh: '方法與限制', en: 'Methods and limitations' },
+  pageCodenames: { zh: '廠商代號對照表', en: 'Vendor code names' },
+  pageFlow: { zh: '資金流向', en: 'Flow of funds' },
+  // code names
+  cnByUnit: { zh: '依單位檢視', en: 'By unit' },
+  cnByVendor: { zh: '依廠商檢視', en: 'By vendor' },
+  cnVendors: { zh: '廠商', en: 'Vendors' },
+  cnUnit: { zh: '單位', en: 'Unit' },
+  cnName: { zh: '代號', en: 'Code name' },
+  cnVendor: { zh: '命名廠商', en: 'Named by' },
+  cnEmpty: { zh: '代號資料仍在整理中，完成後將列於此處。', en: 'The code-name data are still being compiled and will be listed here.' },
+  cnSection: { zh: '廠商代號', en: 'Vendor code names' },
+  cnSectionHelp: { zh: '資安廠商對本單位相關活動的命名，各家劃定的範圍未必相同。', en: 'Names that security vendors give to activity linked to this unit. Each vendor draws its own boundaries.' },
+  cnSeeAll: { zh: '各家代號的完整對照', en: 'All vendor code names' },
+  // money flows
+  flowStages: { zh: '階段', en: 'Stages' },
+  flowNone: { zh: '本站未收錄此階段的獨立單位。', en: 'The site lists no separate unit for this stage.' },
+  flowOther: { zh: '其他相關單位', en: 'Other related units' },
+  flowOtherHelp: { zh: '下列單位屬於組織圖中的「洗錢與變現服務」或「金融管道」區塊，但未列入上方任何階段。', en: 'These units belong to the chart\'s laundering and cash-out services or financial channels blocks but are not assigned to any stage above.' }
 };
 function T(lang, key, vars) {
   var e = PAGE_STRINGS[key] || I18N[key];
@@ -122,6 +147,10 @@ function hasHan(s) { return /[㐀-鿿豈-﫿]/.test(s); }
 function paragraphs(text) {
   return String(text || '').split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
 }
+function lc(s) { return String(s || '').toLowerCase(); }
+function cmpStr(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+/** Code names: by first vendor, then by name (case-insensitive). */
+function cnCompare(a, b) { return cmpStr(lc(a.by[0]), lc(b.by[0])) || cmpStr(lc(a.name), lc(b.name)); }
 function chartHash(eraId, id) { return '#era=' + encodeURIComponent(eraId) + '&sel=' + encodeURIComponent(id); }
 
 /**
@@ -305,12 +334,34 @@ function webPageLd(lang, name, description, rel, crumbs) {
 
 /* ---------- page shell ---------- */
 /**
- * o = { lang, depth (folders below the site root), head, bodyClass, crumbs: [{name, href}], switchHref, main }
+ * o = { lang, depth (folders below the site root), head, bodyClass, crumbs: [{name, href}], switchHref, main,
+ *       current (key in SITE_PAGES of this page, if any) }
  */
+/** Links shared by the footer of every generated page and the header of the unit index: [key, file, label key]. */
+var SITE_PAGES = [
+  ['units', 'units.html', 'unitIndex'],
+  ['methods', 'methods.html', 'pageMethods'],
+  ['codenames', 'codenames.html', 'pageCodenames'],
+  ['flow', 'flow.html', 'pageFlow']
+];
+/**
+ * <nav> with the reading pages; `langUp` is the path from the current page to its language root.
+ * The footer (withHome) marks the current page; the header of the unit index leaves it out.
+ */
+function siteLinks(lang, langUp, current, cls, withHome) {
+  var items = [];
+  if (withHome) items.push('<li><a href="' + langUp + 'index.html">' + esc(T(lang, 'openChartHome')) + '</a></li>');
+  SITE_PAGES.forEach(function (p) {
+    if (!withHome && p[0] === current) return;
+    items.push('<li><a href="' + langUp + p[1] + '"' + (p[0] === current ? ' aria-current="page"' : '') + '>' + esc(T(lang, p[2])) + '</a></li>');
+  });
+  return '<nav class="' + cls + '" aria-label="' + esc(T(lang, 'siteNav')) + '"><ul>' + items.join('') + '</ul></nav>';
+}
 function pageShell(o) {
   var lang = o.lang, up = new Array(o.depth + 1).join('../');
+  var langUp = new Array(o.depth - (lang === 'en' ? 1 : 0) + 1).join('../');
   // explicit index.html so the links also work when the files are opened straight from disk (file://)
-  var homeHref = (lang === 'en' ? (o.depth === 1 ? '' : '../') : (o.depth === 0 ? '' : '../')) + 'index.html';
+  var homeHref = langUp + 'index.html';
   var crumbs = '<nav class="crumbs" aria-label="' + esc(T(lang, 'breadcrumb')) + '"><ol>' + o.crumbs.map(function (c, i) {
     var last = i === o.crumbs.length - 1;
     return '<li>' + (last ? '<span aria-current="page">' + esc(c.name) + '</span>' : '<a href="' + esc(c.href) + '">' + esc(c.name) + '</a>') + '</li>';
@@ -329,7 +380,7 @@ function pageShell(o) {
     '<a class="lang-switch" href="' + esc(o.switchHref) + '" hreflang="' + (lang === 'zh' ? 'en' : 'zh-Hant') + '" lang="' + (lang === 'zh' ? 'en' : 'zh-Hant') + '">' + esc(T(lang, 'langToggle')) + '</a>\n' +
     '</div>\n</header>\n' +
     '<main id="main" class="page">\n' + crumbs + '\n' + o.main + '\n</main>\n' +
-    '<footer class="site-foot">\n<p><a href="' + homeHref + '">' + esc(T(lang, 'openChartHome')) + '</a> · <a href="' + esc(o.indexHref) + '">' + esc(T(lang, 'unitIndex')) + '</a></p>\n</footer>\n' +
+    '<footer class="site-foot">\n' + siteLinks(lang, langUp, o.current, 'foot-nav', true) + '\n</footer>\n' +
     '</body>\n</html>\n';
 }
 
@@ -370,6 +421,13 @@ function unitPage(id, lang) {
   if (e.short) [e.short.zh, e.short.en].forEach(function (s) { if (s && s !== e.names.zh && s !== e.names.en && al.indexOf(s) < 0) al.push(s); });
   (e.aliases || []).forEach(function (a) { if (al.indexOf(a) < 0) al.push(a); });
   if (lang === 'en') al = al.filter(function (a) { return !hasHan(a); });
+  // vendor code names get their own section below; leave them out of the plain alias chips
+  var codes = DPRK.codenameList(id);
+  if (codes.length) {
+    var codeKeys = {};
+    codes.forEach(function (c) { codeKeys[String(c.name).toLowerCase()] = 1; });
+    al = al.filter(function (a) { return !codeKeys[String(a).toLowerCase()]; });
+  }
   var facts = [];
   if (e.founded) facts.push('<span class="fact"><b>' + esc(T(lang, 'founded')) + '</b> ' + esc(e.founded) + '</span>');
   if (e.dissolved) facts.push('<span class="fact"><b>' + esc(T(lang, 'dissolved')) + '</b> ' + esc(e.dissolved) + '</span>');
@@ -377,6 +435,13 @@ function unitPage(id, lang) {
     out.push(section('aliases', T(lang, 'aliases'),
       (al.length ? '<ul class="alias-list">' + al.map(function (a) { return '<li class="chip alias">' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
       (facts.length ? '\n<p class="facts">' + facts.join(' ') + '</p>' : '')));
+  }
+  if (codes.length) {
+    out.push(section('codenames', T(lang, 'cnSection'), '<ul class="cn-list">\n' + stableSort(codes, cnCompare).map(function (c) {
+      refs.addAll(c.sources);
+      return '<li><span class="cn-name">' + esc(c.name) + '</span> <span class="cn-by">' + esc(c.by.join(T(lang, 'sepList'))) + '</span>' +
+        (c.note ? '<span class="cn-note">' + esc(pick(c.note, lang)) + '</span>' : '') + '</li>';
+    }).join('\n') + '\n</ul>\n<p class="small"><a href="../codenames.html">' + esc(T(lang, 'cnSeeAll')) + '</a></p>', T(lang, 'cnSectionHelp')));
   }
 
   // description (+ the single-source status line, as in the panel)
@@ -588,6 +653,7 @@ function indexPage(lang) {
 
   var main = '<header class="u-head">\n<h1>' + esc(T(lang, 'unitIndex')) + '</h1>\n<p class="lead">' + esc(T(lang, 'indexLead', { n: IDS.length })) + '</p>\n' +
     '<p class="cta"><a class="btn primary" href="./">' + esc(T(lang, 'openChartHome')) + '</a></p>\n' +
+    siteLinks(lang, '', 'units', 'page-links', false) + '\n' +
     '<nav class="cat-nav" aria-label="' + esc(T(lang, 'categories')) + '"><ul>' + groups.map(function (g) {
       return '<li><a href="#cat-' + g.cat + '">' + swatch(g.cat) + esc(T(lang, 'cat.' + g.cat)) + ' <span class="muted">' + g.ids.length + '</span></a></li>';
     }).join('') + '</ul></nav>\n</header>\n' +
@@ -616,9 +682,289 @@ function indexPage(lang) {
   return pageShell({
     lang: lang, depth: depth, head: head, bodyClass: 'page-index', crumbs: crumbs,
     switchHref: lang === 'zh' ? 'en/units.html' : '../units.html',
-    indexHref: 'units.html',
+    indexHref: 'units.html', current: 'units',
     main: main
   });
+}
+
+/* ---------- reading pages: methods, vendor code names, flow of funds ---------- */
+/**
+ * Page texts live in content/<page>.<lang>.txt, a small plain-text format read here (zero dependencies):
+ *
+ *   description: one line for <meta name="description">
+ *   ---
+ *   Lead paragraphs (everything before the first heading).
+ *   ## Section title {#id}
+ *   ### Sub-section title {#id}
+ *
+ * Blocks are separated by blank lines; a block whose lines all start with "- " is a list, any other block is
+ * one paragraph (its lines are joined). Inline: [text](href) is a link (relative paths resolve from the page's
+ * own folder, so "unit/rgb.html" and "codenames.html" work in both languages), *text* is set in italics.
+ * Lines starting with "//" are comments. Every heading needs an {#id}; generated lists are attached to ids.
+ */
+function readContent(name, lang) {
+  var rel = 'content/' + name + '.' + lang + '.txt';
+  var text;
+  try { text = readText(rel); } catch (e) { fail('cannot read ' + rel + ': ' + e.message); }
+  var cut = text.indexOf('\n---\n');
+  if (cut < 0) fail(rel + ': missing the "---" line that ends the header');
+  var meta = {};
+  text.slice(0, cut).split('\n').forEach(function (l) {
+    var m = /^(\w+):\s*(.*)$/.exec(l.trim());
+    if (m) meta[m[1]] = m[2].trim();
+  });
+  if (!meta.description) fail(rel + ': "description:" line required');
+  var blocks = [], cur = [];
+  function flush() { if (cur.length) { blocks.push(cur); cur = []; } }
+  text.slice(cut + 5).split('\n').forEach(function (l) {
+    if (/^\s*\/\//.test(l)) return;
+    if (/^#{2,3} /.test(l)) { flush(); blocks.push([l.trim()]); return; }
+    if (!l.trim()) { flush(); return; }
+    cur.push(l.trim());
+  });
+  flush();
+  return { rel: rel, meta: meta, blocks: blocks };
+}
+function inlineText(s, rel) {
+  var out = '', last = 0, re = /\[([^\]]+)\]\(([^)\s]+)\)|\*([^*]+)\*/g, m;
+  while ((m = re.exec(s))) {
+    out += esc(s.slice(last, m.index));
+    if (m[3] != null) out += '<i>' + esc(m[3]) + '</i>';
+    else if (/^https?:/i.test(m[2])) {
+      if (!safeUrl(m[2])) fail(rel + ': unsafe link ' + m[2]);
+      out += '<a href="' + esc(m[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(m[1]) + '</a>';
+    } else {
+      if (/^(?:[a-z][a-z0-9+.\-]*:|\/)/i.test(m[2])) fail(rel + ': links must be http(s) or relative: ' + m[2]);
+      out += '<a href="' + esc(m[2]) + '">' + esc(m[1]) + '</a>';
+    }
+    last = re.lastIndex;
+  }
+  return out + esc(s.slice(last));
+}
+/**
+ * Renders a content file. hooks[id] (HTML) is appended at the end of the section or sub-section with that id;
+ * every hook must find its id. Returns { lead, body, titles: {id: heading HTML} }.
+ */
+function renderContent(c, lang, hooks) {
+  hooks = hooks || {};
+  var lead = [], body = [], titles = {}, open2 = null, open3 = null;
+  var joiner = lang === 'zh' ? '' : ' ';
+  function close(id) { if (hooks[id]) body.push(hooks[id]); body.push('</section>'); }
+  function closeSub() { if (open3) { close(open3); open3 = null; } }
+  function closeSec() { closeSub(); if (open2) { close(open2); open2 = null; } }
+  c.blocks.forEach(function (b) {
+    var h = b.length === 1 ? /^(#{2,3}) (.+?)\s*\{#([a-z0-9-]+)\}$/.exec(b[0]) : null;
+    if (b.length === 1 && /^#{2,3} /.test(b[0]) && !h) fail(c.rel + ': heading needs an {#id}: ' + b[0]);
+    if (h) {
+      var id = h[3];
+      if (titles.hasOwnProperty(id)) fail(c.rel + ': duplicate heading id #' + id);
+      titles[id] = inlineText(h[2], c.rel);
+      if (h[1].length === 2) {
+        closeSec();
+        open2 = id;
+        body.push('<section class="sec sec-' + id + '" aria-labelledby="h-' + id + '">\n<h2 id="h-' + id + '">' + titles[id] + '</h2>');
+      } else {
+        if (!open2) fail(c.rel + ': ### heading outside a ## section: ' + b[0]);
+        closeSub();
+        open3 = id;
+        body.push('<section class="subsec subsec-' + id + '" aria-labelledby="h-' + id + '">\n<h3 id="h-' + id + '">' + titles[id] + '</h3>');
+      }
+      return;
+    }
+    var html = b.every(function (l) { return /^- /.test(l); })
+      ? '<ul class="doc-list">\n' + b.map(function (l) { return '<li>' + inlineText(l.slice(2), c.rel) + '</li>'; }).join('\n') + '\n</ul>'
+      : '<p>' + inlineText(b.join(joiner), c.rel) + '</p>';
+    (open2 ? body : lead).push(html);
+  });
+  closeSec();
+  Object.keys(hooks).forEach(function (k) { if (!titles.hasOwnProperty(k)) fail(c.rel + ': no heading {#' + k + '} for the generated list'); });
+  return { lead: lead.join('\n'), body: body.join('\n'), titles: titles };
+}
+/** o = { key (SITE_PAGES key), file, lang, titleKey, content, lead, headExtra?, body } */
+function docPage(o) {
+  var lang = o.lang, title = T(lang, o.titleKey), rel0 = (lang === 'en' ? 'en/' : '') + o.file;
+  var desc = o.content.meta.description;
+  var crumbs = [
+    { name: T(lang, 'home'), href: 'index.html', rel: lang === 'en' ? 'en/' : '' },
+    { name: title, rel: rel0 }
+  ];
+  var head = seoHead({
+    lang: lang, title: title + (lang === 'zh' ? '｜' : ' | ') + site[lang].siteName, ogTitle: title, description: desc,
+    ogType: 'article', rel: rel0, alt: { zh: o.file, en: 'en/' + o.file }, ld: webPageLd(lang, title, desc, rel0, crumbs)
+  }, '  ');
+  var main = '<article class="doc doc-' + o.key + '">\n<header class="u-head">\n<h1>' + esc(title) + '</h1>\n' +
+    (o.lead ? '<div class="lead">\n' + o.lead + '\n</div>\n' : '') + (o.headExtra || '') + '</header>\n' + o.body + '\n</article>';
+  return pageShell({
+    lang: lang, depth: lang === 'en' ? 1 : 0, head: head, bodyClass: 'page-doc page-' + o.key, crumbs: crumbs,
+    switchHref: lang === 'zh' ? 'en/' + o.file : '../' + o.file, indexHref: 'units.html', current: o.key, main: main
+  });
+}
+
+function methodsPage(lang) {
+  var c = readContent('methods', lang), r = renderContent(c, lang);
+  return docPage({ key: 'methods', file: 'methods.html', lang: lang, titleKey: 'pageMethods', content: c, lead: r.lead, body: r.body });
+}
+
+/**
+ * Vendor naming conventions shown above each vendor's table on the code-name page:
+ * content/codename-vendors.json = { "<by, exactly as in DPRK.addCodenames>": { "zh": "...", "en": "..." } }.
+ * A vendor without an entry, or with an empty text in the page's language, gets no note.
+ */
+var VENDOR_NOTES = (function () {
+  try { return JSON.parse(readText('content/codename-vendors.json')); } catch (e) { fail('content/codename-vendors.json: ' + e.message); }
+})();
+function unitItemList(ids, lang) {
+  return '<ul class="flow-units">\n' + ids.map(function (id) {
+    return '<li>' + unitLink(id, lang, 'unit/') + '<p class="unit-desc">' + esc(excerpt(pick(DPRK.entity(id).descriptions, lang), lang === 'zh' ? 70 : 150, lang)) + '</p></li>';
+  }).join('\n') + '\n</ul>';
+}
+function codenamesPage(lang) {
+  var c = readContent('codenames', lang), r = renderContent(c, lang);
+  var list = DPRK.codenameList(), refs = new RefBook(), parts = r.body ? [r.body] : [];
+  var collator = new Intl.Collator(lang === 'zh' ? 'zh-Hant' : 'en', { sensitivity: 'base', numeric: true });
+  var th = function (k) { return '<th scope="col">' + esc(T(lang, k)) + '</th>'; };
+  var nameCell = function (x) {
+    return '<span class="cn-name">' + esc(x.name) + '</span>' + (x.note ? '<span class="cn-note">' + esc(pick(x.note, lang)) + '</span>' : '');
+  };
+  if (!list.length) {
+    parts.push('<section class="sec sec-cn-empty">\n<p class="muted">' + esc(T(lang, 'cnEmpty')) + '</p>\n</section>');
+  } else {
+    // by unit: units in category order, then by name; each unit's names by vendor, then by name
+    var byUnit = {}, unitIds = [];
+    list.forEach(function (x) {
+      if (!byUnit[x.entityId]) { byUnit[x.entityId] = []; unitIds.push(x.entityId); }
+      byUnit[x.entityId].push(x);
+      refs.addAll(x.sources);
+    });
+    unitIds = stableSort(unitIds, function (a, b) {
+      var ea = DPRK.entity(a), eb = DPRK.entity(b);
+      return (CAT_ORDER.indexOf(ea.category) - CAT_ORDER.indexOf(eb.category)) || collator.compare(mainName(ea, lang), mainName(eb, lang)) || cmpStr(a, b);
+    });
+    parts.push(section('cn-unit', T(lang, 'cnByUnit'), '<div class="table-wrap"><table class="cn-table">\n<thead><tr>' + th('cnUnit') + th('cnName') + th('cnVendor') + '</tr></thead>\n' +
+      unitIds.map(function (id) {
+        var rows = stableSort(byUnit[id], cnCompare);
+        return '<tbody>\n' + rows.map(function (x, i) {
+          return '<tr>' + (i === 0 ? '<th scope="row"' + (rows.length > 1 ? ' rowspan="' + rows.length + '"' : '') + '>' + unitLink(id, lang, 'unit/') + '</th>' : '') +
+            '<td>' + nameCell(x) + '</td><td>' + esc(x.by.join(T(lang, 'sepList'))) + '</td></tr>';
+        }).join('\n') + '\n</tbody>';
+      }).join('\n') + '\n</table></div>'));
+
+    // by vendor: vendors alphabetically; a name registered by two vendors appears under both
+    var vendors = [], byVendor = {}, slugOf = {}, slugs = {};
+    list.forEach(function (x) {
+      x.by.forEach(function (v) { if (!byVendor[v]) { byVendor[v] = []; vendors.push(v); } byVendor[v].push(x); });
+    });
+    vendors = stableSort(vendors, function (a, b) { return cmpStr(lc(a), lc(b)) || cmpStr(a, b); });
+    vendors.forEach(function (v, i) {
+      var s = 'v-' + (lc(v).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || String(i + 1));
+      while (slugs[s]) s += '-' + (i + 1);
+      slugs[s] = 1; slugOf[v] = s;
+    });
+    parts.push(section('cn-vendor', T(lang, 'cnByVendor'),
+      '<nav class="cat-nav" aria-label="' + esc(T(lang, 'cnVendors')) + '"><ul>' + vendors.map(function (v) {
+        return '<li><a href="#' + slugOf[v] + '">' + esc(v) + ' <span class="muted">' + byVendor[v].length + '</span></a></li>';
+      }).join('') + '</ul></nav>\n' +
+      vendors.map(function (v) {
+        var note = VENDOR_NOTES && VENDOR_NOTES[v] && typeof VENDOR_NOTES[v][lang] === 'string' ? VENDOR_NOTES[v][lang].trim() : '';
+        var rows = stableSort(byVendor[v], function (a, b) { return cmpStr(lc(a.name), lc(b.name)); });
+        return '<div class="cn-vendor" id="' + slugOf[v] + '">\n<h3>' + esc(v) + ' <span class="muted count">' + rows.length + '</span></h3>\n' +
+          (note ? '<p class="help">' + esc(note) + '</p>\n' : '') +
+          '<div class="table-wrap"><table class="cn-table">\n<thead><tr>' + th('cnName') + th('cnUnit') + '</tr></thead>\n<tbody>\n' +
+          rows.map(function (x) { return '<tr><td>' + nameCell(x) + '</td><td>' + unitLink(x.entityId, lang, 'unit/') + '</td></tr>'; }).join('\n') +
+          '\n</tbody>\n</table></div>\n</div>';
+      }).join('\n')));
+    parts.push(section('refs', T(lang, 'references'), refs.html(lang)));
+  }
+  return docPage({ key: 'codenames', file: 'codenames.html', lang: lang, titleKey: 'pageCodenames', content: c, lead: r.lead, body: parts.join('\n') });
+}
+
+/**
+ * Flow of funds. Stage ids are headings in content/flow.<lang>.txt. FLOW_MAP assigns entities to stages
+ * (judged from each entity's own description; it is a typology, not a claim that two listed units ever
+ * exchanged funds). Ids that do not exist (yet) are skipped. Entities of the independent blocks in
+ * FLOW_BLOCKS that are not in the map are listed at the end under "Other related units".
+ */
+var FLOW_STAGES = ['steal', 'wallets', 'mix', 'cashout', 'repatriate'];
+var IT_STAGES = ['it-jobs', 'it-pay', 'it-convert', 'it-return'];
+var FLOW_BLOCKS = ['laundering', 'finance'];
+var FLOW_MAP = {
+  // theft: the units whose descriptions centre on cryptocurrency or bank theft
+  'tradertraitor': ['steal'],
+  'cryptocore': ['steal'],
+  'citrine-sleet': ['steal'],
+  'apt38-bluenoroff': ['steal'],
+  'lazarus': ['steal'],
+  // mixers and other laundering services
+  'blender-io': ['mix'],
+  'tornado-cash': ['mix'],
+  'sinbad-io': ['mix'],
+  'chipmixer': ['mix'],
+  'railgun': ['mix'],
+  // cash-out: OTC brokers, exchanges and payment platforms
+  'otc-traders-china': ['cashout'],
+  'garantex': ['cashout'],
+  'huione-group': ['cashout'],
+  // banks and their overseas representatives
+  'foreign-trade-bank': ['repatriate', 'it-return'],
+  'kkbc': ['repatriate', 'it-return'],
+  'korea-daesong-bank': ['repatriate', 'it-return'],
+  'first-credit-bank': ['repatriate'],
+  'ryujong-credit-bank': ['it-return'],
+  // IT-worker income
+  'us-laptop-farms': ['it-jobs'],
+  'taggcar': ['it-jobs'],
+  'asatryan-llc': ['it-jobs'],
+  'fortuna-llc': ['it-jobs'],
+  'wang-shell-companies': ['it-pay'],
+  'quangvietdnbg': ['it-convert']
+};
+function flowPage(lang) {
+  var c = readContent('flow', lang), hooks = {};
+  var collator = new Intl.Collator(lang === 'zh' ? 'zh-Hant' : 'en', { sensitivity: 'base', numeric: true });
+  FLOW_STAGES.concat(IT_STAGES).forEach(function (st) {
+    var ids = Object.keys(FLOW_MAP).filter(function (id) { return FLOW_MAP[id].indexOf(st) >= 0 && DPRK.entity(id); });
+    hooks[st] = ids.length ? unitItemList(ids, lang) : '<p class="muted small">' + esc(T(lang, 'flowNone')) + '</p>';
+  });
+  var r = renderContent(c, lang, hooks);
+  var other = {};
+  ERAS.forEach(function (er) {
+    er.nodes.forEach(function (n) { if (FLOW_BLOCKS.indexOf(n.group) >= 0 && !FLOW_MAP.hasOwnProperty(n.id) && DPRK.entity(n.id)) other[n.id] = 1; });
+  });
+  var otherIds = stableSort(Object.keys(other).sort(), function (a, b) { return collator.compare(mainName(DPRK.entity(a), lang), mainName(DPRK.entity(b), lang)); });
+  var steps = '<nav class="flow-steps" aria-label="' + esc(T(lang, 'flowStages')) + '"><ol>' + FLOW_STAGES.map(function (st) {
+    return '<li><a href="#h-' + st + '">' + r.titles[st] + '</a></li>';
+  }).join('') + '</ol></nav>\n';
+  var body = r.body + (otherIds.length ? '\n' + section('flow-other', T(lang, 'flowOther'), unitItemList(otherIds, lang), T(lang, 'flowOtherHelp')) : '');
+  return docPage({ key: 'flow', file: 'flow.html', lang: lang, titleKey: 'pageFlow', content: c, lead: r.lead, headExtra: steps, body: body });
+}
+
+var DOC_PAGES = [
+  { file: 'methods.html', build: methodsPage },
+  { file: 'codenames.html', build: codenamesPage },
+  { file: 'flow.html', build: flowPage }
+];
+
+/**
+ * Relative links and in-page anchors in the generated pages must resolve: to another generated file, to a file
+ * on disk, or to an id in the same page. index.html and en/index.html (the app) are not checked.
+ */
+function brokenLinks(files) {
+  var bad = [];
+  Object.keys(files).sort().forEach(function (rel) {
+    if (!/\.html$/.test(rel) || rel === 'index.html' || rel === 'en/index.html') return;
+    var html = files[rel], dir = path.posix.dirname(rel), ids = {};
+    html.replace(/\sid="([^"]+)"/g, function (m, id) { ids[id] = 1; return m; });
+    html.replace(/\shref="([^"]*)"/g, function (m, href) {
+      href = href.replace(/&amp;/g, '&');
+      if (/^(?:[a-z][a-z0-9+.\-]*:|\/\/)/i.test(href)) return m;
+      if (href.charAt(0) === '#') { if (href.length > 1 && !ids[decodeURIComponent(href.slice(1))]) bad.push(rel + ': ' + href); return m; }
+      var target = path.posix.normalize(path.posix.join(dir, href.split('#')[0].split('?')[0]));
+      if (target === '.' || target.slice(-1) === '/') return m;
+      if (!files.hasOwnProperty(target) && !fs.existsSync(path.join(ROOT, target))) bad.push(rel + ': ' + href);
+      return m;
+    });
+  });
+  return bad;
 }
 
 /* ---------- index.html head block and en/index.html ---------- */
@@ -649,7 +995,7 @@ function englishIndex(zhIndex) {
 
 /* ---------- sitemap ---------- */
 function sitemap() {
-  var pairs = [['', 'en/'], ['units.html', 'en/units.html']].concat(IDS.map(function (id) { return ['unit/' + id + '.html', 'en/unit/' + id + '.html']; }));
+  var pairs = [['', 'en/'], ['units.html', 'en/units.html']].concat(DOC_PAGES.map(function (p) { return [p.file, 'en/' + p.file]; })).concat(IDS.map(function (id) { return ['unit/' + id + '.html', 'en/unit/' + id + '.html']; }));
   var urls = [];
   pairs.forEach(function (p) {
     [p[0], p[1]].forEach(function (loc) {
@@ -669,6 +1015,7 @@ files['index.html'] = replaceHead(indexHtml, 'zh');
 files['en/index.html'] = englishIndex(files['index.html']);
 LANGS.forEach(function (lang) {
   files[(lang === 'en' ? 'en/' : '') + 'units.html'] = indexPage(lang);
+  DOC_PAGES.forEach(function (p) { files[(lang === 'en' ? 'en/' : '') + p.file] = p.build(lang); });
   IDS.forEach(function (id) { files[(lang === 'en' ? 'en/' : '') + 'unit/' + id + '.html'] = unitPage(id, lang); });
 });
 if (BASE) files['sitemap.xml'] = sitemap();
@@ -681,6 +1028,8 @@ ERAS.forEach(function (er) {
   });
 });
 if (missingNodes.length) fail('era nodes without a unit page: ' + missingNodes.join(', '));
+var broken = brokenLinks(files);
+if (broken.length) fail('links to missing files or anchors:\n  ' + broken.join('\n  '));
 
 // stale files: unit pages whose id is gone, and a sitemap left over from a build with a baseUrl
 var stale = [];
@@ -723,5 +1072,5 @@ changed.forEach(function (c) {
   fs.writeFileSync(absPath, files[c.rel], 'utf8');
 });
 stale.forEach(function (rel) { fs.unlinkSync(path.join(ROOT, rel)); });
-console.log('build-pages: ' + Object.keys(files).length + ' files (' + IDS.length + ' units x 2 languages, 2 unit indexes, index.html head, en/index.html' +
+console.log('build-pages: ' + Object.keys(files).length + ' files (' + IDS.length + ' units x 2 languages, 2 unit indexes, ' + DOC_PAGES.length + ' reading pages x 2 languages, index.html head, en/index.html' +
   (BASE ? ', sitemap.xml' : '') + '), ' + Math.round(total / 1024) + ' KiB; ' + changed.length + ' written, ' + same + ' unchanged, ' + stale.length + ' removed');

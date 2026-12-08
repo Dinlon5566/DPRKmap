@@ -158,7 +158,7 @@ DPRK.addSources({
   },
   'other-kinu-2023-cyber-strategy': {
     title: '북한 사이버 공격 전략의 진화: 대북제재 회피를 위한 외화벌이 수단으로서 사이버 전략 (이승열), 통일정책연구 32(1)',
-    publisher: 'Korea Institute for National Unification (KINU)',
+    publisher: 'Lee Seung-yeol (National Assembly Research Service), in Unification Policy Studies 32(1), published by the Korea Institute for National Unification (KINU)',
     date: '2023',
     url: 'https://doi.org/10.33728/ups.2023.32.1.012',
     type: 'academic'

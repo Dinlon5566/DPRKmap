@@ -255,7 +255,7 @@
       seeAlso(P_ETDA_LAZ, 'ETDA 將 TraderTraitor 與 Jade Sleet 列於 Lazarus 的卡片中。卡片涵蓋範圍見',
         'ETDA lists TraderTraitor and Jade Sleet on its Lazarus card. What that card covers is under', 'lazarus')
     ],
-    aliases: ['Pukchong'],
+    aliases: [],
     malware: [
       M('TraderTraitor apps', 'other', {},
         '以 JavaScript／Electron 寫成、可跨平台的假加密貨幣交易或資產管理程式，安裝後即遭植入後門。', 'Fake cross-platform crypto-trading or portfolio apps written in JavaScript/Electron that install a backdoor.', ['other-cisa-aa22-108a', 'other-wiz-2025-tradertraitor']),
@@ -667,7 +667,7 @@
         'Malpedia\'s APT37 page carries RokRAT, Chinotto, BLUELIGHT, KoSpy and other families, and also files KONNI and NOKKI there. The 2025 multilateral sanctions-monitoring report lists Konni as a separate unit.'),
       P_ETDA_APT37
     ],
-    aliases: ['Group123', 'TEMP.Reaper', 'Red Eyes', 'APT-C-28', 'Moldy Pisces', 'Venus 121'],
+    aliases: ['Group123', 'TEMP.Reaper', 'APT-C-28', 'Moldy Pisces', 'Venus 121'],
     malware: [
       M('ROKRAT', 'rat', { malpedia: 'win.rokrat', mitre: 'S0240' },
         'APT37 最具代表性的遠端存取木馬，以雲端服務作為指揮通道，常藏在韓文 HWP 文件中。', 'APT37\'s signature RAT, which uses cloud services for command and control and often arrives in Korean HWP documents.', ['other-mitre-g0067', 'other-malpedia-apt37']),
@@ -807,14 +807,14 @@
         '跨平台 Python 後門：鍵盤側錄、剪貼簿竊取、瀏覽器帳密與信用卡資料竊取，並安裝 AnyDesk 維持遠端控制。', 'A cross-platform Python backdoor with keylogging, clipboard theft, browser credential and card theft, and AnyDesk installation for remote access.', ['other-mitre-g1052', 'other-malpedia-wagemole', 'other-eset-2025-deceptivedevelopment']),
       M('OtterCookie', 'stealer', { malpedia: 'js.otter_cookie' },
         'JavaScript 惡意程式，ETDA 與 Malpedia 均列為本活動使用的工具。', 'JavaScript malware listed by both ETDA and Malpedia as a tool of this campaign.', ['other-malpedia-wagemole', 'other-etda-contagious-interview']),
-      M('GolangGhost', 'backdoor', { malpedia: 'win.golangghost' },
-        '以 Go 寫成、支援 Windows 與 macOS 的後門，見於 2025 年 ClickFake Interview：可遠端控制、傳檔與竊取 Chrome 資料。', 'A Go backdoor for Windows and macOS seen in the 2025 ClickFake Interview wave. It offers remote control, file transfer and Chrome data theft.', ['other-sekoia-2025-clickfake', 'other-malpedia-wagemole']),
+      M('GolangGhost', 'backdoor', { malpedia: 'win.golangghost', aliases: ['WeaselStore'] },
+        '以 Go 寫成、支援 Windows 與 macOS 的後門，見於 2025 年 ClickFake Interview：可遠端控制、傳檔與竊取 Chrome 資料。ESET 稱之為 WeaselStore，指出其為以 Go 寫成的跨平台竊密程式，又稱 GolangGhost 與 FlexibleFerret。', 'A Go backdoor for Windows and macOS seen in the 2025 ClickFake Interview wave. It offers remote control, file transfer and Chrome data theft. ESET calls it WeaselStore, a multiplatform infostealer written in Go that is also called GolangGhost and FlexibleFerret.', ['other-sekoia-2025-clickfake', 'other-malpedia-wagemole', 'other-eset-2025-09-25-deceptivedevelopment']),
       M('FrostyFerret', 'stealer', { malpedia: 'osx.frostyferret' },
         'macOS 竊密程式，顯示假的 Chrome 提示騙取系統密碼，再傳送至 Dropbox。', 'A macOS stealer that shows a fake Chrome prompt for the system password and sends it to Dropbox.', ['other-sekoia-2025-clickfake', 'other-malpedia-wagemole']),
       M('PylangGhost', 'rat', { malpedia: 'py.pylangghost' },
         'GolangGhost 的 Python 版本，ETDA 列為本活動工具。', 'A Python counterpart of GolangGhost, listed by ETDA as a tool of this campaign.', ['other-malpedia-wagemole', 'other-etda-contagious-interview']),
-      M('FlexibleFerret', 'other', { malpedia: 'osx.flexibleferret' },
-        'macOS 惡意程式家族，Malpedia 列在同一組工具中。', 'A macOS malware family Malpedia files with the same toolset.', ['other-malpedia-wagemole']),
+      M('FlexibleFerret', 'other', { malpedia: 'osx.flexibleferret', aliases: ['WeaselStore'] },
+        'macOS 惡意程式家族，Malpedia 列於同一組工具中。ESET 將 WeaselStore、GolangGhost 與 FlexibleFerret 視為同一家族，對 macOS 版未另取名稱。', 'A macOS malware family Malpedia files with the same toolset. ESET treats WeaselStore, GolangGhost and FlexibleFerret as one family and gives the macOS version no separate name.', ['other-malpedia-wagemole', 'other-eset-2025-09-25-deceptivedevelopment']),
       M('HexEval Loader', 'loader', { mitre: 'S1249' },
         'ATT&CK 列為本組織使用的載入器。', 'A loader ATT&CK lists as used by this group.', ['other-mitre-g1052']),
       M('XORIndex Loader', 'loader', { mitre: 'S1248' },
@@ -864,7 +864,7 @@
     profiles: [P_MAL_WAGEMOLE,
       seeAlso(P_ETDA_CI, 'ETDA 將 Wagemole 與 Contagious Interview 合併為同一張卡片。卡片涵蓋範圍見',
         'ETDA places Wagemole and Contagious Interview on a single card. What that card covers is under', 'contagious-interview')],
-    aliases: ['Nickel Tapestry', 'Void Dokkaebi', 'WaterPlum'],
+    aliases: [],
     ttps: [
       T('T1585.001', '建立帳戶：社群媒體帳戶', 'Establish Accounts: Social Media Accounts',
         '經營看似活躍多年的 GitHub 個人頁與作品集，連在履歷上，幾乎與真人帳號無法分辨。', 'Maintains GitHub profiles with long activity histories, linked from résumés and nearly indistinguishable from real accounts.', ['other-unit42-2023-11']),

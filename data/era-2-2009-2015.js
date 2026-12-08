@@ -26,6 +26,10 @@
   var TALOS = 'other-talos-2017-05-03-konni';
   var AHN = 'other-ahnlab-2018-07-andariel';
   var POE23 = { id: 'poe-2023-171', loc: 'p. 69' };
+  var FEAKIN = 'other-feakin-2013-ijkus';
+  var KINU23 = 'other-kinu-2023-cyber-strategy';
+  var CSIS14 = 'other-csis-2014-nk-cyber-org';
+  var HRNK = 'other-hrnk-2026-rgb';
   var C = 'confirmed', R = 'reported', D = 'disputed', I = 'inferred';
 
   DPRK.addEra({
@@ -34,8 +38,8 @@
     label: { zh: '2009–2015', en: '2009–2015' },
     dateRange: { from: '2009-02', to: '2015-12' },
     summary: {
-      zh: '2009 年 2 月，勞動黨作戰部、35 號室與人民軍偵察局整併為偵察總局（RGB）。北韓大部分具破壞性的網路能力從此集中到這個兼管情報、特種作戰與非法貿易的機關。總參謀部仍保留指揮自動化局、電子戰局等軍事網路單位。2011 年 12 月金正恩繼位。這段期間發生 2009 年七七 DDoS、2013 年 3·20 DarkSeoul 抹除攻擊與 2014 年 Sony 攻擊。「121 局」「110 號研究室（Lab 110）」「Lazarus」等名稱，也在這段期間開始出現在公開報告中。KCC 持續運作，至 2015 年初改組。',
-      en: 'In February 2009 the KWP Operations Department, Office 35 and the KPA Reconnaissance Bureau were merged into the Reconnaissance General Bureau (RGB). This concentrated most of North Korea\'s disruptive cyber capability in a single organ that mixes intelligence, special operations and illicit trade. The General Staff kept military cyber units such as the Command Automation and Electronic Warfare Bureaus. Kim Jong Un succeeded in December 2011. This period saw the July 2009 DDoS, the 20 March 2013 DarkSeoul wiper attack and the 2014 Sony attack, and names such as "Bureau 121", "Lab 110" and "Lazarus" entered public reporting. The KCC kept operating until its reorganisation in early 2015.'
+      zh: '2009 年 2 月，勞動黨作戰部、35 號室與人民軍偵察局整併為偵察總局（RGB）。北韓大部分具破壞性的網路能力從此集中到這個兼管情報、特種作戰與非法貿易的機關。總參謀部仍保留指揮自動化局、電子戰局等軍事網路單位。2011 年 12 月金正恩繼位。這段期間發生 2009 年七七 DDoS、2013 年 3·20 DarkSeoul 抹除攻擊與 2014 年 Sony 攻擊。「121 局」「110 號研究室（Lab 110）」「Lazarus」等名稱，也在這段期間開始出現在公開報告中。韓國《統一政策研究》2023 年刊載的論文認為，這段期間北韓網路攻擊的戰略目標是癱瘓南韓的國家基礎網路，並竊取國家機密與國防技術。KCC 持續運作，至 2015 年初改組。',
+      en: 'In February 2009 the KWP Operations Department, Office 35 and the KPA Reconnaissance Bureau were merged into the Reconnaissance General Bureau (RGB). This concentrated most of North Korea\'s disruptive cyber capability in a single organ that mixes intelligence, special operations and illicit trade. The General Staff kept military cyber units such as the Command Automation and Electronic Warfare Bureaus. Kim Jong Un succeeded in December 2011. This period saw the July 2009 DDoS, the 20 March 2013 DarkSeoul wiper attack and the 2014 Sony attack, and names such as "Bureau 121", "Lab 110" and "Lazarus" entered public reporting. A 2023 paper in KINU\'s journal Unification Policy Studies argues that North Korea\'s strategic aim in this period was to paralyse South Korea\'s national backbone networks and to steal state secrets and defence technology. The KCC kept operating until its reorganisation in early 2015.'
     },
     root: 'leader',
     branches: ['kpa-supreme-command', 'ndc', 'cabinet', 'kwp-cc'],
@@ -58,6 +62,10 @@
         note: { zh: 'CSIS 與 Mandiant 稱第 3 局為「海外情報局」，據報由 35 號室改編。2025 年的報告則稱第 3 局為「技術偵察局」。名稱與職能的演變不明。', en: 'CSIS and Mandiant call the 3rd Bureau "Foreign Intelligence", reportedly formed from Office 35. The 2025 report calls it the "Technical Reconnaissance Bureau". How its name and function evolved is unclear.' } },
       { id: 'rgb-5th-bureau', sources: [{ id: CSIS, loc: 'pp.38–39' }, MAND], confidence: R },
       { id: 'rgb-6th-bureau', sources: [{ id: CSIS, loc: 'pp.38–40' }, DOD13], confidence: R },
+      { id: 'rgb-7th-bureau', sources: [{ id: CSIS, loc: 'pp.38–39' }, { id: KINU23, loc: 'p.331' }], confidence: R,
+        note: { zh: 'CSIS 2015 年的報告與韓國《統一政策研究》2023 年刊載的論文均將第 7 局列為後方支援局。兩者均未說明其與網路行動的關係。', en: 'CSIS\'s 2015 report and a 2023 paper in KINU\'s journal Unification Policy Studies both list the 7th Bureau as the rear-support bureau. Neither links it to cyber operations.' } },
+      { id: 'liaison-128', sources: [{ id: CSIS, loc: 'pp.43–44' }, { id: HRNK, loc: 'pp.15, 34' }], confidence: D,
+        note: { zh: 'CSIS 2015 年的報告指出，128 聯絡所與 414 聯絡所均早於偵察總局成立，原為勞動黨作戰部的情報支援單位，並認為南韓媒體將兩者稱為主要網路單位是言過其實。HRNK 2026 年的報告則將 128 聯絡所列於第 6 局之下，稱其負責無線電干擾、攔截外國情報通訊與駭客攻擊。', en: 'CSIS\'s 2015 report says the 128 and 414 Liaison Offices both predate the RGB as intelligence-support units of the KWP Operations Department, and that South Korean media overstate them as major cyber units. HRNK\'s 2026 report places the 128 Liaison Station under the 6th Bureau and says it handles radio jamming, intercepting foreign intelligence traffic and hacking.' } },
       { id: 'unit-121', sources: [{ id: CSIS, loc: 'pp.38, 41' }, { id: HP, loc: 'pp.22–23' }, CRS, { id: ATP, loc: 'para. E-4' }], confidence: D,
         note: { zh: '名稱：121 部隊／121 局／電子偵察局網路戰指導局。各來源對 121 局的定位說法不一。CSIS 稱 121 局為偵察總局新設的第 7 個局。HP 與 Computerworld 僅指出 121 局是偵察總局下的單位。Mandiant 2022 認為 110 研究所（Lab 110）可能即由 121 局擴編改組而成。ATP 7-100.2 則將 Andariel、Bluenoroff、Lazarus 均列於 121 局之下。', en: 'Names: Unit 121 / Bureau 121 / Electronic Reconnaissance Bureau Cyber Warfare Guidance Bureau. Sources describe it differently. CSIS calls it a new seventh RGB bureau. HP and Computerworld state only that it is an RGB unit. Mandiant 2022 thinks Lab 110 is probably an expanded, reorganised version of it. ATP 7-100.2 places Andariel, Bluenoroff and Lazarus all under Bureau 121.' } },
       { id: 'rc-110', label: { zh: '110 研究所（Lab 110）', en: '110 Research Center (Lab 110)' }, sources: [{ id: HP, loc: 'pp.23, 26, 50' }, { id: CSIS, loc: 'p.42' }, 'doj-2018-park', MAND], confidence: D,
@@ -88,6 +96,8 @@
       { id: 'konni', sources: [M25('p.16'), TALOS], confidence: R,
         note: { zh: '2025 年的多邊制裁監督報告指出 Konni 至少自 2012 年起鎖定俄羅斯官員。Cisco Talos 所知最早的 KONNI 惡意程式行動約在 2014 年 9 月，當時 Talos 並未將這次行動歸於任何國家。這個群集以 KONNI 惡意程式命名，該程式由 Talos 在 2017 年公開描述。', en: 'The 2025 multilateral sanctions-monitoring report says Konni has targeted Russian officials since at least 2012. The earliest KONNI malware campaign known to Cisco Talos dates to about September 2014, and Talos attributed it to no country. The cluster is named after the KONNI malware, which Talos described publicly in 2017.' } },
       { id: 'command-automation-bureau', sources: [{ id: CSIS, loc: 'p.47' }, { id: ATP, loc: 'para. E-3' }], confidence: R },
+      { id: 'gsd-operations-bureau', sources: [{ id: CSIS, loc: 'pp.45–46' }, { id: CSIS14, loc: 'p.2' }], confidence: R,
+        note: { zh: 'CSIS 2014 年的短評指出，作戰局曾被指稱從事網路行動，但相關資訊甚少。CSIS 2015 年的報告認為，作戰局可能負責將網路行動納入常規作戰計畫。', en: 'CSIS\'s 2014 commentary says the bureau has been credited with cyber operations, though little is known about them. CSIS\'s 2015 report suggests it may fold cyber operations into conventional operational planning.' } },
       { id: 'unit-31', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
       { id: 'unit-32', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
       { id: 'unit-56', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
@@ -116,6 +126,8 @@
       { id: 'pic', sources: [{ id: CSIS, loc: 'p.57' }], confidence: R },
       { id: 'kim-chaek-univ', sources: [{ id: CSIS, loc: 'pp.52–53, 55' }, CRS], confidence: R },
       { id: 'kim-il-sung-univ', sources: [{ id: CSIS, loc: 'pp.52, 55' }, CRS], confidence: R },
+      { id: 'kumsong-academy', sources: [{ id: FEAKIN, loc: 'p.72' }], confidence: R,
+        note: { zh: 'Feakin 2013 年的文獻回顧指出，1990 年代中期起北韓設立多所菁英中學，成績頂尖的學生進入平壤第一、第二金星高級中學接受六年教育，其中最優秀者再升入金日成綜合大學、金策工業綜合大學或指揮自動化大學（舊稱美林大學）。這份文獻回顧所依據的是 Duk-Ki Kim 2012 年的論文與 Al Jazeera 2011 年的報導。', en: 'Feakin\'s 2013 literature review says North Korea has set up elite middle schools since the mid-1990s. Top pupils enter the First and Second Kumsong Senior Middle Schools in Pyongyang for six years, and the best then go on to Kim Il Sung University, Kim Chaek University of Technology or the Command Automation University (formerly Mirim). The review relies on a 2012 article by Duk-Ki Kim and a 2011 Al Jazeera report.' } },
 
       // ── 勞動黨（右） ──
       { id: 'kwp-cc', sources: [{ id: HP, loc: 'p.24' }, { id: DOD12, loc: 'p.19' }], confidence: C },
@@ -146,6 +158,9 @@
       { from: 'rgb', to: 'third-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.38' }, MAND], confidence: R },
       { from: 'rgb', to: 'rgb-5th-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.38' }, MAND], confidence: R },
       { from: 'rgb', to: 'rgb-6th-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.38' }, DOD13], confidence: R },
+      { from: 'rgb', to: 'rgb-7th-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'pp.38–39' }, { id: KINU23, loc: 'p.331' }], confidence: R },
+      { from: 'rgb-1st-bureau', to: 'liaison-128', kind: 'confirmed', sources: [{ id: CSIS, loc: 'pp.43–44' }, { id: HRNK, loc: 'pp.15, 34' }], confidence: D,
+        note: { zh: 'CSIS 2015 年的報告將 128 聯絡所列於第 1 局（作戰局）之下。HRNK 2026 年的報告一處將其列於第 6 局之下，另一處在介紹技術偵察局與 110 研究所時，則稱其亦在該體系下運作。', en: 'CSIS\'s 2015 report places the 128 Liaison Office under the 1st (Operations) Bureau. HRNK\'s 2026 report places it under the 6th Bureau in one passage and, in another passage on the Technical Reconnaissance Bureau and the 110th Research Institute, within that broader structure.' } },
       { from: 'rgb', to: 'unit-121', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.38' }, { id: HP, loc: 'p.22' }, CRS], confidence: R,
         note: { zh: 'HP、CSIS、CRS、Computerworld 等多數來源均認為 121 局隸屬偵察總局，ATP 7-100.2 則未載明上級。', en: 'Most sources, including HP, CSIS, CRS and Computerworld, agree Bureau 121 sits in the RGB. ATP 7-100.2 names no parent.' } },
       { from: 'rgb', to: 'rc-110', kind: 'confirmed', sources: [{ id: HP, loc: 'p.26' }, 'doj-2018-park'], confidence: D,
@@ -172,12 +187,13 @@
       { from: 'liaison-414', to: 'rc-63', kind: 'confirmed', sources: [M25('p.16')], confidence: R,
         note: { zh: '依 2025 年報告其中一段的說法，此隸屬關係至 2015 年為止。同一份報告另一處與其組織圖將 63 研究所列於第 3 局之下，反映的是較晚的安排。', en: 'Until 2015, per one passage of the 2025 report. Another passage of the same report and its chart place the centre under the 3rd Bureau, reflecting a later arrangement.' } },
       { from: 'rc-63', to: 'konni', kind: 'inferred', sources: [M25('p.16')], confidence: R,
-        note: { zh: '依 2025 年的報告回推：報告把 Konni 放在 63 研究所下，但沒有說 2012–2015 年時 Konni 是否已在那裡。', en: 'Projected back from the 2025 report, which places Konni under the 63 Research Center but does not say whether it was already there in 2012–2015.' } },
+        note: { zh: '依 2025 年的報告回推。該報告將 Konni 列於 63 研究所之下，但未說明 2012–2015 年時 Konni 是否已隸屬該所。', en: 'Projected back from the 2025 report, which places Konni under the 63 Research Center but does not say whether it was already there in 2012–2015.' } },
       { from: 'mirim-college', to: 'unit-121', kind: 'inferred', layoutReverse: true, sources: [{ id: ATP, loc: 'para. 9-103' }, { id: CSIS, loc: 'p.42' }], confidence: R,
         label: { zh: '輸送駭客', en: 'feeds hackers' },
         note: { zh: 'ATP 稱至 2009 年每年約有 100 名畢業生成為人民軍駭客。CSIS 記載一名美林畢業生主持偵察總局研究所。', en: 'ATP: as of 2009, about 100 graduates a year became KPA hackers. CSIS records a Mirim graduate leading an RGB lab.' } },
 
       { from: 'gsd', to: 'command-automation-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }, { id: ATP, loc: 'para. E-3' }], confidence: R },
+      { from: 'gsd', to: 'gsd-operations-bureau', kind: 'confirmed', sources: [{ id: CSIS, loc: 'pp.45–46' }, { id: CSIS14, loc: 'p.2' }], confidence: R },
       { from: 'command-automation-bureau', to: 'unit-31', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
       { from: 'command-automation-bureau', to: 'unit-32', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
       { from: 'command-automation-bureau', to: 'unit-56', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.47' }], confidence: R },
@@ -197,7 +213,7 @@
       { from: 'ndc', to: 'mss', kind: 'confirmed', sources: [{ id: HP, loc: 'p.22' }, { id: DOD13, loc: 'p.13' }], confidence: D,
         note: { zh: 'HP 將國家安全保衛部列於國防委員會之下，國防部 2013 年的報告則稱國家安全保衛部直接向金正恩負責。', en: 'HP draws the State Security Department under the NDC, while DoD 2013 says the State Security Department reports directly to Kim Jong Un.' } },
       { from: 'mss', to: 'apt37', kind: 'inferred', sources: [MAND, M25('p.18')], confidence: I,
-        note: { zh: '這是推測：把 APT37 連到國家安全保衛部（今國家保衛省）是較晚的說法。Mandiant 2022 認為 APT37 的活動最符合該機關的需要，2025 年的報告則說國家保衛省轄有 Scarcruft（APT37）。2012–2015 年當時沒有來源這樣說。', en: 'Inferred. Linking APT37 to the State Security Department (today\'s Ministry of State Security) comes from later reporting. Mandiant (2022) says its activity best fits that ministry\'s agenda, and the 2025 report says the ministry controls Scarcruft (APT37). No source from 2012–2015 says so.' } },
+        note: { zh: '此為推測。將 APT37 連結至國家安全保衛部（今國家保衛省）是較晚的說法。Mandiant 2022 認為 APT37 的活動最符合該機關的需要，2025 年的報告則指出國家保衛省轄有 Scarcruft（APT37）。2012–2015 年當時並無來源如此記載。', en: 'Inferred. Linking APT37 to the State Security Department (today\'s Ministry of State Security) comes from later reporting. Mandiant (2022) says its activity best fits that ministry\'s agenda, and the 2025 report says the ministry controls Scarcruft (APT37). No source from 2012–2015 says so.' } },
 
       { from: 'cabinet', to: 'kcc', kind: 'confirmed', sources: [{ id: CSIS, loc: 'pp.53–54' }], confidence: R },
       { from: 'kcc', to: 'kcc-overseas', kind: 'confirmed', sources: [{ id: HP, loc: 'p.13' }, { id: CSIS, loc: 'p.54' }], confidence: R },
@@ -207,6 +223,13 @@
         label: { zh: '輸送人才', en: 'feeds graduates' } },
       { from: 'kim-il-sung-univ', to: 'kcc', kind: 'inferred', layoutReverse: true, sources: [{ id: CSIS, loc: 'p.55' }], confidence: R,
         label: { zh: '輸送人才', en: 'feeds graduates' } },
+      { from: 'kumsong-academy', to: 'kim-il-sung-univ', kind: 'inferred', layoutReverse: true, sources: [{ id: FEAKIN, loc: 'p.72' }], confidence: R,
+        label: { zh: '升學', en: 'students move on to' } },
+      { from: 'kumsong-academy', to: 'kim-chaek-univ', kind: 'inferred', layoutReverse: true, sources: [{ id: FEAKIN, loc: 'p.72' }], confidence: R,
+        label: { zh: '升學', en: 'students move on to' } },
+      { from: 'kumsong-academy', to: 'mirim-college', kind: 'inferred', layoutReverse: true, sources: [{ id: FEAKIN, loc: 'p.72' }], confidence: R,
+        label: { zh: '升學', en: 'students move on to' },
+        note: { zh: 'Feakin 2013 年的文獻回顧指出，金星高級中學的頂尖學生可升入指揮自動化大學（舊稱美林大學），畢業後派往偵察總局或總參謀部的部隊，或出國受訓。', en: 'Feakin\'s 2013 literature review says top pupils from the Kumsong senior middle schools may go on to the Command Automation University (formerly Mirim) and are then posted to RGB or General Staff units or sent abroad for training.' } },
 
       { from: 'kwp-cc', to: 'ufd', kind: 'confirmed', sources: [MAND, { id: DOD13, loc: 'p.13' }], confidence: C },
       { from: 'kwp-cc', to: 'office-39', kind: 'confirmed', sources: [TG839], confidence: C },
@@ -231,7 +254,7 @@
     ],
     caveats: [
       { zh: '121 局、110 研究所（Lab 110）、91 號室、180 部隊可能是同一單位的不同番號、掩護名稱或前後身，公開來源無法分辨其異同。', en: 'Bureau 121, Lab 110, the No. 91 Office and Unit 180 may be different designations, cover names or predecessors of the same unit. Public sources cannot tell them apart.' },
-      { zh: '偵察總局各局的編號與職能取自 Bermudez 2010、CSIS 2015 與 Mandiant 2022，彼此不盡一致，第 3 局的職能就是一例。', en: 'RGB bureau numbers and functions come from Bermudez 2010, CSIS 2015 and Mandiant 2022 and do not fully agree, for example on the 3rd Bureau\'s function.' },
+      { zh: '偵察總局各局的編號與職能取自 Bermudez 2010、CSIS 2015 與 Mandiant 2022，彼此不盡一致，第 3 局的職能即為一例。韓國《統一政策研究》2023 年刊載的論文另有一說：偵察總局共 6 個局，即作戰局（第 1 局）、偵察局（第 2 局）、海外情報局（第 3 局）、對南調整局（第 5 局）、技術局（第 6 局）與後方支援局（第 7 局），並稱第 3 局即 121 局。CSIS 2015 年的報告則將 121 局列為第 3 局以外、新增的第七個局。', en: 'RGB bureau numbers and functions come from Bermudez 2010, CSIS 2015 and Mandiant 2022 and do not fully agree, for example on the 3rd Bureau\'s function. A 2023 paper in KINU\'s journal Unification Policy Studies gives another account: six bureaus, namely Operations (1st), Reconnaissance (2nd), Foreign Intelligence (3rd), Inter-Korean Coordination (5th), Technical (6th) and Rear Support (7th), with the 3rd Bureau being Bureau 121. CSIS\'s 2015 report instead treats Bureau 121 as a new seventh bureau, separate from the 3rd.' },
       { zh: 'Lazarus、Kimsuky 是資安業者的群集名稱，不是北韓的單位名。這些名稱與單位的對應多為事後推論。', en: 'Lazarus and Kimsuky are vendor cluster names, not DPRK unit names. Their mapping onto units is largely retrospective inference.' },
       { zh: '國防委員會（NDC）與 2016 年 6 月成立的國務委員會（SAC）是不同機關。人民武力部 2016 年改稱人民武力省，2020 年改名為國防省。', en: 'The NDC is not the State Affairs Commission, which was established in June 2016. The MPAF was renamed Ministry of National Defence only in 2020.' },
       { zh: 'Temp.Hermit、APT38、Andariel、APT37、Konni 均為資安業者較晚公開的名稱，大多在 2016–2018 年間。本時代當年的報告並未使用這些名稱。資安業者的報告將這些群集的活動回溯至 2009–2015 年，Konni 的回溯則來自 2025 年的多邊制裁監督報告。Andariel 可能早至 2009 年，APT37 與 Konni 自 2012 年起，Temp.Hermit 自 2013 年起，APT38 自 2014 年起。這些群集的上級單位均見於較晚的報告，當年的來源並未記載。', en: 'Temp.Hermit, APT38, Andariel, APT37 and Konni are names that security companies published only later, mostly in 2016–2018, and reports from this period do not use them. The companies\' reports date their activity back to 2009–2015. For Konni, the dating comes from the 2025 multilateral sanctions-monitoring report. Andariel may date from 2009, APT37 and Konni from 2012, Temp.Hermit from 2013 and APT38 from 2014. Their parent units appear only in later reporting, not in sources from the time.' }

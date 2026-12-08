@@ -1,0 +1,46 @@
+// content/flow.en.txt — text of the "Flow of funds" page (en/flow.html). The unit lists under each stage are generated from FLOW_MAP in scripts/build-pages.js and attached to the heading with the same id.
+description: How cryptocurrency stolen by North Korea and the income of North Korean IT workers move through wallets, mixers, over-the-counter brokers and banks: the theft units, laundering services and financial channels on this site, arranged by stage.
+---
+This page arranges the theft units, laundering and cash-out services and financial channels on this site by stage. It is a typology: a unit listed under a stage is one that public sources say has played a part at that stage, and the page does not claim that any two listed units ever exchanged a particular sum. Each unit page has the details and sources.
+
+The stages follow the laundering diagram in Alex O'Neill's 2024 report for the Royal United Services Institute (RUSI), *Upholding North Korea Sanctions in the Age of Decentralised Finance*, with the banking channels that return funds to North Korea added at the end.
+
+## Theft {#steal}
+
+North Korean theft units break into cryptocurrency exchanges, cross-chain bridges, wallet services and financial institutions and take control of the assets. One method described in public sources is to lure victims into downloading fake cryptocurrency trading software. Vendors and governments name and divide these units differently, as the [vendor code-name table](codenames.html) shows.
+
+## Transfer to controlled wallets {#wallets}
+
+In O'Neill's (2024) diagram, stolen assets first go to receiving wallets controlled by North Korea, then to a mixing service, and after mixing to further North Korean-controlled wallets.
+
+## Mixing and chain-hopping {#mix}
+
+A mixer pools the funds of many users to break the trail back to their source. O'Neill (2024) notes that North Korea also moves assets between blockchains to make them harder to trace. From 2022 the US Treasury sanctioned mixing services including Blender.io, Tornado Cash and Sinbad.io, alleging that North Korea used them to launder funds. The sanctions on Tornado Cash were lifted in 2025.
+
+## Over-the-counter cash-out {#cashout}
+
+Over-the-counter (OTC) brokers convert cryptocurrency into cash or bank deposits privately, outside exchanges. The US Treasury says North Korea uses a network of OTC brokers to turn stolen cryptocurrency into fiat currency and so avoid the scrutiny of financial institutions. Some exchanges and payment platforms are also alleged to have handled North Korean proceeds, such as Cambodia's Huione Group, which the US Financial Crimes Enforcement Network found to be of "primary money laundering concern".
+
+## Return to North Korea {#repatriate}
+
+The site places North Korean banks and their overseas representatives at the last stage. The US Treasury has sanctioned several overseas representatives of North Korean banks, alleging that they managed or moved funds for North Korea, including proceeds of cybercrime. Public sources say little about how each bank relates to the cyber units.
+
+## The route for IT workers' income {#it}
+
+North Korean IT workers are hired by companies in many countries under false or borrowed identities, and their income travels by another route. The stages below are drawn from the official documents on this site.
+
+### Getting hired {#it-jobs}
+
+IT workers need their employers to believe they are based locally. The US Justice Department has charged several facilitators who ran "laptop farms" in the United States: they received the company laptops that employers sent out, so that North Korean IT workers abroad appeared to be working from the United States. In Russia, the US Treasury alleges that local companies signed contracts with North Korean trading companies to employ IT workers sent by them.
+
+### Receiving pay {#it-pay}
+
+In a case announced by the US Justice Department, facilitators set up shell companies with websites and bank accounts so that IT workers appeared to be working for legitimate US businesses. The salaries that victim companies paid went through these accounts to co-conspirators abroad.
+
+### Conversion {#it-convert}
+
+The US Treasury alleges that a Vietnamese national used his company to exchange money for North Koreans, converting funds that included IT workers' income into cryptocurrency.
+
+### Return to North Korea {#it-return}
+
+US Treasury actions in 2023 and 2025 allege that several representatives of North Korean banks handled IT workers' income or other foreign-currency earnings.

@@ -1,0 +1,38 @@
+{
+  "Microsoft": {
+    "zh": "Microsoft 自 2023 年 4 月起以天氣現象命名威脅行為者。國家級行為者依來源國共用一個家族名，北韓為 Sleet，再以形容詞區分個別群組。尚在發展中的群集暫以 Storm 加四位數字編號，取代先前的 DEV 編號。改制前的名稱多取自化學元素，例如 ZINC、THALLIUM、PLUTONIUM。",
+    "en": "Since April 2023 Microsoft has named threat actors after weather events. Nation-state actors share a family name by country of origin, Sleet for North Korea, with an adjective to tell groups apart. Developing clusters receive a temporary Storm number with four digits, which replaced the earlier DEV numbers. Most names from before the change were chemical elements, such as ZINC, THALLIUM and PLUTONIUM."
+  },
+  "Google / Mandiant": {
+    "zh": "Mandiant 與 Google 威脅分析小組（TAG）原本各有命名體系，兩者合組 Google 威脅情報小組（GTIG）後，於 2026 年 7 月改用兩個字組成的代號，第二個字表示歸屬，北韓為 NEPTUNE，例如 APT37 改稱 PLAIN NEPTUNE。尚在調查初期的群集仍以 UNC 編號追蹤。APT、UNC 與 TEMP. 開頭的名稱出自 Mandiant，ARCHIPELAGO、PUKCHONG 等名稱出自 Google TAG 或 GTIG 的報告。",
+    "en": "Mandiant and Google's Threat Analysis Group (TAG) once kept separate naming systems. After the two were combined into Google Threat Intelligence Group (GTIG), it moved in July 2026 to two-word cryptonyms in which the second word gives the attribution, NEPTUNE for North Korea, so that APT37 became PLAIN NEPTUNE. Clusters at an early stage of investigation are still tracked as UNC numbers. Names beginning with APT, UNC and TEMP. come from Mandiant, while names such as ARCHIPELAGO and PUKCHONG come from reports by Google TAG or GTIG."
+  },
+  "CrowdStrike": {
+    "zh": "CrowdStrike 以各國的代表動物命名國家級敵手，例如俄羅斯為 BEAR、中國為 PANDA，北韓敵手的名稱則以 CHOLLIMA 結尾。CrowdStrike 自 2025 年 6 月起與 Microsoft 合作對照雙方的名稱，但不強求單一的命名標準。2026 年 1 月 CrowdStrike 表示 Labyrinth Chollima 已分化為三個敵手，另立 Golden Chollima 與 Pressure Chollima。",
+    "en": "CrowdStrike names nation-state adversaries after an animal associated with their country, such as BEAR for Russia and PANDA for China, and its North Korean adversaries end in CHOLLIMA. Since June 2025 CrowdStrike has worked with Microsoft to map their names to each other without imposing a single naming standard. In January 2026 CrowdStrike said Labyrinth Chollima had evolved into three adversaries and designated Golden Chollima and Pressure Chollima as separate adversaries."
+  },
+  "Secureworks": {
+    "zh": "Secureworks 反威脅小組（CTU）自 2016 年 11 月起改以文字名稱稱呼威脅群組，與特定國家相連的群組冠以代表該國的前綴，北韓為 NICKEL。CTG 開頭的編號亦為 CTU 所用。CTU 於 2025 年 2 月隨 Secureworks 併入 Sophos，相關威脅檔案今刊於 Sophos 網站。",
+    "en": "Since November 2016 the Secureworks Counter Threat Unit (CTU) has given threat groups word names, with a prefix for the country a group is linked to, NICKEL for North Korea. Numbers beginning with CTG are also CTU designations. The CTU joined Sophos when Sophos completed its acquisition of Secureworks in February 2025, and the threat profiles are now published on the Sophos website."
+  },
+  "Palo Alto Unit 42": {
+    "zh": "Palo Alto Networks Unit 42 自 2022 年 7 月起以星座命名威脅群組，名稱由修飾詞加星座組成，北韓為 Pisces（雙魚座），修飾詞本身並無特別含意。Contagious Interview 與 Wagemole 兩項行動則以群集編號 CL-STA-0240 與 CL-STA-0241 追蹤。",
+    "en": "Since July 2022 Palo Alto Networks Unit 42 has named threat groups after constellations, combining a modifier with a constellation, Pisces for North Korea. The modifier carries no particular meaning. The Contagious Interview and Wagemole campaigns are tracked under the cluster numbers CL-STA-0240 and CL-STA-0241."
+  },
+  "Proofpoint": {
+    "zh": "Proofpoint 的行為者名稱由 TA 加數字組成。Proofpoint 將一般稱為 Kimsuky 的活動分為 TA406、TA408、TA427 三個行為者追蹤。",
+    "en": "Proofpoint names actors with TA and a number. It tracks the activity generally called Kimsuky as three actors, TA406, TA408 and TA427."
+  },
+  "Kaspersky": {
+    "zh": "Kimsuky、ScarCruft、Bluenoroff 三個名稱均出自 Kaspersky 的報告。Kimsuky 原為其 2013 年報告中的行動名稱，ScarCruft 與 Bluenoroff 則為其 2016 年與 2017 年報告所取的群組名稱。",
+    "en": "The names Kimsuky, ScarCruft and Bluenoroff all come from Kaspersky reports. Kimsuky was the operation name in its 2013 report, while ScarCruft and Bluenoroff were group names it gave in 2016 and 2017."
+  },
+  "Datadog": {
+    "zh": "Datadog 以各國原生的犬種命名國家級群集，北韓為豐山犬（Pungsan）。",
+    "en": "Datadog names nation-state clusters after dog breeds native to their country, the Pungsan for North Korea."
+  },
+  "US Government": {
+    "zh": "HIDDEN COBRA 為美國政府對北韓政府惡意網路活動的總稱，並非單一群組。BeagleBoyz 為其中的一個子集，TraderTraitor 則最初用以指一系列木馬化的加密貨幣應用程式。",
+    "en": "HIDDEN COBRA is the US Government's collective name for malicious cyber activity by the North Korean government, not a single group. BeagleBoyz is one subset of it, and TraderTraitor first referred to a series of trojanized cryptocurrency applications."
+  }
+}

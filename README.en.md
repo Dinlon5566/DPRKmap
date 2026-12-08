@@ -44,6 +44,8 @@ index.html                  the page and the fixed <script> load order (the orde
 site.json                   texts for the home page head (site names, titles, descriptions), baseUrl, author, dateModified and analyticsId (Google Analytics measurement id; leave it out for no tracking tag)
 en/index.html               English entry page of the chart (generated from index.html)
 units.html, en/units.html   unit index per language (generated)
+methods.html, codenames.html, flow.html (and en/)  three reading pages: methods and limitations, vendor code names, flow of funds (generated)
+content/                    text of the three reading pages (content/<page>.<lang>.txt) and vendor naming notes (codename-vendors.json)
 unit/, en/unit/             one static page per unit and language (generated)
 sitemap.xml                 generated only when site.json has a baseUrl
 css/pages.css               styles for the static unit pages and indexes
@@ -82,6 +84,13 @@ data/corroboration.js       corroboration: independent public sources for units 
 data/ops.js                 major operations and incidents (with losses and attribution sources), targets (sectors, countries and regions)
 data/enrich.js              disputed or weakly attributed incidents (marked "disputed" or "reported") and background for thinly covered bodies
 data/history-apt.js         2009–2015 timeline, operations and intel for Temp.Hermit, APT38, Andariel, APT37 and Konni
+data/sources-reorg.js, data/reorg.js                   2025–2026 renamings and reorganisations (the renamed RGB and Ministry of State Security)
+data/sources-crypto-2026.js, data/crypto-2026.js       2025–2026 cryptocurrency thefts, laundering services and annual estimates
+data/sources-official-2026.js, data/official-2026.js   2023–2026 indictments, forfeitures, sanctions and IT-worker advisories
+data/sources-vendor-2026.js, data/vendor-2026.js       2025–2026 security-vendor research and disagreements over cluster attribution
+data/sources-background.js, data/background.js         background on the early structure, strategy and headcount estimates
+data/sources-codenames.js, data/codenames.js           vendor code names and who coined each one (DPRK.addCodenames)
+data/sources-ops-history.js, data/ops-history.js       notable incidents from 2009–2024 added later
 data/names-ko.js            Korean names (only those that can be checked against official Korean-language sources)
 data/era-*.js               nodes, links, changes and caveats for the four eras
 data/_fixture.js            fake data for development (not loaded; used by validator --fixture)
@@ -102,7 +111,7 @@ node scripts/validate.js --fixture  # validate the development fixture only
 
 It prints node and edge counts per era. Any error (codes starting with E) exits with status 1; warnings (codes starting with W) do not affect the result. The codes are explained in `data/_schema.md`.
 
-In-browser self-test: add `#selftest=1` to the address (or run `DPRK.app.selfTest()` in the console). It lays out each era and checks geometry, node overlaps and the frames of the separate blocks, selects every node through the click handler and checks the side panel, switches to the English interface once, and then checks the home introduction and its "Start here" links. When everything passes the console prints `SELFTEST OK …`; otherwise it prints `SELFTEST FAIL` with the list of failures.
+In-browser self-test: add `#selftest=1` to the address (or run `DPRK.app.selfTest()` in the console). It lays out each era and checks geometry, node overlaps and the frames of the separate blocks, selects every node through the click handler and checks the side panel, switches to the English interface once, and then checks the home introduction and its "Starting points" links. When everything passes the console prints `SELFTEST OK …`; otherwise it prints `SELFTEST FAIL` with the list of failures.
 
 ## Static pages
 
