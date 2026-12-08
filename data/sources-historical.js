@@ -149,5 +149,25 @@ DPRK.addSources({
       zh: '部落格文章，數字（17,000 人等）來自商業威脅評等，可信度低；僅用於「121 部隊 1998 年成立」一說。',
       en: 'Blog post whose figures (e.g. 17,000 staff) come from a commercial threat rating; low reliability, used only for the "Unit 121 created in 1998" claim.'
     }
+  },
+  'other-csis-2014-nk-cyber-org': {
+    title: 'The Organization of Cyber Operations in North Korea (Jenny Jun, Scott LaFoy and Ethan Sohn)',
+    publisher: 'Center for Strategic and International Studies (CSIS), Korea Chair Platform',
+    date: '2014-12-18',
+    type: 'academic'
+  },
+  'other-kinu-2023-cyber-strategy': {
+    title: '북한 사이버 공격 전략의 진화: 대북제재 회피를 위한 외화벌이 수단으로서 사이버 전략 (이승열), 통일정책연구 32(1)',
+    publisher: 'Korea Institute for National Unification (KINU)',
+    date: '2023',
+    url: 'https://doi.org/10.33728/ups.2023.32.1.012',
+    type: 'academic'
+  },
+  'other-etnews-2016-03-03-kim-heung-kwang': {
+    title: '[이현덕이 만난 생각의 리더] 컴퓨터공학 교수 출신 탈북자 김흥광 NK지식인연대 대표',
+    publisher: 'Electronic Times (etnews)',
+    date: '2016-03-03',
+    url: 'https://www.etnews.com/20160303000173',
+    type: 'media'
   }
 });

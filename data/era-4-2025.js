@@ -66,14 +66,14 @@
       n('tradertraitor'),
       n('cryptocore'),
       n('moonstone-sleet', { confidence: I,
-        note: { zh: '與 110 研究所的隸屬是推測，2025 年多邊制裁監督報告的正文列為「隸屬未確認」。', en: 'Its place under the 110 Research Center is only suspected. The text of the 2025 multilateral sanctions-monitoring report lists its affiliation as unconfirmed.' } }),
+        note: { zh: '與 110 研究所的隸屬是推測，2025 年的多邊制裁監督報告在正文中列為「隸屬未確認」。', en: 'Its place under the 110 Research Center is only suspected. The text of the 2025 multilateral sanctions-monitoring report lists its affiliation as unconfirmed.' } }),
       n('chosun-expo', { category: 'front', label: { zh: '朝鮮博覽會合資公司', en: 'Chosun Expo Joint Venture Corporation' } }),
       n('liaison-722'),
       n('rc-63', { confidence: D, label: { zh: '63 研究所', en: '63 Research Center' },
-        note: { zh: '2025 年多邊制裁監督報告其中一處把 63 研究所放在第 3 局之下。同一份報告另一處卻指出，63 研究所原屬 414 聯絡所，2015 年改為偵察總局直屬。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report says it belonged to the 414 Liaison Office until 2015 and has since reported directly to the RGB.' } }),
+        note: { zh: '2025 年的多邊制裁監督報告其中一處將 63 研究所列於第 3 局之下。同一份報告另一處卻指出，63 研究所原屬 414 聯絡所，2015 年改為偵察總局直屬。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report says it belonged to the 414 Liaison Office until 2015 and has since reported directly to the RGB.' } }),
       n('kimsuky'),
       n('ta408', { label: { zh: 'TA408', en: 'TA408' },
-        note: { zh: '部分資料把這個單位印成 TA406，但 TA406 是 Konni 的別名。2025 年多邊制裁監督報告的正文寫的是 TA408，又稱 Cerium。', en: 'Some material prints this unit as TA406, but TA406 is an alias of Konni. The text of the 2025 multilateral sanctions-monitoring report names TA408, also known as Cerium.' } }),
+        note: { zh: '部分資料把這個單位印成 TA406，但 TA406 是 Konni 的別名。2025 年的多邊制裁監督報告在正文中寫的是 TA408，又稱 Cerium。', en: 'Some material prints this unit as TA406, but TA406 is an alias of Konni. The text of the 2025 multilateral sanctions-monitoring report names TA408, also known as Cerium.' } }),
       n('konni'),
       n('office-970'),
       n('andariel'),
@@ -113,7 +113,7 @@
       n('gb-75'),
       n('ryugyong'),
       n('sans-fab'),
-      n('sangsin', { note: { zh: '2025 年多邊制裁監督報告的組織圖列出 Sangsin，但逐一介紹各單位的正文未提。報告另一處關於 IT 工作者的個案研究則談到 Sangsin。', en: 'The organisation chart in the 2025 multilateral sanctions-monitoring report lists Sangsin, but the report\'s unit-by-unit overview does not. A case study on IT workers elsewhere in the report covers it.' } }),
+      n('sangsin', { note: { zh: '2025 年的多邊制裁監督報告在組織圖中列出 Sangsin，但逐一介紹各單位的正文未提。報告另一處關於 IT 工作者的個案研究則談到 Sangsin。', en: 'The organisation chart in the 2025 multilateral sanctions-monitoring report lists Sangsin, but the report\'s unit-by-unit overview does not. A case study on IT workers elsewhere in the report covers it.' } }),
       n('it-worker-unit-mid', { category: 'mixed', confidence: I,
         note: { zh: '與軍需工業部的隸屬是推測，報告正文沒有對應段落。', en: 'Its place under the MID is only suspected. The report text has no matching passage.' } }),
       n('sed'),
@@ -220,7 +220,7 @@
       e('third-bureau', 'rc-110'),                                          // M183 528 V647 H124 V673
       e('third-bureau', 'liaison-722'),                                     // bus 647 → V673 @582
       e('third-bureau', 'rc-63', C, { confidence: D, sources: [F1, M('p. 14'), M('p. 16')],
-        note: { zh: '2025 年多邊制裁監督報告其中一處把 63 研究所放在第 3 局下。同一份報告另一處則指出 63 研究所 2015 年起直屬偵察總局。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report instead says the 63 Research Center has reported directly to the RGB since 2015.' } }), // bus @810
+        note: { zh: '2025 年的多邊制裁監督報告其中一處將 63 研究所列於第 3 局之下。同一份報告另一處則指出 63 研究所 2015 年起直屬偵察總局。', en: 'One passage of the 2025 multilateral sanctions-monitoring report places the 63 Research Center under the Third Bureau. Another passage of the same report instead says the 63 Research Center has reported directly to the RGB since 2015.' } }), // bus @810
       e('third-bureau', 'office-970'),                                      // bus @1041
       e('third-bureau', 'liaison-414'),                                     // bus @1257
       e('rc-110', 'chosun-expo'),                                           // M227 690 H282
@@ -231,17 +231,32 @@
       e('rc-110', 'citrine-sleet'),
       e('rc-110', 'tradertraitor'),
       e('rc-110', 'cryptocore'),
-      e('rc-63', 'kimsuky'),                                                // spine M706 707 V836 → H729
-      e('rc-63', 'ta408'),
-      e('rc-63', 'konni'),
-      e('office-970', 'andariel'),                                          // M953 708 V739 H973
+      e('rc-63', 'kimsuky', C, { confidence: C,                            // spine M706 707 V836 → H729
+        sources: [F1, { id: 'other-ic3-csa-2024-05-02-kimsuky', loc: 'p. 2' }, { id: 'poe-2023-171', loc: 'p. 69, figure XXXVII' }, 'mandiant-2022-not-so-lazarus', 'other-dtex-2025-05-14-cyber-syndicate'],
+        note: { zh: '美國聯邦調查局、國務院與國家安全局 2024 年的聯合警示指出，Kimsuky 在行政上隸屬 63 研究所，該所為偵察總局內的單位。聯合國專家小組 2023 年的報告依會員國資料，也將 Kimsuky 對應至 63 研究所。Mandiant 2022 年曾將 Kimsuky 歸入偵察總局第 5 局，2023 年的評估則不再標示各組所屬的局。資安公司 DTEX 2025 年的評估未提及 63 研究所，而是將 Kimsuky 與 Andariel 歸於第 3 局同一個間諜單位之下。',
+                en: 'A 2024 joint advisory by the FBI, the State Department and the NSA says Kimsuky is administratively subordinate to the 63 Research Center, an element of the RGB. The UN Panel of Experts\' 2023 report, drawing on Member State information, also pairs Kimsuky with the 63 Research Center. Mandiant placed Kimsuky in the RGB\'s 5th Bureau in 2022, but its 2023 assessment no longer assigned groups to bureaus. The security firm DTEX\'s 2025 assessment does not mention the 63 Research Center and groups Kimsuky with Andariel in a single 3rd Bureau espionage element.' } }),
+      e('rc-63', 'ta408', C, { confidence: D,
+        sources: [F1, 'mandiant-2022-not-so-lazarus', 'other-dtex-2025-05-14-cyber-syndicate'],
+        note: { zh: '2025 年的多邊制裁監督報告依參與國資料，將 TA408（又稱 Cerium）列於 63 研究所之下。Mandiant 2022 年則認為 Cerium 的活動屬於 325 局，該局於 2021 年新設，專責蒐集新冠疫情情報。資安公司 DTEX 2025 年也指出這個群組過去即為 325 局，並將 TA408 歸於第 3 局另一個間諜單位之下，與 Kimsuky 分開。目前未見任何政府以本國名義說明 TA408 的上級單位。',
+                en: 'The 2025 multilateral sanctions-monitoring report, citing participating-state information, lists TA408 (also called Cerium) under the 63 Research Center. Mandiant assessed in 2022 that the activity tracked as Cerium belongs to Bureau 325, a unit set up in 2021 to gather COVID-19 intelligence. The security firm DTEX said in 2025 that the group was historically Bureau 325, and places it under a separate 3rd Bureau espionage element, apart from Kimsuky. No government has named its parent unit in its own name.' } }),
+      e('rc-63', 'konni', C, { confidence: R,
+        sources: [F1, 'other-dtex-2025-05-14-cyber-syndicate'],
+        note: { zh: '僅有 2025 年的多邊制裁監督報告將 Konni 列於 63 研究所之下。資安公司 DTEX 2025 年的評估則將 Konni 歸於第 3 局另一個間諜單位之下，與 Kimsuky 分開。',
+                en: 'Only the 2025 multilateral sanctions-monitoring report lists Konni under the 63 Research Center. The security firm DTEX\'s 2025 assessment instead places Konni in a separate 3rd Bureau espionage element, apart from Kimsuky.' } }),
+      e('office-970', 'andariel', C, { confidence: D,                       // M953 708 V739 H973
+        sources: [F1, { id: 'poe-2023-171', loc: 'p. 69, figure XXXVII' }, 'ofac-2019-09-13', 'other-cisa-aa24-207a', 'other-dtex-2025-05-14-cyber-syndicate'],
+        note: { zh: '聯合國專家小組 2023 年的報告依會員國資料，將 Andariel 對應至偵察總局的 970 所。2025 年的多邊制裁監督報告沿用這個說法。美國財政部 2019 年制裁時則指出 Andariel 是 Lazarus 的子群，而 Lazarus 隸屬 110 研究所。美國、南韓與英國 2024 年的聯合警示僅指出 Andariel 屬於偵察總局第 3 局，未指明是哪個單位。資安公司 DTEX 2025 年的評估將 Andariel 列於第 3 局一個承接舊 970 所的間諜單位之下。',
+                en: 'The UN Panel of Experts\' 2023 report, drawing on Member State information, pairs Andariel with the RGB\'s Office 970, and the 2025 multilateral sanctions-monitoring report repeats that link. When the US Treasury sanctioned Andariel in 2019, it called the group a Lazarus sub-group and placed Lazarus under the 110 Research Center. A 2024 joint advisory by the US, South Korea and the UK says only that Andariel belongs to the RGB\'s 3rd Bureau, without naming a unit. The security firm DTEX\'s 2025 assessment places it in a 3rd Bureau espionage element that it presents as the successor to Office 970.' } }),
 
       /* 中支 */
       e('sac', 'mss'),                                                      // M675 133 V150 H550 V165
       e('sac', 'mnd'),                                                      // M675 150 H863 V165
       e('sac', 'maei'),                                                     // M675 150 V279 H348 V300
       e('sac', 'mps'),                                                      // M579 279 V300
-      e('mss', 'apt37'),                                                    // M461 200 V229 H499
+      e('mss', 'apt37', C, { confidence: R,                                 // M461 200 V229 H499
+        sources: [F1, 'mandiant-2022-not-so-lazarus', 'mandiant-2023-structure'],
+        note: { zh: 'Mandiant 2022 年與 2023 年評估，APT37 的活動最符合國家保衛省的需求，但未指稱 APT37 即為該省的單位，也表示無法確定 APT37 是否仍以該省的任務為主。2025 年的多邊制裁監督報告在論及國家保衛省的段落中提到 APT37，但未列出依據。目前未見任何政府以本國名義說明 APT37 的上級機關。',
+                en: 'Mandiant assessed in 2022 and 2023 that APT37\'s activity aligns most closely with the needs of the Ministry of State Security, without saying it is a ministry unit, and said it was unclear whether the group still serves those needs. The 2025 multilateral sanctions-monitoring report discusses APT37 in its section on the ministry but cites no source for the link. No government has named APT37\'s parent body in its own name.' } }),
       e('maei', 'office-607'),                                              // M348 355 V369
       e('office-607', 'kmctc'),                                             // M260 404 V440 H282
       e('mps', 'amnokgang'),                                                // M482 336 V375 H500
@@ -336,10 +351,12 @@
         entities: ['pitb', 'mss'], sources: [M('p. 18')], confidence: C },
       { zh: '313 總局的掩護公司除 Yanbian Silverstar、Volasys Silver Star 外，首次公開 Sinhung 等多家。', en: 'Besides Yanbian Silverstar and Volasys Silver Star, the 313 General Bureau\'s fronts now include Sinhung and others published for the first time.',
         entities: ['gb-313', 'sinhung-it'], sources: [M('p. 21')], confidence: C },
-      { zh: '970 所被明確列為 Andariel 的上級。', en: 'Office 970 is named explicitly as Andariel\'s parent.',
-        entities: ['office-970', 'andariel'], sources: [M('p. 16')], confidence: C },
-      { zh: 'TA408（Cerium）被明確列為 63 研究所轄下的 APT。', en: 'TA408 (Cerium) is listed explicitly as an APT under the 63 Research Center.',
-        entities: ['ta408', 'rc-63'], sources: [M('p. 16')], confidence: C },
+      { zh: '2025 年的多邊制裁監督報告將 970 所列為 Andariel 的上級，沿用聯合國專家小組 2023 年的說法。美國財政部 2019 年則將 Andariel 列於 110 研究所體系之下。',
+        en: 'The 2025 multilateral sanctions-monitoring report lists Office 970 as Andariel\'s parent, following the UN Panel of Experts\' 2023 report. The US Treasury placed Andariel within the 110 Research Center\'s structure in 2019.',
+        entities: ['office-970', 'andariel'], sources: [M('p. 16'), { id: 'poe-2023-171', loc: 'p. 69, figure XXXVII' }, 'ofac-2019-09-13'], confidence: D },
+      { zh: '2025 年的多邊制裁監督報告將 TA408（Cerium）列為 63 研究所轄下的 APT。Mandiant 2022 年則認為 Cerium 屬於 325 局。',
+        en: 'The 2025 multilateral sanctions-monitoring report lists TA408 (Cerium) as an APT under the 63 Research Center. Mandiant assessed in 2022 that Cerium belongs to Bureau 325.',
+        entities: ['ta408', 'rc-63'], sources: [M('p. 16'), 'mandiant-2022-not-so-lazarus'], confidence: D },
       { zh: '國防省 53 局的 Chonsurim、Junggongchon 等 IT 掩護公司，以及 39 號室的 Kyonghung IT，首次被公開點名並標出上級單位。', en: 'MND Bureau 53\'s IT fronts, including Chonsurim and Junggongchon, and Office 39\'s Kyonghung IT are publicly named with their parent units for the first time.',
         entities: ['bureau-53', 'chonsurim', 'junggongchon', 'kyonghung-it', 'office-39'], sources: [M('p. 21'), M('p. 22')], confidence: C },
       { zh: '美國 2025 年的單邊行動補上更多細節。OFAC 先後制裁 53 局與 Chonsurim（01-16）、Andariel 相關的 Song Kum Hyok（07-08）、軍需工業部掩護公司 Korea Sobaeksu（07-24）、Shenyang Geumpungri 與 Korea Sinjin（08-27），以及 KMCTC（11-04）。司法部則有 DPRK RevGen 起訴與筆電農場搜索（01-23、06-30）。', en: 'US unilateral actions in 2025 add further detail. OFAC designated Bureau 53 and Chonsurim (16 Jan), Andariel-linked Song Kum Hyok (8 Jul), MID front Korea Sobaeksu (24 Jul), Shenyang Geumpungri and Korea Sinjin (27 Aug) and KMCTC (4 Nov). DOJ brought "DPRK RevGen" indictments and searched laptop farms (23 Jan, 30 Jun).',

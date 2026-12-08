@@ -45,7 +45,7 @@
         zh: '北韓行政機構，轄下有中央科學技術情報院、電子工業省、郵電省等與資訊基礎建設相關的部門。朝鮮電腦中心（KCC）2003 年升格為內閣直屬的「第 3 工業總局」。',
         en: 'The DPRK executive branch, which runs IT-infrastructure bodies such as the Central Scientific and Technological Information Agency, the Ministry of Electronics Industry and the Ministry of Posts and Telecommunications. In 2003 the Korea Computer Center was raised to the "3rd Industrial General Bureau" directly under the Cabinet.'
       },
-      sources: [HP, { id: CSIS, loc: 'p.53' }]
+      sources: [HP, { id: CSIS, loc: 'p.54' }]
     },
 
     // ───────────── 2009 年併入偵察總局的前身 ─────────────
@@ -59,7 +59,7 @@
         en: 'The KWP Central Committee department in charge of infiltration into the South, commando operations and HUMINT abroad, led by O Kuk-ryol for almost 20 years from 1989. The 414 and 128 Liaison Offices began as its intelligence-support units. Merged into the RGB in February 2009, reportedly becoming its 1st Bureau, the Operations Bureau.'
       },
       dissolved: '2009-02',
-      sources: [{ id: CSIS, loc: 'pp.37–39, 43' }, 'ofac-2010-08-30-factsheet'],
+      sources: [{ id: CSIS, loc: 'pp.38–39, 43' }, 'ofac-2010-08-30-factsheet'],
       related: ['rgb', 'rgb-1st-bureau', 'liaison-414']
     },
     'office-35': {
@@ -72,7 +72,7 @@
         en: 'The party\'s foreign-intelligence office, described as "the main intelligence service" and involved in abductions and covert action. HP\'s 2014 report, citing secondary sources, says it trained cyber personnel. Merged into the RGB in February 2009, reportedly as the 3rd Bureau.'
       },
       dissolved: '2009-02',
-      sources: [{ id: CSIS, loc: 'pp.38–39' }, { id: HP, loc: 'p.24' }],
+      sources: [{ id: CSIS, loc: 'p.39' }, { id: HP, loc: 'p.24' }],
       related: ['rgb', 'third-bureau']
     },
     'kpa-recon-bureau': {
@@ -110,7 +110,7 @@
         en: 'Reportedly formed from the KPA Reconnaissance Bureau, inheriting its reconnaissance and special-operations missions.'
       },
       founded: '2009-02',
-      sources: [{ id: CSIS, loc: 'p.38' }, MAND]
+      sources: [{ id: CSIS, loc: 'pp.38–39' }, MAND]
     },
     'rgb-5th-bureau': {
       names: { zh: '偵察總局第 5 局（南北對話）', en: 'RGB 5th Bureau (Inter-Korean Affairs)' },
@@ -121,7 +121,7 @@
         en: 'Handles inter-Korean dialogue and South Korea affairs. Mandiant (2022) assigns Kimsuky to this bureau, but that is a retrospective judgement. No unit attribution existed when Kimsuky was first exposed in 2013.'
       },
       founded: '2009-02',
-      sources: [{ id: CSIS, loc: 'p.37' }, MAND, DOD13]
+      sources: [{ id: CSIS, loc: 'pp.38–39' }, MAND, DOD13]
     },
     'rgb-6th-bureau': {
       names: { zh: '偵察總局第 6 局（技術局）', en: 'RGB 6th Bureau (Technical)' },
@@ -132,7 +132,7 @@
         en: 'Bermudez, interviewed for the 2015 CSIS report, says it was formed from the old KPA Reconnaissance Bureau\'s radio/technical unit. The 2013 DoD report says one RGB bureau handles "technology and cyber". The "RGB Technical/Radio Department" in ATP 7-100.2 is probably this unit.'
       },
       founded: '2009-02',
-      sources: [{ id: CSIS, loc: 'pp.38–39' }, DOD13, { id: ATP, loc: 'para. E-3' }, MAND]
+      sources: [{ id: CSIS, loc: 'pp.38–40' }, DOD13, { id: ATP, loc: 'para. E-3' }, MAND]
     },
 
     // ───────────── 網路單位（命名混亂區） ─────────────
@@ -145,16 +145,16 @@
         zh: '最常被點名的北韓駭客單位，任務涵蓋攻防、網路諜報與網路犯罪。韓國媒體稱其正式名稱為「電子偵察局網路戰指導局」，「指導局」意味由最高司令官親自督導。最早的稱呼是 121 部隊。有一個可信度低的部落格說，121 部隊在 1998 年由軍方成立。2009 年整併後，121 局歸偵察總局管轄，CSIS 稱它是第 7 個局。據報總部在平壤，並以瀋陽七寶山飯店為據點之一。',
         en: 'The most-cited DPRK hacking unit, with missions spanning offence, defence, cyber espionage and cybercrime. South Korean media give its formal name as the "Electronic Reconnaissance Bureau Cyber Warfare Guidance Bureau". The words "guidance bureau" imply personal oversight by the supreme commander. It was originally called Unit 121. A low-reliability blog claims the military created it in 1998. After the 2009 merger it sat under the RGB, and CSIS calls it a seventh bureau. Reportedly headquartered in Pyongyang, with the Chilbosan Hotel in Shenyang among its bases.'
       },
-      sources: [{ id: HP, loc: 'pp.22–23' }, { id: CSIS, loc: 'pp.37, 40–41' }, { id: ATP, loc: 'para. 9-103, E-4' }, CRS, 'other-defensetech-2007-unit-121'],
+      sources: [{ id: HP, loc: 'pp.22–23' }, { id: CSIS, loc: 'pp.38, 41' }, { id: ATP, loc: 'para. 9-103, E-4' }, CRS, 'other-defensetech-2007-unit-121'],
       timeline: [
         { date: '1998', zh: '據 Defense Tech 部落格，121 部隊由北韓軍方成立，但沒有官方佐證。', en: 'Per the Defense Tech blog, the DPRK military creates Unit 121. No official source corroborates this.', sources: ['other-defensetech-2007-unit-121'], confidence: 'disputed' },
         { date: '2006-07', zh: '據報 121 部隊入侵南韓與美軍系統，時間與北韓試射飛彈重疊。', en: 'Unit 121 reportedly breaches South Korean and US military systems, coinciding with DPRK missile tests.', sources: [{ id: HP, loc: 'p.47' }], confidence: 'reported' },
         { date: '2010', zh: 'ATP 7-100.2 稱 121 局 2010 年已有至少 1,000 名精英駭客。', en: 'ATP 7-100.2 says Bureau 121 fielded at least 1,000 elite hackers by 2010.', sources: [{ id: ATP, loc: 'para. 9-103' }], confidence: 'reported' },
-        { date: '2013-05', zh: '脫北者團體 NKIS 稱擴編後的 121 局在平壤龍城區新建總部，但衛星影像未能證實。', en: 'Defector group NKIS claims an expanded Bureau 121 gets a new HQ in Ryongsong District, Pyongyang, though satellite imagery has not confirmed it.', sources: [{ id: CSIS, loc: 'p.40' }], confidence: 'disputed' }
+        { date: '2013-05', zh: '脫北者團體 NKIS 稱擴編後的 121 局在平壤龍城區新建總部，但衛星影像未能證實。', en: 'Defector group NKIS claims an expanded Bureau 121 gets a new HQ in Ryongsong District, Pyongyang, though satellite imagery has not confirmed it.', sources: [{ id: CSIS, loc: 'p.41' }], confidence: 'disputed' }
       ],
       intel: [
         { date: '2014-08', sources: [{ id: HP, loc: 'pp.22–23' }], summary: { zh: 'HP 將 121 部隊列為偵察總局兩個已知網路單位之一，具情報與攻擊兩部門，並在中國瀋陽設指揮所。', en: 'HP lists Unit 121 as one of two identified RGB cyber units, with intelligence and attack components and a command post in Shenyang, China.' } },
-        { date: '2015-12', sources: [{ id: CSIS, loc: 'pp.40–41' }], summary: { zh: 'CSIS：121 局是偵察總局最重要的網路單位。據韓媒報導，金英哲親自下令攻擊 Sony。', en: 'CSIS: Bureau 121 is the RGB\'s most important cyber unit. Korean media report that Kim Yong Chol personally ordered the Sony attack.' } },
+        { date: '2015-12', sources: [{ id: CSIS, loc: 'p.41' }], summary: { zh: 'CSIS：121 局是偵察總局最重要的網路單位。據韓媒報導，金英哲親自下令攻擊 Sony。', en: 'CSIS: Bureau 121 is the RGB\'s most important cyber unit. Korean media report that Kim Yong Chol personally ordered the Sony attack.' } },
         { date: '2020-07', sources: [{ id: ATP, loc: 'para. E-4' }], summary: { zh: '美國陸軍稱 121 局逾 6,000 人，下轄約 1,600 人的 Andariel、約 1,700 人的 Bluenoroff、電子戰干擾團與 Lazarus。', en: 'The US Army says Bureau 121 has over 6,000 members, with Andariel at about 1,600, Bluenoroff at about 1,700, an EW jamming regiment and Lazarus beneath it.' } }
       ],
       related: ['rc-110', 'unit-91', 'unit-180', 'lazarus']
@@ -190,7 +190,7 @@
         zh: '2013 年 3 月，南韓國情院長南在俊在國會聽證中點名電腦技術研究所，與 110 研究所（當時稱「110 號研究室」）並列為具有破壞金融機構能力的偵察總局駭客單位。這個名稱是 CSIS 從韓文直譯而來。據 New Focus 報導，負責人是一名 1997 年的美林畢業生，曾任職 KCC，團隊源自美林大學的小型研究組。這些說法，包括報導中的負責人姓名，都未經證實。',
         en: 'Named by NIS director Nam Jae-joon at a March 2013 National Assembly hearing, alongside the 110 Research Center (then called "Lab 110"), as an RGB unit capable of destructive attacks on financial institutions. The name is CSIS\'s direct translation of the Korean. New Focus reported that it is led by a 1997 Mirim graduate who had worked at the KCC, and that it grew out of a small research team at Mirim. None of this, including the leader\'s name given by New Focus, has been verified.'
       },
-      sources: [{ id: CSIS, loc: 'pp.41–42' }],
+      sources: [{ id: CSIS, loc: 'pp.42–43' }],
       related: ['rc-110', 'mirim-college', 'kcc']
     },
 
@@ -203,7 +203,7 @@
         zh: '1990 年代初北韓領導層分析波斯灣戰爭後在總參謀部成立，負責電腦網路作戰、惡意程式開發與找尋漏洞。據金興光，指揮自動化局督導陸海空軍與輕步兵軍團的「偵察單位與研究所」。韓國統一研究院 2009 年報告列出其下的 31、32、56 部隊。',
         en: 'Set up under the General Staff in the early 1990s after the DPRK leadership studied the Gulf War. It conducts computer network operations, malware development and vulnerability research. According to Kim Heung-kwang it oversees the "reconnaissance units and research labs" of the army, navy, air force and light-infantry corps. A 2009 Korea Institute for National Unification report lists Units 31, 32 and 56 under it.'
       },
-      sources: [{ id: CSIS, loc: 'p.46' }, { id: ATP, loc: 'para. E-3' }]
+      sources: [{ id: CSIS, loc: 'p.47' }, { id: ATP, loc: 'para. E-3' }]
     },
     'unit-31': {
       names: { zh: '31 部隊', en: 'Unit 31' },
@@ -212,7 +212,7 @@
         zh: 'CSIS 引述韓國統一研究院 2009 年的報告，說 31 部隊是指揮自動化局下約 50–60 名軍官的單位，負責惡意程式開發。2014 年 NKIS 稱 31 部隊人員被調去支援偵察總局竊取彈頭小型化資料的任務。',
         en: 'A Command Automation Bureau unit of some 50–60 officers responsible for malware development, according to a 2009 KINU report cited by CSIS. NKIS said in 2014 its staff were pulled into an RGB mission to steal warhead-miniaturisation data.'
       },
-      sources: [{ id: CSIS, loc: 'p.46' }]
+      sources: [{ id: CSIS, loc: 'p.47' }]
     },
     'unit-32': {
       names: { zh: '32 部隊', en: 'Unit 32' },
@@ -221,7 +221,7 @@
         zh: '指揮自動化局下負責軍用軟體開發的單位，見於 CSIS 引述的韓國統一研究院 2009 年報告。',
         en: 'A Command Automation Bureau unit that develops military software, according to a 2009 KINU report cited by CSIS.'
       },
-      sources: [{ id: CSIS, loc: 'p.46' }]
+      sources: [{ id: CSIS, loc: 'p.47' }]
     },
     'unit-56': {
       names: { zh: '56 部隊', en: 'Unit 56' },
@@ -230,7 +230,7 @@
         zh: '指揮自動化局下負責軍事指揮管制軟體開發的單位，見於 CSIS 引述的韓國統一研究院 2009 年報告。',
         en: 'A Command Automation Bureau unit that develops military command-and-control software, according to a 2009 KINU report cited by CSIS.'
       },
-      sources: [{ id: CSIS, loc: 'p.46' }]
+      sources: [{ id: CSIS, loc: 'p.47' }]
     },
     'ew-bureau': {
       names: { zh: '總參謀部電子戰局', en: 'GSD Electronic Warfare Bureau' },
@@ -240,7 +240,7 @@
         zh: '1980 年代中期依金正日指示成立，管理並訓練人民軍所有電子戰與信號情報資產，與通信局、指揮自動化局及偵察總局技術部協作。2010–2012 年曾干擾南韓 GPS，並在延坪島砲擊時干擾雷達。美林大學即為培養其軍官而設。',
         en: 'Created in the mid-1980s on Kim Jong Il\'s orders to administer and train all KPA electronic-warfare and SIGINT assets, coordinating with the Communications Bureau, the Command Automation Bureau and the RGB technical department. It jammed South Korean GPS in 2010–2012 and radars during the Yeonpyeong shelling. Mirim College was founded to train its officers.'
       },
-      sources: [{ id: CSIS, loc: 'pp.37, 48–50' }, { id: ATP, loc: 'para. E-3' }]
+      sources: [{ id: CSIS, loc: 'pp.38, 49–51' }, { id: ATP, loc: 'para. E-3' }]
     },
     'enemy-collapse-bureau': {
       names: { zh: '敵軍瓦解工作局', en: 'Enemy Collapse Sabotage Bureau' },
@@ -251,17 +251,16 @@
         zh: '心理戰與資訊戰機關，約三個旅、共 2,000 人，平時任務是吸收南韓協力者、散布宣傳。敵工局的隸屬有爭議。媒體多把它放在總參謀部下，也有學者認為它在 1965 年已移轉到總政治局下。',
         en: 'A psychological- and information-warfare organ of about three brigades, some 2,000 personnel, whose peacetime mission is recruiting collaborators in the South and spreading propaganda. Its placement is disputed. Media usually put it under the GSD, while some scholars say it was transferred to the General Political Bureau in 1965.'
       },
-      sources: [{ id: CSIS, loc: 'pp.46–48' }]
+      sources: [{ id: CSIS, loc: 'pp.47–49' }]
     },
     'unit-204': {
       names: { zh: '204 部隊', en: 'Unit 204' },
       category: 'organ',
       descriptions: {
-        zh: '網路心理戰單位，透過網路散布反南韓宣傳。各來源對 204 部隊的隸屬說法不一。CSIS 引述金興光的說法，稱北韓於 1995 年在總參謀部敵軍瓦解工作局下成立 204 部隊。HP 與 Computerworld 2014 年則把它放在勞動黨之下，HP 具體寫作「統一局作戰部」。CSIS 認為 204 部隊屬心理戰，而非破壞性網路作戰。',
-        en: 'A cyber-psychological-warfare unit that spreads anti-South propaganda online. Sources disagree on where it sits. Kim Heung-kwang, cited by CSIS, says the DPRK created Unit 204 in 1995 under the GSD Enemy Collapse Sabotage Bureau. HP and Computerworld, both in 2014, instead place it under the Workers\' Party, which HP specifies as the "Unification Bureau\'s Operations Department". CSIS treats it as psychological rather than disruptive cyber warfare.'
+        zh: '網路心理戰單位，透過網路散布反南韓宣傳。多數韓國來源將 204 部隊列於敵軍瓦解工作局之下。脫北者金興光表示，北韓 1995 年在總參謀部下成立敵工局的 204 部隊，但 CSIS 指出，無法確定其所指為 204 部隊或敵工局本身。韓國統一研究院 2023 年的論文指出 204 部隊成立於 1999 年，約 200 人。HP 與 Computerworld 2014 年將 204 部隊列於勞動黨之下，HP 具體寫作「統一局作戰部」。CSIS 認為 204 部隊屬心理戰，而非破壞性網路作戰。',
+        en: 'An online psychological-warfare unit that spreads anti-South propaganda. Most South Korean sources place it under the Enemy Collapse Sabotage Bureau. Defector Kim Heung-kwang says the DPRK created the bureau\'s Unit 204 under the General Staff in 1995, though CSIS notes it is unclear whether he meant the unit or the bureau itself. A 2023 KINU paper dates the unit to 1999, with about 200 personnel. HP and Computerworld, both in 2014, place it under the Workers\' Party, which HP specifies as the "Unification Bureau\'s Operations Department". CSIS treats it as psychological rather than disruptive cyber warfare.'
       },
-      founded: '1995',
-      sources: [{ id: CSIS, loc: 'pp.46–48' }, { id: HP, loc: 'p.24' }, CW]
+      sources: [{ id: CSIS, loc: 'pp.47–49' }, { id: HP, loc: 'p.24' }, CW, { id: 'other-kinu-2023-cyber-strategy', loc: 'p.330' }]
     },
 
     // ───────────── IT 機構 ─────────────
@@ -271,21 +270,20 @@
       aliases: ['KCC', '3rd Industrial General Bureau'],
       category: 'it',
       descriptions: {
-        zh: '北韓最主要的國營 IT 研發中心，1990 年 10 月 24 日由金正男主導在平壤創設，產品包括紅星 OS、光明內網與三池淵平板。南韓國情院 2005 年評估，KCC 原是國家安全保衛部指導下蒐集海外戰略情報的「控制塔」。2003 年升格為內閣直屬的第 3 工業總局。人員從 2001 年約 850 人增至 2006 年約 1,200 人，設 11 個地區中心與 8–9 個生產中心，並在中國、德國、敘利亞、阿聯設分支。HP 稱 KCC 也監控外國網站、從事技術偵察與秘密網路行動。2015 年初分拆。',
-        en: 'The DPRK\'s leading state IT R&D centre, founded in Pyongyang on 24 October 1990 at Kim Jong Nam\'s initiative. Its products include Red Star OS, the Kwangmyong intranet and the Samjiyon tablet. South Korea\'s NIS assessed in 2005 that it was originally a "control tower" for collecting strategic foreign intelligence under State Security Department guidance. Raised to the Cabinet\'s 3rd Industrial General Bureau in 2003. Staff grew from about 850 in 2001 to about 1,200 in 2006, with 11 regional and 8–9 production centres and branches in China, Germany, Syria and the UAE. HP says it also monitors foreign websites and conducts technical reconnaissance and clandestine cyber operations. Broken up in early 2015.'
+        zh: '北韓最主要的國營 IT 研發中心，1990 年 10 月 24 日由金正男主導在平壤創設，產品包括紅星 OS、光明內網與三池淵平板。南韓國情院 2005 年評估，KCC 原是國家安全保衛部指導下蒐集海外戰略情報的「控制塔」。2003 年升格為內閣直屬的第 3 工業總局。人員從 2001 年約 850 人增至 2006 年約 1,200 人，設 11 個地區中心與 8–9 個生產中心，並在中國、德國、敘利亞、阿聯設分支。HP 稱 KCC 也監控外國網站、從事技術偵察與秘密網路行動。2015 年初改組，大部分人員併入 313 總局，本體改名國家資訊技術局。',
+        en: 'The DPRK\'s leading state IT R&D centre, founded in Pyongyang on 24 October 1990 at Kim Jong Nam\'s initiative. Its products include Red Star OS, the Kwangmyong intranet and the Samjiyon tablet. South Korea\'s NIS assessed in 2005 that it was originally a "control tower" for collecting strategic foreign intelligence under State Security Department guidance. Raised to the Cabinet\'s 3rd Industrial General Bureau in 2003. Staff grew from about 850 in 2001 to about 1,200 in 2006, with 11 regional and 8–9 production centres and branches in China, Germany, Syria and the UAE. HP says it also monitors foreign websites and conducts technical reconnaissance and clandestine cyber operations. Reorganised in early 2015, when most staff moved to the 313 General Bureau and the core was renamed the State Information Technology Bureau.'
       },
       founded: '1990-10-24',
-      dissolved: '2015',
-      sources: [{ id: CSIS, loc: 'pp.52–55' }, { id: HP, loc: 'p.13' }, { id: 'msmt-2025-2' }],
+      sources: [{ id: CSIS, loc: 'pp.53–56' }, { id: HP, loc: 'p.13' }, { id: 'msmt-2025-2', loc: 'pp. 20–21' }],
       timeline: [
-        { date: '1990-10-24', zh: 'KCC 成立。', en: 'The KCC is founded.', sources: [{ id: CSIS, loc: 'p.52' }], confidence: 'reported' },
-        { date: '2003', zh: '升格為內閣直屬的「第 3 工業總局」。', en: 'Raised to the "3rd Industrial General Bureau" directly under the Cabinet.', sources: [{ id: CSIS, loc: 'p.53' }], confidence: 'reported' },
-        { date: '2011-08', zh: '南韓檢方起訴向在中國的北韓駭客購買遊戲外掛的南韓人。這些駭客受金日成、金策大學訓練後，派至 KCC 與 39 號室下的綾羅島資訊中心。', en: 'South Korean prosecutors indict South Koreans who bought game-hacking tools from North Korean hackers in China. The hackers had trained at Kim Il Sung and Kim Chaek universities before being posted to the KCC and Office 39\'s Neungrado Information Center.', sources: [{ id: CSIS, loc: 'pp.53–54' }, { id: HP, loc: 'p.29' }], confidence: 'reported' },
-        { date: '2015', zh: 'KCC 一分為三：大部分人員併入 313 總局，部分併入後來成為平壤資訊技術局的平壤資訊中心，本體改名國家資訊技術局。', en: 'The KCC is split three ways: most staff go to the 313 General Bureau, some to the Pyongyang Information Center, later the PITB, and the remainder is renamed the State IT Bureau.', sources: ['msmt-2025-2'], confidence: 'reported' }
+        { date: '1990-10-24', zh: 'KCC 成立。', en: 'The KCC is founded.', sources: [{ id: CSIS, loc: 'p.53' }], confidence: 'reported' },
+        { date: '2003', zh: '升格為內閣直屬的「第 3 工業總局」。', en: 'Raised to the "3rd Industrial General Bureau" directly under the Cabinet.', sources: [{ id: CSIS, loc: 'p.54' }], confidence: 'reported' },
+        { date: '2011-08', zh: '南韓檢方起訴向在中國的北韓駭客購買遊戲外掛的南韓人。這些駭客受金日成、金策大學訓練後，派至 KCC 與 39 號室下的綾羅島資訊中心。', en: 'South Korean prosecutors indict South Koreans who bought game-hacking tools from North Korean hackers in China. The hackers had trained at Kim Il Sung and Kim Chaek universities before being posted to the KCC and Office 39\'s Neungrado Information Center.', sources: [{ id: CSIS, loc: 'pp.54–55' }, { id: HP, loc: 'p.29' }], confidence: 'reported' },
+        { date: '2015', zh: 'KCC 一分為三：大部分人員併入 313 總局，部分併入後來成為平壤資訊技術局的平壤資訊中心，本體改名國家資訊技術局。', en: 'The KCC is split three ways: most staff go to the 313 General Bureau, some to the Pyongyang Information Center, later the PITB, and the remainder is renamed the State IT Bureau.', sources: [{ id: 'msmt-2025-2', loc: 'p. 20' }], confidence: 'reported' }
       ],
       intel: [
         { date: '2014-08', sources: [{ id: HP, loc: 'p.13' }], summary: { zh: 'HP：KCC 除研發外也監控外國政府與企業網站、對外國系統做技術偵察，並曾作為秘密網路行動的指揮中心。', en: 'HP: beyond R&D, the KCC monitors foreign government and business websites, performs technical reconnaissance of foreign systems, and has served as a command centre for clandestine cyber operations.' } },
-        { date: '2015-12', sources: [{ id: CSIS, loc: 'p.54' }], summary: { zh: 'CSIS：2011 年遊戲外掛案顯示 KCC 若非直接支援攻擊行動，就是被其他網路單位當作海外掩護身分。', en: 'CSIS: the 2011 game-hacking case shows the KCC either supports offensive cyber missions or serves as cover affiliation for other cyber units abroad.' } }
+        { date: '2015-12', sources: [{ id: CSIS, loc: 'p.55' }], summary: { zh: 'CSIS：2011 年遊戲外掛案顯示 KCC 若非直接支援攻擊行動，就是被其他網路單位當作海外掩護身分。', en: 'CSIS: the 2011 game-hacking case shows the KCC either supports offensive cyber missions or serves as cover affiliation for other cyber units abroad.' } }
       ],
       related: ['kcc-overseas', 'pic', 'gb-313', 'state-it-bureau', 'pitb', 'office-39']
     },
@@ -297,7 +295,7 @@
         zh: 'KCC 在中國、德國、敘利亞、阿聯設有分支或合資企業，德國的 KCC Europe 一度代管 .kp 網域。KCC 也經營對外貿易公司「新興貿易」。在日朝鮮總聯合會成立 Unikotech 在海外銷售 KCC 產品。這些據點是北韓早期海外 IT 與外匯活動的原型。',
         en: 'The KCC kept branches or joint ventures in China, Germany, Syria and the UAE. KCC Europe in Germany once administered the .kp domain. The KCC also ran a foreign-trade company, Shinheung Trading. Chongryon in Japan set up Unikotech to sell KCC products abroad. These outposts were early prototypes of North Korea\'s overseas IT and hard-currency activity.'
       },
-      sources: [{ id: HP, loc: 'pp.13, 25' }, { id: CSIS, loc: 'pp.52–53' }],
+      sources: [{ id: HP, loc: 'pp.13, 25' }, { id: CSIS, loc: 'pp.53–54' }],
       related: ['kcc']
     },
     'pic': {
@@ -306,11 +304,11 @@
       aliases: ['PIC', 'Pyongyang Information Center'],
       category: 'it',
       descriptions: {
-        zh: '1986 年 7 月成立於平壤普通江區，仿照大阪經濟法科大學的資訊中心，專攻軟體，代表作有倉德文書處理與檀君語言處理。人員從 7 人擴大到約 520 人，在新加坡與日本設辦事處。2001–2011 年與南韓企業在丹東合營 Hana Program Center。CSIS 未發現其從事惡意活動的證據。2015 年 KCC 分拆時吸收部分人員，後成為平壤資訊技術局（PITB）前身。',
+        zh: '1986 年 7 月成立於平壤普通江區，仿照大阪經濟法科大學的資訊中心，專攻軟體，代表作有倉德文書處理與檀君語言處理。人員從 7 人擴大到約 520 人，在新加坡與日本設辦事處。2001–2011 年與南韓企業在丹東合營 Hana Program Center。CSIS 未發現其從事惡意活動的證據。2015 年 KCC 改組時吸收部分人員，後成為平壤資訊技術局（PITB）前身。',
         en: 'Founded in July 1986 in Pyongyang\'s Pothonggang district, modelled on the information centre of the Osaka University of Economics and Law, and focused on software such as the Changdok word processor and Dangun language processing. It grew from 7 to about 520 staff, kept offices in Singapore and Japan, and co-ran the Hana Program Center in Dandong with South Korean firms in 2001–2011. CSIS found no evidence of malicious activity. It absorbed part of the KCC in 2015 and became the forerunner of the Pyongyang Information Technology Bureau (PITB).'
       },
       founded: '1986-07',
-      sources: [{ id: CSIS, loc: 'pp.56–57' }, 'msmt-2025-2'],
+      sources: [{ id: CSIS, loc: 'p.57' }, 'msmt-2025-2'],
       related: ['kcc', 'pitb']
     },
 
@@ -325,7 +323,7 @@
         en: 'Founded in 1986 under O Kuk-ryol\'s lead to train electronic-warfare officers for the newly created GSD Electronic Warfare Bureau. It was also called the Command Automation University and was later renamed Kim Il Military University. Courses cover command automation, programming, automated reconnaissance and EW, with cohorts of about 100 on a five-year course. ATP 7-100.2 says that as of 2009 it graduated about 100 hackers a year for the KPA.\n\nThe founding year is disputed: CSIS and HP give 1986, while OFAC\'s 2023 designation says it was "established 1981". The founding year shown above uses 1986 for now.'
       },
       founded: '1986',
-      sources: [{ id: CSIS, loc: 'pp.37, 45' }, { id: HP, loc: 'pp.41–42' }, { id: ATP, loc: 'para. 9-103' }, CRS]
+      sources: [{ id: CSIS, loc: 'pp.38, 46' }, { id: HP, loc: 'pp.41–42' }, { id: ATP, loc: 'para. 9-103' }, CRS]
     },
     'kim-chaek-univ': {
       names: { zh: '金策工業綜合大學', en: 'Kim Chaek University of Technology', ko: '김책공업종합대학' },
@@ -336,7 +334,7 @@
         en: 'Founded in 1948, it restructured its computing courses in the late 1990s and by 2002 had colleges of computer science, information science and technology, and machine science. It developed SGVision, image software used for steganography. The KCC runs a training centre there, and the university is a main source of cyber personnel.'
       },
       founded: '1948',
-      sources: [{ id: HP, loc: 'p.41' }, { id: CSIS, loc: 'pp.52–54' }, CRS]
+      sources: [{ id: HP, loc: 'p.41' }, { id: CSIS, loc: 'pp.52–53, 55' }, CRS]
     },
     'kim-il-sung-univ': {
       names: { zh: '金日成綜合大學', en: 'Kim Il Sung University', ko: '김일성종합대학' },
@@ -346,7 +344,7 @@
         zh: '電腦中心成立於 1985 年，電腦科學學院則在「科學之年」1999 年設立。校方開發過防毒與硬碟保護軟體、兵棋程式等。與金策工大同為網路人員的主要來源。',
         en: 'Its computer centre opened in 1985 and a College of Computer Science followed in 1999, the "Year of Science". The university has produced antivirus and disk-protection software and a war-game program. Along with Kim Chaek, a main source of cyber personnel.'
       },
-      sources: [{ id: HP, loc: 'p.41' }, { id: CSIS, loc: 'pp.51, 54' }, CRS]
+      sources: [{ id: HP, loc: 'p.41' }, { id: CSIS, loc: 'pp.52, 55' }, CRS]
     },
 
     // ───────────── 黨的機關 ─────────────
@@ -425,18 +423,18 @@
     ],
     intel: [
       { date: '2014-08', sources: [{ id: HP, loc: 'pp.21–26' }], summary: { zh: 'HP 組織圖把偵察總局畫在國防委員會→人民武力部→總參謀部之下，轄 91 號室、121 部隊與 110 研究所。', en: 'HP\'s chart places the RGB under NDC → MPAF → GSD, with No. 91 Office, Unit 121 and Lab 110 beneath it.' } },
-      { date: '2015-12', sources: [{ id: CSIS, loc: 'pp.37–39' }], summary: { zh: 'CSIS：偵察總局形式上直屬國防委員會，至少有作戰、偵察、海外情報、南北對話、技術、後勤六局，外加 121 局。', en: 'CSIS: the RGB formally reports to the NDC. It has at least six bureaus, covering operations, reconnaissance, foreign intelligence, inter-Korean dialogue, technical work and rear services, plus Bureau 121.' } }
+      { date: '2015-12', sources: [{ id: CSIS, loc: 'pp.38–39' }], summary: { zh: 'CSIS：偵察總局形式上直屬國防委員會，至少有作戰、偵察、海外情報、南北對話、技術、後勤六局，外加 121 局。', en: 'CSIS: the RGB formally reports to the NDC. It has at least six bureaus, covering operations, reconnaissance, foreign intelligence, inter-Korean dialogue, technical work and rear services, plus Bureau 121.' } }
     ]
   });
 
   DPRK.addPatch('rc-110', {
     aliases: ['Lab 110', 'Lab No. 110', 'Technical Reconnaissance Unit Lab No. 110'],
     timeline: [
-      { date: '2013-03', zh: '南韓國情院長在國會點名 110 研究所（當時稱「110 號研究室」）與電腦技術研究所具破壞金融機構的能力。', en: 'The NIS director tells the National Assembly that the 110 Research Center (then called "Lab 110") and the Computer Technology Research Lab can carry out destructive attacks on financial institutions.', sources: [{ id: CSIS, loc: 'p.41' }], confidence: 'reported' }
+      { date: '2013-03', zh: '南韓國情院長在國會點名 110 研究所（當時稱「110 號研究室」）與電腦技術研究所具破壞金融機構的能力。', en: 'The NIS director tells the National Assembly that the 110 Research Center (then called "Lab 110") and the Computer Technology Research Lab can carry out destructive attacks on financial institutions.', sources: [{ id: CSIS, loc: 'p.42' }], confidence: 'reported' }
     ],
     intel: [
       { date: '2014-08', sources: [{ id: HP, loc: 'pp.23, 50' }], summary: { zh: 'HP：110 研究所與 121 部隊都有技術偵察組。南韓政府稱 110 研究所隸屬國防部門，並發動了 DarkSeoul。', en: 'HP: both Lab 110 and Unit 121 maintain technical-reconnaissance teams. Seoul says Lab 110, affiliated with the defence ministry, was behind DarkSeoul.' } },
-      { date: '2015-12', sources: [{ id: CSIS, loc: 'p.41 n.36' }], summary: { zh: 'CSIS：無法判定 110 研究所是獨立單位、已併入 121 局的舊單位，還是掩護番號。', en: 'CSIS: cannot determine whether Lab 110 is a separate unit, a historical unit absorbed into Bureau 121, or a cover designation.' } },
+      { date: '2015-12', sources: [{ id: CSIS, loc: 'p.42 n.36' }], summary: { zh: 'CSIS：無法判定 110 研究所是獨立單位、已併入 121 局的舊單位，還是掩護番號。', en: 'CSIS: cannot determine whether Lab 110 is a separate unit, a historical unit absorbed into Bureau 121, or a cover designation.' } },
       { date: '2022-03-23', sources: [MAND], summary: { zh: 'Mandiant：110 研究所在第 3 局下，是 Lazarus 傘狀群集的核心，可能是「121 局」擴編改組而來。', en: 'Mandiant: Lab 110 sits under the 3rd Bureau, is the focal point of the Lazarus umbrella, and is likely an expanded, reorganised "Bureau 121".' } }
     ]
   });
@@ -460,7 +458,7 @@
       { kind: 'sanction', title: 'E.O. 13551 designation of Office 39 of the KWP', date: '2010-08-30', jurisdiction: 'US', sources: ['ofac-2010-08-30-factsheet', 'ofac-2010-08-30-sdn'], summary: { zh: '財政部稱 39 號室從事非法經濟活動，為勞動黨高層賺取外匯。', en: 'Treasury said Office 39 engages in illicit economic activity, earning foreign currency for the KWP senior leadership.' } }
     ],
     intel: [
-      { date: '2011-08', sources: [{ id: CSIS, loc: 'pp.53–54' }], summary: { zh: '南韓檢方：約 30 名北韓駭客在中國以「朝鮮綾羅島貿易」為掩護開發遊戲外掛，公司社長為 39 號室室長。', en: 'South Korean prosecutors: about 30 North Korean hackers in China developed game exploits under cover of "Chosun Neungrado Trading", whose president headed Office 39.' } }
+      { date: '2011-08', sources: [{ id: CSIS, loc: 'pp.54–55' }], summary: { zh: '南韓檢方：約 30 名北韓駭客在中國以「朝鮮綾羅島貿易」為掩護開發遊戲外掛，公司社長為 39 號室室長。', en: 'South Korean prosecutors: about 30 North Korean hackers in China developed game exploits under cover of "Chosun Neungrado Trading", whose president headed Office 39.' } }
     ]
   });
 

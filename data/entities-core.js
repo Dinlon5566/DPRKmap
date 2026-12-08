@@ -34,8 +34,8 @@
       aliases: ['KPA Supreme Command'],
       category: 'organ',
       descriptions: {
-        zh: '朝鮮人民軍的最高指揮機構，往下經總參謀部指揮偵察總局。\n\n報告提醒，人民軍與勞動黨還會透過黨中央軍事委員會、人民軍總政治局等其他機制，下達政策指導並做行政監督。',
-        en: 'The top command authority of the Korean People\'s Army, commanding the RGB via the General Staff Department.\n\nThe report notes that the KPA and the party also steer these units through other bodies, such as the WPK Central Military Commission and the KPA General Political Bureau.'
+        zh: '朝鮮人民軍的最高指揮機構，往下經總參謀部統轄偵察總局等軍事機關。\n\n報告提醒，人民軍與勞動黨還會透過黨中央軍事委員會、人民軍總政治局等其他機制，下達政策指導並做行政監督。',
+        en: 'The top command authority of the Korean People\'s Army, overseeing the RGB and other military bodies through the General Staff Department.\n\nThe report notes that the KPA and the party also steer these units through other bodies, such as the WPK Central Military Commission and the KPA General Political Bureau.'
       },
       sources: [M('p. 14')],
       related: ['gsd', 'rgb'],
@@ -47,10 +47,10 @@
       aliases: ['GSD', 'KPA General Staff Department'],
       category: 'organ',
       descriptions: {
-        zh: '朝鮮人民軍總參謀部，位於人民軍最高司令部之下，是偵察總局的直接上級。',
-        en: 'The General Staff Department of the Korean People\'s Army. It sits under the KPA Supreme Command and is the RGB\'s immediate superior.'
+        zh: '朝鮮人民軍總參謀部，位於人民軍最高司令部之下。2025 年的多邊制裁監督報告將偵察總局列於總參謀部之下，但偵察總局在重大行動時可能直接受金正恩指揮。',
+        en: 'The General Staff Department of the Korean People\'s Army, under the KPA Supreme Command. The 2025 multilateral sanctions-monitoring report places the RGB under the General Staff, though for major operations the RGB may take orders directly from Kim Jong Un.'
       },
-      sources: [M('p. 14')],
+      sources: [M('pp. 13–14')],
       related: ['kpa-supreme-command', 'rgb'],
       notesRef: 's1 §2.1 p.14'
     },
@@ -675,7 +675,7 @@
       category: 'organ',
       descriptions: {
         zh: '勞動黨中央委員會下的部門，參與彈道飛彈計畫的關鍵環節並監督核武計畫。轄下 313 總局、75 指導局與第二自然科學院外事局都派出 IT 工作者，其中 313 總局擁有的 IT 工作者公司最多。軍需工業部也透過這些管道採購武器計畫零件，2016 年由 UNSCR 2270 列名。\n\n2015 年初朝鮮電腦中心改組，大部分人員併入 313 總局。',
-        en: 'A department under the party Central Committee that handles key parts of the ballistic missile programme and oversees the nuclear programme. Its 313 General Bureau, 75 Guidance Bureau and SANS Foreign Affairs Bureau all send out IT workers, and the 313 General Bureau has the most IT-worker companies of any body. The same channels procure parts for weapons programmes. Designated by UNSCR 2270 in 2016.\n\nWhen the Korea Computer Center was broken up in early 2015, most of its staff went to the 313 General Bureau.'
+        en: 'A department under the party Central Committee that handles key parts of the ballistic missile programme and oversees the nuclear programme. Its 313 General Bureau, 75 Guidance Bureau and SANS Foreign Affairs Bureau all send out IT workers, and the 313 General Bureau has the most IT-worker companies of any body. The same channels procure parts for weapons programmes. Designated by UNSCR 2270 in 2016.\n\nWhen the Korea Computer Center was reorganised in early 2015, most of its staff went to the 313 General Bureau.'
       },
       sanctions: [{ list: 'UN', ref: 'KPe.028', date: '2016-03-02', basis: 'UNSCR 2270' }],
       sources: [M('pp. 20–21'), M('p. 12'), 'unsc-res-2270'],
@@ -839,7 +839,7 @@
       category: 'it',
       descriptions: {
         zh: '勞動黨科學教育部下的 IT 工作者組織，前身是平壤資訊中心。2015 年初朝鮮電腦中心改組時，有部分人員移到平壤資訊中心。2023 年，前 PITB 駐寮國人員被移轉到國家保衛省以擴大 IT 工作。',
-        en: 'An IT-worker organisation under the party\'s Science and Education Department, descended from the Pyongyang Information Center. Some Korea Computer Center staff moved to that center when the KCC was broken up in early 2015. In 2023 former PITB personnel in Laos were transferred to the Ministry of State Security to expand its IT work.'
+        en: 'An IT-worker organisation under the party\'s Science and Education Department, descended from the Pyongyang Information Center. Some Korea Computer Center staff moved to that center when the KCC was reorganised in early 2015. In 2023 former PITB personnel in Laos were transferred to the Ministry of State Security to expand its IT work.'
       },
       sources: [M('p. 18'), M('p. 20')],
       timeline: [

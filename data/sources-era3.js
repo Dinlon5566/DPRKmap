@@ -150,5 +150,19 @@ DPRK.addSources({
     date: "2024-07-26",
     url: "https://www.theregister.com/2024/07/26/andariel_indictment_north_korea",
     type: "media"
+  },
+  "ofac-2023-11-30": {
+    title: "Treasury Targets DPRK's International Agents and Illicit Cyber Intrusion Group (jy1938)",
+    publisher: "U.S. Department of the Treasury",
+    date: "2023-11-30",
+    url: "https://home.treasury.gov/news/press-releases/jy1938",
+    type: "ofac"
+  },
+  "other-dtex-2025-05-14-cyber-syndicate": {
+    title: "Exposing DPRK's Cyber Syndicate and Hidden IT Workforce",
+    publisher: "DTEX Systems",
+    date: "2025-05-14",
+    url: "https://reports.dtex.ai/DTEX-Exposing+DPRK+Cyber+Syndicate+and+Hidden+IT+Workforce.pdf",
+    type: "vendor"
   }
 });

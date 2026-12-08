@@ -651,9 +651,9 @@
   });
 
   DPRK.addFacts('gsd', {
-    more: T('總參謀部是人民軍的作戰指揮機關，負責兵力運用與作戰計畫，在最高司令部之下、國防省之外運作。在網路領域，總參謀部直轄指揮自動化局、電子戰局等軍事網路與電子戰單位，偵察總局也歸其指揮。美林大學（指揮自動化大學）負責為總參謀部培訓人才。',
-      'The General Staff Department is the KPA\'s operational command, responsible for employing forces and war planning. It works under the Supreme Command and apart from the defence ministry. In the cyber field it directly controls military cyber and electronic-warfare units such as the Command Automation Bureau and the Electronic Warfare Bureau, and the RGB also comes under it. Mirim (the Command Automation University) trains its personnel.'),
-    sources: ['other-csis-2015-nk-cyber-ops', 'other-kinu-2015-co15-04', 'other-hrnk-2026-rgb']
+    more: T('總參謀部是人民軍的作戰指揮機關，負責兵力運用與作戰計畫，在最高司令部之下、國防省之外運作。在網路領域，總參謀部直轄指揮自動化局、電子戰局等軍事網路與電子戰單位。偵察總局與總參謀部的關係，在編制上與實際運作上並不相同。HRNK 2026 年的報告指出，偵察總局編制上隸屬總參謀部，局長兼任副總參謀長，但直接向金正恩報告。CSIS 2015 年的報告則認為偵察總局不在總參謀部的指揮體系內，有直通最高層的管道與獨立預算，不受總參謀部的作戰計畫約束。美林大學（指揮自動化大學）負責為總參謀部培訓人才。',
+      'The General Staff Department is the KPA\'s operational command, responsible for employing forces and war planning. It works under the Supreme Command and apart from the defence ministry. In the cyber field it directly controls military cyber and electronic-warfare units such as the Command Automation Bureau and the Electronic Warfare Bureau. Its tie to the RGB differs on paper and in practice. HRNK\'s 2026 report says the RGB is organised under the General Staff, with its director serving as a vice-chief of the General Staff, yet reports directly to Kim Jong Un. CSIS\'s 2015 report places the RGB outside the General Staff\'s chain of command, with its own line to the top leadership and its own budget, and free of General Staff war planning. Mirim (the Command Automation University) trains the General Staff\'s personnel.'),
+    sources: [{ id: 'other-csis-2015-nk-cyber-ops', loc: 'pp.45, 51' }, 'other-kinu-2015-co15-04', { id: 'other-hrnk-2026-rgb', loc: 'pp.7–8' }]
   });
 
   DPRK.addFacts('kpa-supreme-command', {
@@ -685,7 +685,9 @@
       tl('2011', '.kp 名稱伺服器 2010 年失效後，朝鮮電腦中心終止 KCC Europe 的協議，.kp 改委派給 Star 合營公司。', 'After .kp\'s name servers failed in 2010, the KCC ends KCC Europe\'s agreement and .kp is redelegated to the Star Joint Venture.', 'confirmed', ['other-iana-2011-kp'])
     ],
     intel: [
-      intel('2017-06', T('解散時間有爭議。HP 與 CSIS 記為 2015 年初分拆，但美國財政部 2017-06 仍把朝鮮電腦中心當作現存機構制裁，2023 年仍稱之為「美國已制裁」的單位。', 'When it was dissolved is disputed. HP and CSIS date its break-up to early 2015, but the US Treasury sanctioned it as an existing body in June 2017 and still called it "U.S.-designated" in 2023.'), ['ofac-2017-06-01-sm0099', 'ofac-2023-05-23'])
+      intel('2025-10', T('2025 年的多邊制裁監督報告指出，朝鮮電腦中心在 2015 年初改組。大部分人員併入軍需工業部的 313 總局，一部分移至平壤資訊中心，其餘本體改名為國家資訊技術局。美國財政部 2017 年 6 月仍以朝鮮電腦中心的名義制裁這個機關，2023 年也仍稱之為「美國已制裁」的單位。改組後本體仍然存在，僅更改名稱，美方沿用舊名與此並無牴觸。',
+        'The 2025 multilateral sanctions-monitoring report says the KCC was reorganised in early 2015. Most of its staff went to the Munitions Industry Department\'s 313 General Bureau, some moved to the Pyongyang Informatics Center, and the remaining core was renamed the State Information Technology Bureau. The US Treasury still sanctioned the body under the KCC name in June 2017 and still called it "U.S.-designated" in 2023. Since the core survived under a new name, Washington\'s continued use of the old one is consistent with this.'),
+        [{ id: 'msmt-2025-2', loc: 'pp. 20–21' }, 'ofac-2017-06-01-sm0099', 'ofac-2023-05-23'])
     ],
     locations: [loc(T('平壤', 'Pyongyang'), ['other-etnews-2009-07-13-it'], T('1990 年設於萬景台區。', 'Set up in Mangyongdae district in 1990.'))]
   });
