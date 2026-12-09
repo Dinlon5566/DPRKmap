@@ -257,7 +257,7 @@ DPRK.addSources({
     url: 'https://kls.law.columbia.edu/content/1998-kim-il-sung-constitution', type: 'academic'
   },
   'other-asiae-2024-05-21-ufd': {
-    title: 'North Korea Abolishes United Front Department, Reorganizes into \'Party Central Committee\'s 10 Bureaus\'',
+    title: 'Kim Jong-un Abolishes \'Tongil Jeonseonbu\'... "Offensive Against South Korea at Wartime Level"',
     publisher: 'Asia Business Daily (Jang Heejun)', date: '2024-05-21',
     url: 'https://view.asiae.co.kr/en/article/2024052111340822385', type: 'media'
   },

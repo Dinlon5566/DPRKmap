@@ -56,6 +56,13 @@ DPRK.setKo({
   'komid': '조선광업개발무역회사',                     // MOFA-LIST ("강명철(Kang Myong Chol)(조선광업개발무역회사 총사장)"; 2024 row "주시리아 조선광업개발부역회사(KOMD) 대표" ties the name to KOMID)
   'kyonghung-it': '경흥정보기술교류사'                 // 국가정보원 발표 2024-02-14, via 경향신문 https://www.khan.co.kr/article/202402141141001
 });
+/* Added 2026-12-09. Each form was read on the page cited. */
+DPRK.setKo({
+  'korea-saenal': '조선새날무역회사',                  // OFAC notice, Federal Register doc 2025-12906 (2025-07-11), entry 5 "(Korean: 조선새날무역회사)" https://public-inspection.federalregister.gov/2025-12906.pdf
+  'computer-tech-research-lab': '컴퓨터기술연구소',     // CSIS-2015 (Jun, LaFoy & Sohn) p. 42 heading "Computer Technology Research Lab (컴퓨터기술연구소)"
+  'yanbian-silverstar': '연변실버스타',                // 외교부 보도자료 2023-03-21, footnote on 정성화, via 정책브리핑 https://m.korea.kr/briefing/pressReleaseView.do?newsId=156558233
+  'ryujong-credit-bank': '류정신용은행'                // press rendering, not an official list: 세계일보 2025-11-05 https://www.segye.com/newsView/20251105516968
+});
 /* 2009–2015 時代新增的三個實體（data/background.js），checked 2026-12-08 against the PDF page images. */
 DPRK.setKo({
   'gsd-operations-bureau': '총참모부 작전국',          // CSIS-2015 (Jun, LaFoy & Sohn) p. 46 heading "Operations Bureau (작전국)", under the GSD (총참모부, p. 45)

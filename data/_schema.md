@@ -6,7 +6,7 @@
 
 ## 0. 總則
 
-1. **資料檔是普通 script**：用裸識別字 `DPRK`（**不要**寫 `window.DPRK`），只呼叫 `DPRK.addSources / addEntities / addEra / addPatch / addTimeline / addFacts / addCodenames / setKo`。
+1. **資料檔是普通 script**：用裸識別字 `DPRK`（**不要**寫 `window.DPRK`），只呼叫 `DPRK.addSources / addEntities / addEra / addPatch / addTimeline / addFacts / addCodenames / addCarried / setKo`。
    同一檔在 node 中先設 `global.DPRK = require('./js/registry.js')` 後即可 `require`。
 2. **禁止**：`fetch`、`import`、`export`、`require(`、`module.exports`、`type="module"`、以 `/` 開頭的絕對路徑（validator E15）。網站必須能從 `file://` 雙擊開啟。
 3. 可以用 IIFE `(function(){ ... })();` 包住區域變數；不要建立其他全域變數。
@@ -290,7 +290,7 @@ DPRK.addPatch('rgb', {
 | `DPRK.addPatch(id, patch)` / `addTimeline(id, events)` | 見 §5 |
 | `DPRK.finalize()` | 套用補丁、補空陣列、排序 timeline；回傳依 `order` 排序的時代陣列；冪等 |
 | `DPRK.erasSorted()` / `DPRK.entity(id)` / `DPRK.era(id)` / `DPRK.source(idOrRef)` | 查詢；找不到回 `null` |
-| `DPRK.config` | `{ stacks: true, extras: true }` |
+| `DPRK.config` | `{ stacks: true, extras: true, carried: true }`（`carried` 見 §15） |
 | `DPRK.enums` | 列舉值（見 §1） |
 | `DPRK.sources` / `entities` / `eras` | 目錄物件（唯讀使用） |
 | `DPRK.problems` | `finalize()` 發現的非致命問題 |
@@ -411,3 +411,21 @@ DPRK.addCodenames('kimsuky', [
 | `data/sources-ops-history.js` + `data/ops-history.js` | 2009–2024 年尚未收錄的重大事件 |
 
 這些檔只用 `addSources`、`addPatch`、`addFacts`、`addEntities`、`addCodenames`、`setKo`，不改別人的檔。
+
+## 15. 沿用的單位（2026-12-09 新增）
+
+各時代原則上只列該時代有來源的單位。部分機關在較早的時代有來源，之後未見撤銷或改編的報導，但較晚的時代沒有來源提及。這類機關以 `DPRK.addCarried` 登錄，集中寫在 `data/carried.js`（排在所有時代檔之後）。
+
+```js
+DPRK.addCarried('2016-2023', [
+  { id: 'cabinet' },                                   // 上級預設沿用前一次出現時的上級
+  { id: 'unit-204', from: 'enemy-collapse-bureau' }    // 也可指定上級
+], { note: { zh: '…', en: '…' } });                   // 整批共用的說明，個別項目可用 note 覆寫
+DPRK.addCarried('2025', [{ id: 'cabinet', extra: true }], { note: { zh: '…', en: '…' } });   // "2025" 時代須標 extra
+```
+
+- `DPRK.config.carried` 為 `true`（預設）時，`finalize()` 將每個項目加入該時代：節點帶 `carried: true`、`confidence: 'inferred'`，來源取自最近一個列有該單位的較早時代，另加一條 `inferred` 的上級邊。設為 `false` 時這些節點與邊完全不出現。介面目前不提供切換。
+- 該時代若已有這個單位的節點（有自己的來源），項目自動略過。
+- 只收錄有來源顯示後來仍存在、或查無撤銷與改編報導的機關。已撤銷、合併或改名為其他節點的單位不得沿用。
+- 沿用的節點不寫入時代檔，時代檔仍只放有該時代來源的單位。
+- 錯誤（實體不存在、較早時代沒有這個單位、上級不在該時代）經 `DPRK.problems` 回報，驗證器列為 E14。

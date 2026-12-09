@@ -30,7 +30,7 @@
  * 警告：
  *   W00 資料檔尚不存在（略過）
  *   W01 目錄中的實體未被任何時代使用
- *   W02 實體缺 names.ko
+ *   W02 實體缺 names.ko（apt 與 foreign 類不計：廠商代號與外國實體沒有韓文名稱）
  *   W03 edge 有 note 但無 confidence
  *   W04 confidence 為 disputed 但無 note
  *   W05 apt 類實體沒有 ttps
@@ -95,7 +95,8 @@ const DATA_FILES = [
   'data/era-1-pre2009.js',
   'data/era-2-2009-2015.js',
   'data/era-3-2016-2023.js',
-  'data/era-4-2025.js'
+  'data/era-4-2025.js',
+  'data/carried.js'
 ];
 const FIXTURE_FILES = ['data/_fixture.js'];
 
@@ -203,7 +204,7 @@ for (const id of Object.keys(DPRK.entities)) {
   const w = 'entity ' + id;
   if (!e.names || !nonEmptyStr(e.names.zh) || !nonEmptyStr(e.names.en)) err('E01', w + ': names.zh / names.en required');
   if (!e.descriptions || !nonEmptyStr(e.descriptions.zh) || !nonEmptyStr(e.descriptions.en)) err('E01', w + ': descriptions.zh / descriptions.en required');
-  if (e.names && !nonEmptyStr(e.names.ko)) noKo.push(id);
+  if (e.names && !nonEmptyStr(e.names.ko) && e.category !== 'apt' && e.category !== 'foreign') noKo.push(id);
   if (e.short !== undefined && !bilingual(e.short)) err('E01', w + ': short must have zh and en');
   if (!E.category.includes(e.category)) err('E02', w + ': category "' + e.category + '" not in ' + E.category.join('|'));
   if (!Array.isArray(e.aliases)) err('E02', w + ': aliases must be an array');

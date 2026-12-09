@@ -184,8 +184,8 @@
     incidents: [
       inc('2016-05',
         T('Interpark 網購平台客戶資料外洩', 'Interpark customer data breach'),
-        T('2016-05，南韓網購業者 Interpark 的伺服器遭入侵，約 1,000 萬名客戶的個資外洩，駭客隨後以電子郵件向公司高層勒索價值 30 億韓元的比特幣。南韓警察廳 2016-07-28 指出此案為北韓偵察總局所為，依據是攻擊 IP 位址與過去北韓攻擊所用者相同、惡意程式相似，勒索信亦使用北韓特有的用語。公司表示並未付款。',
-          'In May 2016 the servers of the South Korean online retailer Interpark were breached and personal data of about 10 million customers was stolen, after which the hackers emailed company executives demanding 3 billion won in bitcoin. On 28 July 2016 South Korea\'s National Police Agency said North Korea\'s RGB was responsible, citing IP addresses used in earlier North Korean attacks, similar malware and vocabulary used only in North Korea in a ransom email. The company said it did not pay.'),
+        T('2016-05，南韓網購業者 Interpark 的伺服器遭入侵，約 1,000 萬名客戶的個資外洩，駭客隨後以電子郵件向公司高層勒索價值 30 億韓元的比特幣。南韓警察廳 2016-07-28 指出此案為北韓偵察總局所為，依據是攻擊 IP 位址與過去北韓攻擊所用者相同、惡意程式相似，勒索信亦使用北韓特有的用語。',
+          'In May 2016 the servers of the South Korean online retailer Interpark were breached and personal data of about 10 million customers was stolen, after which the hackers emailed company executives demanding 3 billion won in bitcoin. On 28 July 2016 South Korea\'s National Police Agency said North Korea\'s RGB was responsible, citing IP addresses used in earlier North Korean attacks, similar malware and vocabulary used only in North Korea in a ransom email.'),
         ['other-koreatimes-2016-07-28-interpark', 'other-securityaffairs-2016-07-29-interpark'], 'reported',
         T('約 1,000 萬名客戶個資', 'personal data of about 10 million customers')),
       inc('2023-06',

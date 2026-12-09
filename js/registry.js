@@ -40,7 +40,7 @@
     },
 
     /** 執行期設定（前端可改）。 */
-    config: { stacks: true, extras: true },   // extras：顯示 Figure 1 沒畫的節點（預設顯示，點線外框）
+    config: { stacks: true, extras: true, carried: true },   // extras：顯示 Figure 1 沒畫的節點（預設顯示，點線外框）
 
     /** 目錄：id → 物件。請透過 add* 寫入，勿直接改。 */
     sources: {},
@@ -129,6 +129,66 @@
     DPRK.finalized = false;
     return DPRK;
   };
+
+  /**
+   * DPRK.addCarried('2016-2023', [{ id: 'cabinet', from?: 'leader', reverse?: true, extra?: true, note?: {zh, en} }, ...], { note: {zh, en} })
+   * Units that an earlier era shows, that no source reports as dissolved, and that the named era has no source for.
+   * While DPRK.config.carried is true (the default; there is no reader-facing control), finalize() adds each one to
+   * the era as a node flagged `carried: true` with confidence "inferred", plus one inferred edge from its parent.
+   * Sources are copied from the most recent earlier era that shows the unit. `from` (the parent) defaults to that era's parent. `reverse` draws the edge child → parent with layoutReverse,
+   * as training institutions are drawn; it is taken from the earlier edge when there is one.
+   * An item is skipped when the era already lists the unit. Problems are reported through DPRK.problems.
+   */
+  DPRK.carried = [];
+  DPRK.addCarried = function (eraId, items, opts) {
+    if (typeof eraId !== 'string' || !eraId || !Array.isArray(items)) throw new Error('addCarried(eraId, [{id, from?}], {note})');
+    DPRK.carried.push({ eraId: eraId, items: items, note: opts && opts.note });
+    DPRK.finalized = false;
+    return DPRK;
+  };
+
+  function applyCarried() {
+    var eras = DPRK.erasSorted();
+    eras.forEach(function (era) {
+      era.nodes = (era.nodes || []).filter(function (n) { return !(n && n.carried); });
+      era.edges = (era.edges || []).filter(function (e) { return !(e && e.carried); });
+    });
+    if (!DPRK.config.carried) return;
+    function nodeIn(era, id) { for (var i = 0; i < era.nodes.length; i++) if (era.nodes[i].id === id) return era.nodes[i]; return null; }
+    eras.forEach(function (era, idx) {
+      DPRK.carried.forEach(function (c) {
+        if (c.eraId !== era.id) return;
+        c.items.forEach(function (it) {
+          var tag = 'addCarried ' + era.id + ' / ' + (it && it.id) + ': ';
+          if (!isObj(it) || !DPRK.entity(it.id)) { DPRK.problems.push(tag + 'entity not found'); return; }
+          if (nodeIn(era, it.id)) return;                       // the era has its own sources for the unit
+          var prevEra = null, prev = null;
+          for (var k = idx - 1; k >= 0 && !prev; k--) { prev = nodeIn(eras[k], it.id); if (prev) prevEra = eras[k]; }
+          if (!prev) { DPRK.problems.push(tag + 'no earlier era shows this unit'); return; }
+          var from = it.from, prevEdge = null;
+          (prevEra.edges || []).forEach(function (e) {
+            if (e.kind === 'control') return;
+            var up = e.layoutReverse ? (e.from === it.id ? e.to : null) : (e.to === it.id ? e.from : null);
+            if (!up) return;
+            if (from ? up === from : (!prevEdge && nodeIn(era, up))) prevEdge = e;
+          });
+          var rev = !!(it.reverse || (prevEdge && prevEdge.layoutReverse));
+          if (!from && prevEdge) from = prevEdge.layoutReverse ? prevEdge.to : prevEdge.from;
+          if (!from || !nodeIn(era, from)) { DPRK.problems.push(tag + 'parent ' + (from || '(none)') + ' is not in the era'); return; }
+          var note = it.note || c.note;
+          var node = { id: it.id, carried: true, confidence: 'inferred', sources: (prev.sources || []).slice() };
+          if (it.extra) node.extra = true;
+          if (note) node.note = note;
+          era.nodes.push(node);
+          var es = prevEdge && Array.isArray(prevEdge.sources) && prevEdge.sources.length ? prevEdge.sources : (prev.sources || []);
+          var edge = rev ? { from: it.id, to: from, layoutReverse: true } : { from: from, to: it.id };
+          edge.kind = 'inferred'; edge.confidence = 'inferred'; edge.carried = true; edge.sources = es.slice();
+          era.edges.push(edge);
+        });
+      });
+    });
+    DPRK.carried.forEach(function (c) { if (!DPRK.era(c.eraId)) DPRK.problems.push('addCarried target era not found: ' + c.eraId); });
+  }
 
   /**
    * DPRK.addCodenames('kimsuky', [{ name: 'Emerald Sleet', by: 'Microsoft', note?: {zh, en}, sources: [...] }, ...])
@@ -287,6 +347,7 @@
       });
       DPRK.entities[id].timeline = idx.map(function (x) { return x.ev; });
     });
+    applyCarried();
     if (DPRK.problems.length && typeof console !== 'undefined' && typeof window !== 'undefined') {
       DPRK.problems.forEach(function (m) { console.error('[DPRK] ' + m); });
     }

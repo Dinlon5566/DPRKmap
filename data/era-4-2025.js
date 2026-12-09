@@ -127,6 +127,11 @@
       { id: 'bureau-325', extra: true, sources: [M('p. 12')], confidence: R,
         note: { zh: '報告僅指出獨立研究與媒體指認 325 局，未說明其上級。325 局隸屬偵察總局僅為推測。', en: 'The report only says independent researchers and media have identified a 325 Bureau and gives no parent. Its place under the RGB is only an inference.' } },
       { id: 'green-pine', extra: true, sources: [M('p. 14')], confidence: C },
+      { id: 'cabinet', extra: true, sources: ['other-koreatimes-2025-04-04-cabinet'], confidence: C,
+        note: { zh: '內閣持續運作。北韓官方媒體 2025 年 4 月報導內閣全體會議，由總理朴泰成主持。', en: 'The Cabinet keeps operating. North Korean state media reported a plenary meeting of the Cabinet in April 2025 under Premier Pak Thae Song.' } },
+      { id: 'ufd', extra: true, label: { zh: '黨中央委員會 10 局（原統一戰線部）', en: 'Party Central Committee Bureau 10 (formerly the United Front Department)' },
+        sources: ['other-asiae-2024-05-21-ufd', 'other-koreatimes-2026-04-08-ufd'], confidence: R,
+        note: { zh: '南韓統一部 2024 年 5 月表示，統一戰線部已改為黨中央委員會 10 局，對南心理戰的職能並未改變。北韓 2026 年 4 月發表的聲明稱張今哲為外務省第一副相兼外務省「第十部」部長，專家據此認為對南事務已併入外務省。', en: 'South Korea\'s Unification Ministry said in May 2024 that the United Front Department had become Bureau 10 of the Party Central Committee, with its psychological warfare role against the South unchanged. A North Korean statement of April 2026 named Jang Kum Chol as first vice foreign minister and director general of the foreign ministry\'s Tenth Department, which experts took as confirmation that inter-Korean affairs had been moved into the ministry.' } },
       { id: 'kyonghung-trading-bureau', extra: true, sources: [M('pp. 57–59')], confidence: C,
         note: { zh: '報告正文指出，Kyonghung IT 為該局的子公司。', en: 'The report text says Kyonghung IT is this bureau\'s subsidiary.' } },
       { id: 'kktc', extra: true, sources: [M('p. 64')], confidence: R,
@@ -281,7 +286,9 @@
       e('chinyong', 'pioneer-bencont'),                                     // M792 549 H927 V575
 
       /* 右支 */
-      e('kwp-cc', 'office-39'),                                             // M1199 188 H1148
+      { from: 'leader', to: 'cabinet', kind: C, sources: ['other-koreatimes-2025-04-04-cabinet'], confidence: R },
+      { from: 'kwp-cc', to: 'ufd', kind: C, sources: ['other-asiae-2024-05-21-ufd'], confidence: R },
+      e('kwp-cc', 'office-39'),                                            // M1199 188 H1148
       e('kwp-cc', 'mid'),                                                   // M1199 188 H1228
       e('kwp-cc', 'sed'),                                                   // M1199 153 V460 H1165
       e('office-39', 'kyonghung-it'),                                       // M1056 206 V240 H1073

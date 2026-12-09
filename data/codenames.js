@@ -146,7 +146,7 @@
       sources: [G_2026] },
     { name: 'TEMP.Hermit', by: GM,
       note: T('Mandiant 指出「Lazarus Group」一詞最常指這個群集。', 'Mandiant notes that the term "Lazarus Group" most often refers to this cluster.'),
-      sources: [M_APT38, M_2022] },
+      sources: [M_2022] },
     { name: 'UNC1758', by: GM,
       note: T('Mandiant 的 APT43 報告舉 UNC1758 為 TEMP.Hermit 的群集之一。', 'Mandiant\'s APT43 report cites UNC1758 as one of the TEMP.Hermit clusters.'),
       sources: [M_APT43R] },

@@ -68,6 +68,9 @@
       // ── 勞動黨（右） ──
       { id: 'kwp-cc', sources: [{ id: HP, loc: 'p.24' }], confidence: R },
       { id: 'operations-dept', sources: [{ id: CSIS, loc: 'p.38' }], confidence: R },
+      { id: 'moranbong', sources: ['dailynk-2009-07-13-moranbong'], confidence: R,
+        note: { zh: 'Daily NK 2009 年根據單一匿名消息報導，牡丹峰大學 1997 年創立，由勞動黨作戰部直接管理。此外未見其他獨立來源。',
+          en: 'Daily NK reported in 2009, from one anonymous source, that Moranbong University was founded in 1997 and run directly by the KWP Operations Department. No other independent source is known.' } },
       { id: 'office-35', sources: [{ id: CSIS, loc: 'p.39' }, { id: HP, loc: 'p.24' }], confidence: R },
       { id: 'ufd', sources: [{ id: HP, loc: 'p.24' }, { id: DOD13, loc: 'p.13' }], confidence: C },
       { id: 'bureau-225', sources: [{ id: HP, loc: 'p.24' }], confidence: R }
@@ -116,6 +119,8 @@
         label: { zh: '輸送人才', en: 'feeds graduates' } },
 
       { from: 'kwp-cc', to: 'operations-dept', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.38' }], confidence: R },
+      { from: 'moranbong', to: 'operations-dept', kind: 'inferred', layoutReverse: true, sources: ['dailynk-2009-07-13-moranbong'], confidence: R,
+        note: { zh: 'Daily NK 稱畢業生分發至作戰部本部或對南聯絡所。', en: 'Daily NK says graduates were posted to Operations Department headquarters or to the liaison offices for South Korea.' } },
       { from: 'kwp-cc', to: 'office-35', kind: 'confirmed', sources: [{ id: CSIS, loc: 'p.39' }, { id: HP, loc: 'p.24' }], confidence: R },
       { from: 'kwp-cc', to: 'ufd', kind: 'confirmed', sources: [{ id: HP, loc: 'p.24' }], confidence: R },
       { from: 'kwp-cc', to: 'bureau-225', kind: 'inferred', sources: [{ id: HP, loc: 'pp.24, 26' }], confidence: R,
