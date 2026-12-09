@@ -169,6 +169,8 @@
       /* 獨立區塊（_schema.md §12）：不掛在組織樹上，與樹之間不畫邊，以實體的 related 互連 */
       { id: 'foreign-trade-bank', group: 'finance', sources: ['ofac-2025-11-04', 'unsc-1718-list'], confidence: C,
         note: { zh: '美國 2025 年 11 月制裁其駐海參崴首席代表等 2 人。', en: 'The US sanctioned two of its representatives, including its Vladivostok chief, in November 2025.' } },
+      { id: 'kkbc', group: 'finance', sources: ['unsc-1718-list', 'ofac-2023-04-24-jy1435', 'doj-2025-06-05-forfeiture'], confidence: C,
+        note: { zh: '聯合國制裁名單仍列有光鮮銀行。美國司法部 2025 年 6 月提出民事沒收告訴，指稱北韓 IT 工作者的收入經 Sim Hyon Sop 匯回北韓。美國財政部 2023 年稱 Sim 為光鮮銀行副代表，司法部這份文件則稱其為對外貿易銀行代表。', en: 'The bank remains on the UN sanctions list. In June 2025 the US Justice Department filed a civil forfeiture complaint alleging that North Korean IT workers\' earnings were sent home through Sim Hyon Sop. The US Treasury called Sim the bank\'s deputy representative in 2023, while the Justice Department filing calls him a Foreign Trade Bank representative.' } },
       { id: 'first-credit-bank', group: 'finance', sources: ['ofac-2025-11-04', 'ofac-2025-11-04-recent-actions'], confidence: C,
         note: { zh: '美國指稱兩名銀行員為該銀行管理含 530 萬美元加密貨幣的資金，部分與北韓勒索軟體行為者有關。', en: 'The US alleges two bankers managed funds for it including US$5.3 million in crypto, partly linked to a DPRK ransomware actor.' } },
       { id: 'ryujong-credit-bank', group: 'finance', sources: ['ofac-2025-11-04', 'ofac-2025-11-04-recent-actions'], confidence: C },
@@ -297,8 +299,8 @@
 
       /* extra：正文才有（每條都附來源與信心） */
       { from: 'rgb', to: 'rc-227', kind: C, sources: [M('p. 18'), 'dailynk-2025-03-lab227'], confidence: R },
-      { from: 'rgb', to: 'bureau-325', kind: 'inferred', sources: [M('p. 12')], confidence: I,
-        note: { zh: '報告未說明 325 局的上級。', en: 'The report does not state the 325 Bureau\'s parent.' } },
+      { from: 'rgb', to: 'bureau-325', kind: 'inferred', sources: [M('p. 12'), 'mandiant-2022-not-so-lazarus'], confidence: R,
+        note: { zh: '2025 年的多邊制裁監督報告未說明 325 局的上級。Mandiant 2022 年評估 325 局隸屬偵察總局。', en: 'The 2025 multilateral sanctions-monitoring report does not state Bureau 325\'s parent. Mandiant assessed in 2022 that it belongs to the RGB.' } },
       { from: 'rgb', to: 'green-pine', kind: C, sources: [M('p. 14')], confidence: C },
       { from: 'office-39', to: 'kyonghung-trading-bureau', kind: C, sources: [M('pp. 57–59')], confidence: C },
       { from: 'bureau-53', to: 'kktc', kind: 'inferred', sources: [M('p. 64')], confidence: R,

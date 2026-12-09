@@ -112,7 +112,7 @@ a { color: var(--accent); }
 .sw-foreign { background: var(--foreign); }
 a.era-chip { color: var(--ink-2); }
 a.era-chip:hover { border-color: var(--accent); color: var(--accent); }
-.era-chip.off { opacity: .5; text-decoration: line-through; }
+.era-chip.off { opacity: .5; }
 .chip.lk-indictment, .chip.lk-complaint, .chip.lk-court { background: #fdecec; border-color: #f1bcbc; color: #8e1f22; }
 .chip.lk-sanction { background: #fff3df; border-color: #f0c98a; color: #8a5200; }
 .chip.lk-advisory { background: #e9f1fb; border-color: #bcd2ee; color: #1f4f8a; }

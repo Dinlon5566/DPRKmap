@@ -285,7 +285,7 @@ svg.hl-out .node, svg.hl-out .block-frame, svg.hl-out .edge, svg.hl-out .elabel 
 .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .era-chip { cursor: pointer; }
 .era-chip:hover:not(:disabled) { border-color: #9fb2c8; }
-.era-chip.off { opacity: .45; cursor: default; text-decoration: line-through; }
+.era-chip.off { opacity: .45; cursor: default; }
 .conf-confirmed.chip { background: #e8f5ec; border-color: #b9dfc4; color: #1d6b37; }
 .conf-reported.chip { background: #e9f1fb; border-color: #bcd2ee; color: #1f4f8a; }
 .conf-disputed.chip { background: #fff3df; border-color: #f0c98a; color: #8a5200; }

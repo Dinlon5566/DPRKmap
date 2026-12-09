@@ -43,6 +43,7 @@
  *       而較晚時代的那條邊沒有自己的 sources（"2025" 時代未寫 confidence 視為 confirmed）
  *   W12 已確認的事件（confidence 為 confirmed 或未寫）沒有任何 un／doj／ofac／gov 類來源
  *   W13 同一實體的同一廠商代號被不同的 by 登錄
+ *   W14 實體在某個時代缺席，但前後的時代都有（中間缺席）
  */
 'use strict';
 
@@ -464,6 +465,20 @@ eras.forEach((era, eraIdx) => {
 });
 
 for (const id of Object.keys(DPRK.entities)) if (!usedIds.has(id)) warn('W01', 'entity ' + id + ' is not used by any era');
+
+// ---------- 中間缺席（W14） ----------
+// 同一個實體在較早與較晚的時代都出現，中間的時代卻沒有。除非該時代確實沒有這個單位，否則讀者會以為它消失又重現。
+{
+  const order = DPRK.erasSorted();
+  const where = {};
+  order.forEach((era, i) => (era.nodes || []).forEach(n => { (where[n.id] = where[n.id] || []).push(i); }));
+  for (const id of Object.keys(where)) {
+    const at = where[id];
+    for (let k = 1; k < at.length; k++) {
+      for (let m = at[k - 1] + 1; m < at[k]; m++) warn('W14', 'entity ' + id + ': absent from era ' + order[m].id + ' but present in ' + order[at[k - 1]].id + ' and ' + order[at[k]].id);
+    }
+  }
+}
 
 // ---------- 第 13 節：跨時代信心升級（W11） ----------
 // 同一條 from→to 的邊，較晚時代的信心高於它上一次出現時的信心，而較晚時代的那條邊沒有自己的 sources。

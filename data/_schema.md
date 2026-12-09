@@ -299,6 +299,7 @@ DPRK.addPatch('rgb', {
 
 錯誤：E00 載入失敗／零檔；E01 names/descriptions 缺 zh/en；E02 列舉值、sanctions 缺 ref/date；E03 來源（空、id 不存在、來源缺欄位）、timeline 缺 date/zh/en、日期格式；E04 era 必填欄位、branches ⊄ nodes、root ∉ nodes、order 重複、雙語欄位不完整；E05 實體 id 不在目錄、時代內重複；E06 邊端點／kind／重複邊；E07 孤兒、root 非 control 入邊；E08 環；E09 sources/confidence 規則；E10 changesFromPrevious；E11 跨檔重複 id；E12 ttps/legal/intel/profiles/malware/incidents/targets/locations/people 結構與來源；E13 index.html script 清單不符；E14 addPatch／addFacts 目標不存在；E15 禁用語法；E16 獨立區塊（§12）結構、邊跨越區塊、區塊節點缺 sources/confidence；E17 `addCodenames` 的目標實體不存在、`sources` 為空或含不存在的來源 id、`note` 缺 zh/en（§14）。
 警告：W00 資料檔尚未存在；W01 實體未被任何時代使用；W02 缺 `names.ko`；W03 edge note 無 confidence；W04 disputed 無 note；W05 apt 無 ttps；W06 非 extra 節點只掛在 extra 節點下；W07 timeline 事件缺 sources/confidence；W08 來源 id 前綴不在清單；W09 apt 無 profiles；W10 區塊沒有任何節點；W11 跨時代信心升級：同一條 `from→to` 的邊，較晚時代的信心高於它上一次出現時（排序 `inferred` ＜ `disputed` ＜ `reported` ＜ `confirmed`，`"2025"` 時代未寫 confidence 視為 `confirmed`），而較晚時代的那條邊沒有自己的 `sources`；W12 已確認的事件（`incidents` 的 confidence 為 `confirmed` 或未寫，未寫即預設已確認）引用的來源中沒有任何 `un`／`doj`／`ofac`／`gov` 類型；W13 同一實體的同一代號（不分大小寫）被不同的 `by` 登錄。
+W14 實體在某個時代缺席、但前後的時代都有。除非有來源指出該單位當時不存在，否則應補上那個時代的節點，並附該時代的來源。
 W11、W12 是給維護者的提醒，不一定要改到零：升級若有理由，就在較晚時代那條邊附上支持升級的來源；事件若只有媒體轉述官方說法，就找出官方原文補進 `sources`，找不到時改標 `reported`。
 
 ## 10. 威脅情資擴充欄位（2026-12-06 新增）
